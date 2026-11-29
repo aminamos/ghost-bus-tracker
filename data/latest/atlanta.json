@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-11-28T07:00:19.680000+00:00",
-  "feed_timestamp": 1795849211,
+  "scan_time": "2026-11-29T07:00:19.498000+00:00",
+  "feed_timestamp": 1795935593,
   "agency": "Metropolitan Atlanta Rapid Transit Authority",
   "city": "Atlanta, GA",
   "transit_system": "MARTA",
@@ -8,8 +8,8 @@
   "state": "Georgia",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 10,
-  "total_tracked_vehicles": 9,
+  "total_scheduled_trips": 8,
+  "total_tracked_vehicles": 7,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
   "vehicle_tracking_rate_pct": 100.0,
@@ -26,22 +26,8 @@
   "median_delay_sec": 0.0,
   "worst_routes_by_ghost": [
     {
-      "route_id": "29164",
-      "route_name": "Route 29164",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "29178",
-      "route_name": "Route 29178",
+      "route_id": "29186",
+      "route_name": "Route 29186",
       "total_trips": 2,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -57,6 +43,34 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
+      "route_id": "29149",
+      "route_name": "Route 29149",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "29203",
+      "route_name": "Route 29203",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
       "route_id": "29168",
       "route_name": "Route 29168",
       "total_trips": 1,
@@ -71,8 +85,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "29199",
-      "route_name": "Route 29199",
+      "route_id": "29156",
+      "route_name": "Route 29156",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -85,8 +99,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "29179",
-      "route_name": "Route 29179",
+      "route_id": "29193",
+      "route_name": "Route 29193",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -99,51 +113,9 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "29142",
-      "route_name": "Route 29142",
-      "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "29187",
-      "route_name": "Route 29187",
-      "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "29164",
-      "route_name": "Route 29164",
+      "route_id": "29186",
+      "route_name": "Route 29186",
       "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "29136",
-      "route_name": "Route 29136",
-      "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
@@ -155,9 +127,9 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "29178",
-      "route_name": "Route 29178",
-      "total_trips": 2,
+      "route_id": "29154",
+      "route_name": "Route 29154",
+      "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,

@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-11-28T07:00:20.162000+00:00",
-  "feed_timestamp": 1795849218,
+  "scan_time": "2026-11-29T07:00:19.823000+00:00",
+  "feed_timestamp": 1795935617,
   "agency": "WeGo Public Transit",
   "city": "Nashville, TN",
   "transit_system": "WeGo",
@@ -9,22 +9,50 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 27,
-  "total_tracked_vehicles": 41,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
+  "total_tracked_vehicles": 32,
+  "total_ghost_trips": 2,
+  "ghost_bus_rate_pct": 7.41,
+  "vehicle_tracking_rate_pct": 92.59,
   "overall_on_time_pct": 0.0,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 2,
     "canceled": 0
   },
   "mean_delay_sec": 0.0,
   "median_delay_sec": 0.0,
   "worst_routes_by_ghost": [
+    {
+      "route_id": "22",
+      "route_name": "Route 22",
+      "total_trips": 3,
+      "tracked_vehicles": 2,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 33.33,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "55",
+      "route_name": "Route 55",
+      "total_trips": 3,
+      "tracked_vehicles": 2,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 33.33,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
     {
       "route_id": "52",
       "route_name": "Route 52",
@@ -40,10 +68,10 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "3",
-      "route_name": "Route 3",
-      "total_trips": 3,
-      "tracked_vehicles": 2,
+      "route_id": "4",
+      "route_name": "Route 4",
+      "total_trips": 2,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -54,8 +82,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "7",
-      "route_name": "Route 7",
+      "route_id": "56",
+      "route_name": "Route 56",
       "total_trips": 3,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -70,8 +98,8 @@
     {
       "route_id": "23",
       "route_name": "Route 23",
-      "total_trips": 4,
-      "tracked_vehicles": 3,
+      "total_trips": 3,
+      "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -82,8 +110,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "56",
-      "route_name": "Route 56",
+      "route_id": "3",
+      "route_name": "Route 3",
       "total_trips": 3,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -110,37 +138,9 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "22",
-      "route_name": "Route 22",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "4",
-      "route_name": "Route 4",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "55",
-      "route_name": "Route 55",
-      "total_trips": 2,
+      "route_id": "7",
+      "route_name": "Route 7",
+      "total_trips": 3,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
@@ -169,10 +169,10 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "3",
-      "route_name": "Route 3",
-      "total_trips": 3,
-      "tracked_vehicles": 2,
+      "route_id": "4",
+      "route_name": "Route 4",
+      "total_trips": 2,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -183,8 +183,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "7",
-      "route_name": "Route 7",
+      "route_id": "56",
+      "route_name": "Route 56",
       "total_trips": 3,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -199,8 +199,8 @@
     {
       "route_id": "23",
       "route_name": "Route 23",
-      "total_trips": 4,
-      "tracked_vehicles": 3,
+      "total_trips": 3,
+      "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -211,8 +211,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "56",
-      "route_name": "Route 56",
+      "route_id": "3",
+      "route_name": "Route 3",
       "total_trips": 3,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -241,36 +241,22 @@
     {
       "route_id": "22",
       "route_name": "Route 22",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
+      "total_trips": 3,
+      "tracked_vehicles": 2,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 33.33,
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
     },
     {
-      "route_id": "6",
-      "route_name": "Route 6",
-      "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "4",
-      "route_name": "Route 4",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
+      "route_id": "7",
+      "route_name": "Route 7",
+      "total_trips": 3,
+      "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -283,18 +269,35 @@
     {
       "route_id": "55",
       "route_name": "Route 55",
-      "total_trips": 2,
+      "total_trips": 3,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 33.33,
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
     }
   ],
-  "sample_ghost_trips": [],
+  "sample_ghost_trips": [
+    {
+      "trip_id": "388595",
+      "route_id": "22",
+      "start_time": "24:40:00",
+      "start_date": "20261128",
+      "status": "SCHEDULED",
+      "reason": "Assigned vehicle 2955 is broadcasting off-schedule with no vehicle covering 388595"
+    },
+    {
+      "trip_id": "392324",
+      "route_id": "55",
+      "start_time": "24:15:00",
+      "start_date": "20261128",
+      "status": "SCHEDULED",
+      "reason": "Assigned vehicle 3010 is missing from active GPS transponder fleet"
+    }
+  ],
   "headway_metrics": []
 }
