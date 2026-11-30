@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **WeGo Public Transit** in **Nashville, TN** (Nashville Metropolitan Area, Tennessee).
-> **Transit System:** WeGo | **Location:** Nashville, TN | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-11-29T07:00:19.823000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** WeGo | **Location:** Nashville, TN | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-11-30T07:00:24.013000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`7.41%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`3.57%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `27` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `32` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `2` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `28` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `43` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `1` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 2 | 7.4% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1 | 3.6% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -37,14 +37,14 @@
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Route 22** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
-| **Route 55** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
 | **Route 52** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 4** | 2 | 1 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 56** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 23** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 23** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 | **Route 3** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 50** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 | **Route 7** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 4** | 2 | 1 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 50** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 56** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 55** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -70,8 +70,7 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `388595` | Route 22 | `24:40:00` | `SCHEDULED` | Assigned vehicle 2955 is broadcasting off-schedule with no vehicle covering 388595 |
-| `392324` | Route 55 | `24:15:00` | `SCHEDULED` | Assigned vehicle 3010 is missing from active GPS transponder fleet |
+| `388749` | Route 22 | `24:40:00` | `SCHEDULED` | Assigned vehicle 2949 is broadcasting off-schedule with no vehicle covering 388749 |
 
 ---
 
@@ -79,14 +78,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-11-29 07:00:19` | `7.41%` | `0.0%` | 27 | 32 | `+0.0s` |
-| `2026-11-29 06:30:20` | `0.0%` | `0.0%` | 41 | 43 | `+0.0s` |
-| `2026-11-29 06:00:17` | `0.0%` | `0.0%` | 54 | 55 | `+0.0s` |
-| `2026-11-29 05:30:17` | `2.94%` | `0.0%` | 68 | 59 | `+0.0s` |
-| `2026-11-29 04:30:18` | `1.04%` | `0.0%` | 96 | 71 | `+0.0s` |
-| `2026-11-29 04:00:20` | `0.92%` | `0.0%` | 109 | 75 | `+0.0s` |
-| `2026-11-29 03:30:18` | `0.87%` | `0.0%` | 115 | 75 | `+0.0s` |
-| `2026-11-29 03:00:19` | `0.0%` | `0.0%` | 122 | 82 | `+0.0s` |
+| `2026-11-30 07:00:24` | `3.57%` | `0.0%` | 28 | 43 | `+0.0s` |
+| `2026-11-30 06:30:18` | `0.0%` | `0.0%` | 40 | 49 | `+0.0s` |
+| `2026-11-30 06:00:17` | `1.96%` | `0.0%` | 51 | 53 | `+0.0s` |
+| `2026-11-30 05:30:17` | `1.52%` | `0.0%` | 66 | 65 | `+0.0s` |
+| `2026-11-30 05:00:17` | `0.0%` | `0.0%` | 81 | 66 | `+0.0s` |
+| `2026-11-30 04:30:20` | `0.0%` | `0.0%` | 94 | 83 | `+0.0s` |
+| `2026-11-30 04:00:20` | `0.94%` | `0.0%` | 106 | 73 | `+0.0s` |
+| `2026-11-30 03:30:18` | `0.0%` | `0.0%` | 114 | 76 | `+0.0s` |
 
 ---
 
@@ -98,4 +97,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-11-29T07:00:19.823000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-11-30T07:00:24.013000+00:00`.*
