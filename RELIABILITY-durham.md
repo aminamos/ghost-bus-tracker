@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Durham Region Transit** in **Durham, ON** (Regional Municipality of Durham, Ontario).
-> **Transit System:** DRT | **Location:** Durham, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-11-30T07:00:23.340000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** DRT | **Location:** Durham, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-01T07:00:17.783000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`25.0%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`18.75%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `16` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `7` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `4` | Disappeared or unassigned scheduled runs |
+| **Confirmed Ghost Trips** | `3` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 4 | 25.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 3 | 18.8% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,7 +36,7 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route N2** | 7 | 2 | 4 | **`57.14%`** | `0.0%` | `+0.0s` |
+| **Route N2** | 7 | 2 | 3 | **`42.86%`** | `0.0%` | `+0.0s` |
 | **Route N1** | 9 | 5 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
@@ -63,10 +63,9 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `5160__491003_Timetable_-_2026-10` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8624 is broadcasting off-schedule with no vehicle covering 5160__491003_Timetable_-_2026-10 |
-| `402__491003_Timetable_-_2026-10` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8624 is broadcasting off-schedule with no vehicle covering 402__491003_Timetable_-_2026-10 |
-| `400__491003_Timetable_-_2026-10` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8624 is broadcasting off-schedule with no vehicle covering 400__491003_Timetable_-_2026-10 |
-| `420__491003_Timetable_-_2026-10` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8624 is broadcasting off-schedule with no vehicle covering 420__491003_Timetable_-_2026-10 |
+| `5159__491001_Timetable_-_2026-12` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 5159__491001_Timetable_-_2026-12 |
+| `417__491001_Timetable_-_2026-12` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 417__491001_Timetable_-_2026-12 |
+| `406__491001_Timetable_-_2026-12` | Route N2 | `N/A` | `SCHEDULED` | Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 406__491001_Timetable_-_2026-12 |
 
 ---
 
@@ -74,14 +73,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-11-30 07:00:23` | `25.0%` | `0.0%` | 16 | 7 | `+0.0s` |
-| `2026-11-30 06:30:18` | `20.0%` | `0.0%` | 15 | 7 | `+0.0s` |
-| `2026-11-30 06:00:17` | `14.29%` | `0.0%` | 21 | 16 | `+0.0s` |
-| `2026-11-30 05:30:17` | `10.53%` | `0.0%` | 38 | 31 | `+0.0s` |
-| `2026-11-30 05:00:17` | `15.38%` | `0.0%` | 52 | 33 | `+0.0s` |
-| `2026-11-30 04:30:20` | `6.85%` | `0.0%` | 73 | 39 | `+0.0s` |
-| `2026-11-30 04:00:20` | `3.75%` | `0.0%` | 80 | 44 | `+0.0s` |
-| `2026-11-30 03:30:18` | `9.78%` | `0.0%` | 92 | 46 | `+0.0s` |
+| `2026-12-01 07:00:17` | `18.75%` | `0.0%` | 16 | 7 | `+0.0s` |
+| `2026-12-01 06:30:18` | `43.75%` | `0.0%` | 16 | 8 | `+0.0s` |
+| `2026-12-01 06:00:20` | `13.04%` | `0.0%` | 23 | 15 | `+0.0s` |
+| `2026-12-01 05:30:29` | `12.5%` | `0.0%` | 40 | 30 | `+0.0s` |
+| `2026-12-01 05:00:17` | `5.45%` | `0.0%` | 55 | 38 | `+0.0s` |
+| `2026-12-01 04:30:28` | `6.17%` | `0.0%` | 81 | 43 | `+0.0s` |
+| `2026-12-01 04:00:30` | `6.19%` | `0.0%` | 97 | 48 | `+0.0s` |
+| `2026-12-01 03:30:24` | `10.0%` | `0.0%` | 110 | 59 | `+0.0s` |
 
 ---
 
@@ -93,4 +92,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-11-30T07:00:23.340000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-01T07:00:17.783000+00:00`.*

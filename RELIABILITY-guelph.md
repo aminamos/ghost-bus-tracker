@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Guelph Transit** in **Guelph, ON** (City of Guelph, Ontario).
-> **Transit System:** Guelph Transit | **Location:** Guelph, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-11-30T07:00:21.125000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** Guelph Transit | **Location:** Guelph, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-01T07:00:17.606000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -40,11 +40,11 @@
 | **Route 3001** | 76 | 0 | 76 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 3002** | 76 | 0 | 76 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 2992** | 49 | 0 | 49 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 2994** | 49 | 0 | 49 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 3013** | 49 | 0 | 49 | **`100.0%`** | `0.0%` | `+0.0s` |
+| **Route 2994** | 49 | 0 | 49 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 2997** | 39 | 0 | 39 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 3005** | 38 | 0 | 38 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 3014** | 38 | 0 | 38 | **`100.0%`** | `0.0%` | `+0.0s` |
+| **Route 3005** | 38 | 0 | 38 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 3022** | 133 | 0 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
@@ -71,21 +71,21 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `478893` | Route 2992 | `16:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478874` | Route 2992 | `10:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478899` | Route 2992 | `18:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478897` | Route 2992 | `17:35:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478895` | Route 2992 | `16:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478883` | Route 2992 | `13:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478876` | Route 2992 | `10:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478643` | Route 2991 | `06:42:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478875` | Route 2992 | `10:35:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478880` | Route 2992 | `12:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `478877` | Route 2992 | `11:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `481251` | Route 3001 | `23:44:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `481290` | Route 3001 | `24:11:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `481527` | Route 3002 | `14:14:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `481488` | Route 3002 | `14:00:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478672` | Route 2991 | `21:12:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478633` | Route 2991 | `21:00:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478671` | Route 2991 | `20:42:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478632` | Route 2991 | `20:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478903` | Route 2992 | `20:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478902` | Route 2992 | `19:45:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478651` | Route 2991 | `10:42:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478612` | Route 2991 | `10:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478650` | Route 2991 | `10:12:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478887` | Route 2992 | `14:35:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478885` | Route 2992 | `13:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478640` | Route 2991 | `24:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478678` | Route 2991 | `24:12:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478639` | Route 2991 | `24:00:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `478677` | Route 2991 | `23:42:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -93,14 +93,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-11-30 07:00:21` | `77.29%` | `0.0%` | 634 | 0 | `+0.0s` |
-| `2026-11-30 06:30:18` | `76.8%` | `0.0%` | 638 | 1 | `+0.0s` |
-| `2026-11-30 06:00:17` | `76.21%` | `0.0%` | 643 | 2 | `+0.0s` |
-| `2026-11-30 05:30:17` | `75.73%` | `0.0%` | 647 | 2 | `+0.0s` |
-| `2026-11-30 05:00:17` | `0.0%` | `0.0%` | 5 | 2 | `+0.0s` |
-| `2026-11-30 04:30:18` | `0.0%` | `0.0%` | 8 | 2 | `+0.0s` |
-| `2026-11-30 04:00:18` | `0.0%` | `0.0%` | 11 | 2 | `+0.0s` |
-| `2026-11-30 03:30:17` | `0.0%` | `0.0%` | 17 | 5 | `+0.0s` |
+| `2026-12-01 07:00:17` | `77.29%` | `0.0%` | 634 | 0 | `+0.0s` |
+| `2026-12-01 06:30:18` | `76.92%` | `0.0%` | 637 | 0 | `+0.0s` |
+| `2026-12-01 05:30:21` | `71.39%` | `0.0%` | 678 | 30 | `+0.0s` |
+| `2026-12-01 05:00:17` | `19.18%` | `0.0%` | 73 | 32 | `+0.0s` |
+| `2026-12-01 04:30:20` | `28.26%` | `0.0%` | 92 | 32 | `+0.0s` |
+| `2026-12-01 04:00:20` | `35.51%` | `0.0%` | 107 | 32 | `+0.0s` |
+| `2026-12-01 03:30:20` | `41.32%` | `0.0%` | 121 | 32 | `+0.0s` |
+| `2026-12-01 03:00:17` | `46.27%` | `0.0%` | 134 | 32 | `+0.0s` |
 
 ---
 
@@ -112,4 +112,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-11-30T07:00:21.125000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-01T07:00:17.606000+00:00`.*

@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-11-30T07:00:19.225000+00:00",
-  "feed_timestamp": 1796022011,
+  "scan_time": "2026-12-01T07:00:17.530000+00:00",
+  "feed_timestamp": 1796108411,
   "agency": "Champaign-Urbana Mass Transit District",
   "city": "Champaign–Urbana, IL",
   "transit_system": "MTD",
@@ -8,56 +8,56 @@
   "state": "Illinois",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 41,
-  "total_tracked_vehicles": 13,
-  "total_ghost_trips": 8,
-  "ghost_bus_rate_pct": 19.51,
-  "vehicle_tracking_rate_pct": 80.49,
+  "total_scheduled_trips": 46,
+  "total_tracked_vehicles": 15,
+  "total_ghost_trips": 7,
+  "ghost_bus_rate_pct": 15.22,
+  "vehicle_tracking_rate_pct": 84.78,
   "overall_on_time_pct": 0.0,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 8,
+    "ghost": 7,
     "canceled": 0
   },
   "mean_delay_sec": 0.0,
   "median_delay_sec": 0.0,
   "worst_routes_by_ghost": [
     {
-      "route_id": "SILVER EVENING SUNDAY",
-      "route_name": "Route SILVER EVENING SUNDAY",
+      "route_id": "GREEN LATE NIGHT",
+      "route_name": "Route GREEN LATE NIGHT",
       "total_trips": 7,
       "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 57.14,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "ILLINI EVENING",
+      "route_name": "Route ILLINI EVENING",
+      "total_trips": 18,
+      "tracked_vehicles": 6,
       "ghost_trips": 3,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 42.86,
+      "ghost_rate_pct": 16.67,
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
     },
     {
-      "route_id": "ILLINI EVENING SUNDAY",
-      "route_name": "Route ILLINI EVENING SUNDAY",
-      "total_trips": 18,
-      "tracked_vehicles": 6,
-      "ghost_trips": 5,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 27.78,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "GREEN LATE NIGHT SUNDAY",
-      "route_name": "Route GREEN LATE NIGHT SUNDAY",
-      "total_trips": 4,
-      "tracked_vehicles": 1,
+      "route_id": "SILVER LATE NIGHT",
+      "route_name": "Route SILVER LATE NIGHT",
+      "total_trips": 7,
+      "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -68,8 +68,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "TEAL LATE NIGHT SUNDAY",
-      "route_name": "Route TEAL LATE NIGHT SUNDAY",
+      "route_id": "TEAL LATE NIGHT",
+      "route_name": "Route TEAL LATE NIGHT",
       "total_trips": 8,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -82,9 +82,9 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "YELLOW LATE NIGHT SUNDAY",
-      "route_name": "Route YELLOW LATE NIGHT SUNDAY",
-      "total_trips": 4,
+      "route_id": "YELLOW LATE NIGHT",
+      "route_name": "Route YELLOW LATE NIGHT",
+      "total_trips": 6,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
@@ -99,10 +99,38 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "GREEN LATE NIGHT SUNDAY",
-      "route_name": "Route GREEN LATE NIGHT SUNDAY",
-      "total_trips": 4,
-      "tracked_vehicles": 1,
+      "route_id": "GREEN LATE NIGHT",
+      "route_name": "Route GREEN LATE NIGHT",
+      "total_trips": 7,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 57.14,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "ILLINI EVENING",
+      "route_name": "Route ILLINI EVENING",
+      "total_trips": 18,
+      "tracked_vehicles": 6,
+      "ghost_trips": 3,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 16.67,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "SILVER LATE NIGHT",
+      "route_name": "Route SILVER LATE NIGHT",
+      "total_trips": 7,
+      "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -113,22 +141,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "ILLINI EVENING SUNDAY",
-      "route_name": "Route ILLINI EVENING SUNDAY",
-      "total_trips": 18,
-      "tracked_vehicles": 6,
-      "ghost_trips": 5,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 27.78,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "TEAL LATE NIGHT SUNDAY",
-      "route_name": "Route TEAL LATE NIGHT SUNDAY",
+      "route_id": "TEAL LATE NIGHT",
+      "route_name": "Route TEAL LATE NIGHT",
       "total_trips": 8,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -141,23 +155,9 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "SILVER EVENING SUNDAY",
-      "route_name": "Route SILVER EVENING SUNDAY",
-      "total_trips": 7,
-      "tracked_vehicles": 2,
-      "ghost_trips": 3,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 42.86,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "YELLOW LATE NIGHT SUNDAY",
-      "route_name": "Route YELLOW LATE NIGHT SUNDAY",
-      "total_trips": 4,
+      "route_id": "YELLOW LATE NIGHT",
+      "route_name": "Route YELLOW LATE NIGHT",
+      "total_trips": 6,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
       "canceled_trips": 0,
@@ -171,68 +171,60 @@
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "3690__I7_UISU",
-      "route_id": "ILLINI EVENING SUNDAY",
-      "start_time": "01:00:00",
-      "start_date": "20261130",
+      "trip_id": "2113__I6_UI_MTH_LATE",
+      "route_id": "ILLINI EVENING",
+      "start_time": "00:45:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 2018 is broadcasting off-schedule with no vehicle covering 3690__I7_UISU"
+      "reason": "Assigned vehicle 2021 is missing from active GPS transponder fleet"
     },
     {
-      "trip_id": "3712__I3_UISU",
-      "route_id": "ILLINI EVENING SUNDAY",
-      "start_time": "01:50:00",
-      "start_date": "20261130",
+      "trip_id": "2641__GR3_UI",
+      "route_id": "GREEN LATE NIGHT",
+      "start_time": "01:20:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 2103 is missing from active GPS transponder fleet"
+      "reason": "Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 2641__GR3_UI"
     },
     {
-      "trip_id": "3649__I7_UISU",
-      "route_id": "ILLINI EVENING SUNDAY",
-      "start_time": "01:35:00",
-      "start_date": "20261130",
+      "trip_id": "1812__I6_UI_MTH_LATE",
+      "route_id": "ILLINI EVENING",
+      "start_time": "01:20:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 2018 is broadcasting off-schedule with no vehicle covering 3649__I7_UISU"
+      "reason": "Assigned vehicle 2021 is missing from active GPS transponder fleet"
     },
     {
-      "trip_id": "4024__SV2_UISU_LATE",
-      "route_id": "SILVER EVENING SUNDAY",
-      "start_time": "01:45:00",
-      "start_date": "20261130",
+      "trip_id": "1666__GR3_UI",
+      "route_id": "GREEN LATE NIGHT",
+      "start_time": "01:43:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 1605 is broadcasting off-schedule with no vehicle covering 4024__SV2_UISU_LATE"
+      "reason": "Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 1666__GR3_UI"
     },
     {
-      "trip_id": "3698__I3_UISU",
-      "route_id": "ILLINI EVENING SUNDAY",
-      "start_time": "00:40:00",
-      "start_date": "20261130",
+      "trip_id": "911__GR3_UI",
+      "route_id": "GREEN LATE NIGHT",
+      "start_time": "01:03:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 2103 is missing from active GPS transponder fleet"
+      "reason": "Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 911__GR3_UI"
     },
     {
-      "trip_id": "4027__SV2_UISU_LATE",
-      "route_id": "SILVER EVENING SUNDAY",
-      "start_time": "01:05:00",
-      "start_date": "20261130",
+      "trip_id": "2138__I6_UI_MTH_LATE",
+      "route_id": "ILLINI EVENING",
+      "start_time": "01:55:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 1605 is broadcasting off-schedule with no vehicle covering 4027__SV2_UISU_LATE"
+      "reason": "Assigned vehicle 2021 is missing from active GPS transponder fleet"
     },
     {
-      "trip_id": "3631__I3_UISU",
-      "route_id": "ILLINI EVENING SUNDAY",
-      "start_time": "01:15:00",
-      "start_date": "20261130",
+      "trip_id": "464__GR3_UI",
+      "route_id": "GREEN LATE NIGHT",
+      "start_time": "02:00:00",
+      "start_date": "20261201",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 2103 is missing from active GPS transponder fleet"
-    },
-    {
-      "trip_id": "4012__SV2_UISU_LATE",
-      "route_id": "SILVER EVENING SUNDAY",
-      "start_time": "01:26:00",
-      "start_date": "20261130",
-      "status": "SCHEDULED",
-      "reason": "Assigned vehicle 1605 is broadcasting off-schedule with no vehicle covering 4012__SV2_UISU_LATE"
+      "reason": "Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 464__GR3_UI"
     }
   ],
   "headway_metrics": []

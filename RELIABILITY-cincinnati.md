@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Southwest Ohio Regional Transit Authority** in **Cincinnati, OH** (Cincinnati Metropolitan Area, Ohio).
-> **Transit System:** Metro | **Location:** Cincinnati, OH | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-11-30T07:00:23.174000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** Metro | **Location:** Cincinnati, OH | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-01T07:00:17.738000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`20.69%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`2.94%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `29` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `18` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `6` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `34` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `19` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `1` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 6 | 20.7% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1 | 2.9% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,13 +36,13 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 19** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
 | **Route 51** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
-| **Route 33** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
-| **Route 17** | 5 | 3 | 1 | **`20.0%`** | `0.0%` | `+0.0s` |
-| **Route 43** | 5 | 3 | 1 | **`20.0%`** | `0.0%` | `+0.0s` |
-| **Route 78** | 5 | 3 | 1 | **`20.0%`** | `0.0%` | `+0.0s` |
-| **Route 4** | 5 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 17** | 6 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 43** | 5 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 19** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 33** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 4** | 6 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 78** | 5 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -68,12 +68,7 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `2041822` | Route 19 | `N/A` | `SCHEDULED` | Assigned vehicle 2320 is broadcasting off-schedule with no vehicle covering 2041822 |
-| `2042592` | Route 17 | `N/A` | `SCHEDULED` | Assigned vehicle 2341 is broadcasting off-schedule with no vehicle covering 2042592 |
-| `2025131` | Route 43 | `N/A` | `SCHEDULED` | Assigned vehicle 2359 is broadcasting off-schedule with no vehicle covering 2025131 |
-| `2025311` | Route 51 | `N/A` | `SCHEDULED` | Assigned vehicle 2472 is broadcasting off-schedule with no vehicle covering 2025311 |
-| `2041711` | Route 33 | `N/A` | `SCHEDULED` | Assigned vehicle 2523 is broadcasting off-schedule with no vehicle covering 2041711 |
-| `2024937` | Route 78 | `N/A` | `SCHEDULED` | Assigned vehicle 2546 is broadcasting off-schedule with no vehicle covering 2024937 |
+| `2030347` | Route 51 | `N/A` | `SCHEDULED` | Assigned vehicle 2461 is broadcasting off-schedule with no vehicle covering 2030347 |
 
 ---
 
@@ -81,14 +76,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-11-30 07:00:23` | `20.69%` | `0.0%` | 29 | 18 | `+0.0s` |
-| `2026-11-30 06:30:18` | `8.57%` | `0.0%` | 35 | 20 | `+0.0s` |
-| `2026-11-30 06:00:17` | `9.76%` | `0.0%` | 41 | 26 | `+0.0s` |
-| `2026-11-30 05:30:17` | `1.69%` | `0.0%` | 59 | 38 | `+0.0s` |
-| `2026-11-30 05:00:17` | `10.67%` | `0.0%` | 75 | 46 | `+0.0s` |
-| `2026-11-30 04:30:20` | `8.79%` | `0.0%` | 91 | 56 | `+0.0s` |
-| `2026-11-30 04:00:19` | `13.13%` | `0.0%` | 99 | 61 | `+0.0s` |
-| `2026-11-30 03:30:18` | `9.48%` | `0.0%` | 116 | 66 | `+0.0s` |
+| `2026-12-01 07:00:17` | `2.94%` | `0.0%` | 34 | 19 | `+0.0s` |
+| `2026-12-01 06:30:18` | `2.33%` | `0.0%` | 43 | 25 | `+0.0s` |
+| `2026-12-01 06:00:20` | `11.54%` | `0.0%` | 52 | 34 | `+0.0s` |
+| `2026-12-01 05:30:29` | `10.14%` | `0.0%` | 69 | 45 | `+0.0s` |
+| `2026-12-01 05:00:17` | `9.09%` | `0.0%` | 88 | 56 | `+0.0s` |
+| `2026-12-01 04:30:28` | `11.65%` | `0.0%` | 103 | 63 | `+0.0s` |
+| `2026-12-01 04:00:28` | `7.14%` | `0.0%` | 126 | 77 | `+0.0s` |
+| `2026-12-01 03:30:23` | `9.79%` | `0.0%` | 143 | 88 | `+0.0s` |
 
 ---
 
@@ -100,4 +95,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-11-30T07:00:23.174000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-01T07:00:17.738000+00:00`.*
