@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-01T07:00:17.580000+00:00",
-  "feed_timestamp": 1796108403,
+  "scan_time": "2026-12-02T07:00:17.687000+00:00",
+  "feed_timestamp": 1796194802,
   "agency": "Capital District Transportation Authority",
   "city": "Albany, NY",
   "transit_system": "CDTA",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 3,
-  "total_tracked_vehicles": 4,
+  "total_tracked_vehicles": 3,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
   "vehicle_tracking_rate_pct": 100.0,

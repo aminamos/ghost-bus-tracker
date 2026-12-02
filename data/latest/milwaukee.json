@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-01T07:00:17.836000+00:00",
-  "feed_timestamp": 1796108406,
+  "scan_time": "2026-12-02T07:00:17.819000+00:00",
+  "feed_timestamp": 1796194805,
   "agency": "Milwaukee County Transit System",
   "city": "Milwaukee, WI",
   "transit_system": "MCTS",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 40,
-  "total_tracked_vehicles": 44,
+  "total_tracked_vehicles": 43,
   "total_ghost_trips": 4,
   "ghost_bus_rate_pct": 10.0,
   "vehicle_tracking_rate_pct": 90.0,
@@ -43,7 +43,7 @@
       "route_id": "21",
       "route_name": "Route 21",
       "total_trips": 3,
-      "tracked_vehicles": 4,
+      "tracked_vehicles": 3,
       "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -337,29 +337,29 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "21",
-      "route_name": "Route 21",
-      "total_trips": 3,
-      "tracked_vehicles": 4,
-      "ghost_trips": 1,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 33.33,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
       "route_id": "12",
       "route_name": "Route 12",
       "total_trips": 1,
-      "tracked_vehicles": 2,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "21",
+      "route_name": "Route 21",
+      "total_trips": 3,
+      "tracked_vehicles": 3,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 33.33,
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
@@ -380,7 +380,7 @@
       "start_time": "N/A",
       "start_date": "N/A",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 6226 is broadcasting off-schedule with no vehicle covering 37806695"
+      "reason": "Assigned vehicle 5712 is broadcasting off-schedule with no vehicle covering 37806695"
     },
     {
       "trip_id": "37804690",
@@ -388,7 +388,7 @@
       "start_time": "N/A",
       "start_date": "N/A",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 6257 is broadcasting off-schedule with no vehicle covering 37804690"
+      "reason": "Assigned vehicle 6320 is broadcasting off-schedule with no vehicle covering 37804690"
     },
     {
       "trip_id": "37843613",
@@ -396,7 +396,7 @@
       "start_time": "N/A",
       "start_date": "N/A",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 5721 is broadcasting off-schedule with no vehicle covering 37843613"
+      "reason": "Assigned vehicle 5708 is broadcasting off-schedule with no vehicle covering 37843613"
     }
   ],
   "headway_metrics": []

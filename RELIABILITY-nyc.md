@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Metropolitan Transportation Authority** in **New York, NY** (New York Metropolitan Area).
-> **Transit System:** MTA | **Location:** New York, NY | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-01T07:00:17.738000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** MTA | **Location:** New York, NY | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-02T07:00:17.767000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`47.5%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`32.61%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`100.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `120` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `63` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `57` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+141.0s` (`+2.4 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+141.0s` (`+2.4 min`) | Median schedule deviation |
+| **Scheduled Active Trips** | `92` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `62` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `30` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+178.0s` (`+3.0 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+178.0s` (`+3.0 min`) | Median schedule deviation |
 
 ---
 
@@ -23,11 +23,11 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 1 | 0.8% |
+| 🟢 **On-Time** | Within -60s to +300s | 1 | 1.1% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 57 | 47.5% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 30 | 32.6% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,14 +36,15 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route GS** | 11 | 1 | 10 | **`90.91%`** | `0.0%` | `+0.0s` |
-| **Route 3** | 10 | 2 | 8 | **`80.0%`** | `0.0%` | `+0.0s` |
+| **Route GS** | 7 | 1 | 6 | **`85.71%`** | `0.0%` | `+0.0s` |
 | **Route 5** | 4 | 1 | 3 | **`75.0%`** | `0.0%` | `+0.0s` |
-| **Route 1** | 13 | 7 | 6 | **`46.15%`** | `0.0%` | `+0.0s` |
-| **Route 7** | 22 | 12 | 10 | **`45.45%`** | `0.0%` | `+0.0s` |
-| **Route 6** | 26 | 15 | 11 | **`42.31%`** | `0.0%` | `+0.0s` |
-| **Route 2** | 18 | 12 | 6 | **`33.33%`** | `0.0%` | `+0.0s` |
-| **Route 4** | 15 | 12 | 3 | **`20.0%`** | `100.0%` | `+2.4 min` |
+| **Route 3** | 6 | 2 | 4 | **`66.67%`** | `0.0%` | `+0.0s` |
+| **Route 1** | 10 | 7 | 3 | **`30.0%`** | `0.0%` | `+0.0s` |
+| **Route 2** | 15 | 11 | 4 | **`26.67%`** | `0.0%` | `+0.0s` |
+| **Route 4** | 15 | 11 | 4 | **`26.67%`** | `100.0%` | `+3.0 min` |
+| **Route 6** | 18 | 14 | 4 | **`22.22%`** | `0.0%` | `+0.0s` |
+| **Route 7** | 14 | 12 | 2 | **`14.29%`** | `0.0%` | `+0.0s` |
+| **Route 7X** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -51,7 +52,7 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 4** | `+2.4 min (+141.0s)` | `+2.4 min (+141s)` | 12 | `100.0%` |
+| **Route 4** | `+3.0 min (+178.0s)` | `+3.0 min (+178s)` | 11 | `100.0%` |
 
 ---
 
@@ -69,21 +70,21 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `013000_6..N04X003` | Route 6 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `014050_6..S04X101` | Route 6 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `012050_6..S04X106` | Route 6 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `015000_6..N04X003` | Route 6 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `012550_1..S15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `013450_1..N15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `014550_1..S15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `282900_1..N15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `283450_1..S15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `283900_1..N15R` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `157350_2..N04R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `155350_2..N04R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `012350_2..N04R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `013900_2..S15R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `014900_2..S15R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `134050_2..S28R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `134600_2..N14R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `135150_2..S28R` | Route 2 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `012450_3..S88R` | Route 3 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `012550_3..N90R` | Route 3 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `014450_3..S88R` | Route 3 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `014550_3..N90R` | Route 3 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `003700_4..S13X056` | Route 4 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `009700_4..S13X056` | Route 4 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -91,14 +92,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-01 07:00:17` | `47.5%` | `100.0%` | 120 | 63 | `+141.0s` |
-| `2026-12-01 06:30:18` | `47.15%` | `100.0%` | 123 | 65 | `+141.0s` |
-| `2026-12-01 06:00:19` | `46.61%` | `100.0%` | 118 | 63 | `+141.0s` |
-| `2026-12-01 05:30:27` | `35.24%` | `0.0%` | 105 | 68 | `+0.0s` |
-| `2026-12-01 05:00:17` | `33.33%` | `0.0%` | 111 | 74 | `+0.0s` |
-| `2026-12-01 04:30:25` | `32.81%` | `0.0%` | 128 | 86 | `+0.0s` |
-| `2026-12-01 04:00:26` | `33.33%` | `0.0%` | 144 | 96 | `+0.0s` |
-| `2026-12-01 03:30:23` | `30.72%` | `0.0%` | 166 | 115 | `+0.0s` |
+| `2026-12-02 07:00:17` | `32.61%` | `100.0%` | 92 | 62 | `+178.0s` |
+| `2026-12-02 06:30:18` | `32.99%` | `100.0%` | 97 | 65 | `+178.0s` |
+| `2026-12-02 06:00:18` | `30.61%` | `100.0%` | 98 | 68 | `+178.0s` |
+| `2026-12-02 05:30:19` | `34.55%` | `100.0%` | 110 | 71 | `+178.0s` |
+| `2026-12-02 05:00:18` | `32.17%` | `100.0%` | 115 | 77 | `+178.0s` |
+| `2026-12-02 04:30:18` | `32.84%` | `100.0%` | 134 | 90 | `+178.0s` |
+| `2026-12-02 04:00:28` | `37.04%` | `100.0%` | 162 | 102 | `+178.0s` |
+| `2026-12-02 03:30:17` | `33.15%` | `100.0%` | 184 | 123 | `+178.0s` |
 
 ---
 
@@ -110,4 +111,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-01T07:00:17.738000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-02T07:00:17.767000+00:00`.*

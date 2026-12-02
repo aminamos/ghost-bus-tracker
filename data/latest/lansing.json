@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-01T07:00:17.491000+00:00",
-  "feed_timestamp": 1796108408,
+  "scan_time": "2026-12-02T07:00:17.507000+00:00",
+  "feed_timestamp": 1796194812,
   "agency": "Capital Area Transportation Authority",
   "city": "Lansing, MI",
   "transit_system": "CATA",
@@ -28,8 +28,8 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "12616",
-      "route_name": "Route 12616",
+      "route_id": "12615",
+      "route_name": "Route 12615",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 1,
@@ -44,12 +44,12 @@
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "4341075",
-      "route_id": "12616",
+      "trip_id": "4340380",
+      "route_id": "12615",
       "start_time": "N/A",
-      "start_date": "20261201",
+      "start_date": "20261202",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8019 is broadcasting off-schedule with no vehicle covering 4341075"
+      "reason": "Assigned vehicle 8016 is broadcasting off-schedule with no vehicle covering 4340380"
     }
   ],
   "headway_metrics": []

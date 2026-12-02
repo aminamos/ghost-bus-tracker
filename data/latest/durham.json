@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-01T07:00:17.783000+00:00",
-  "feed_timestamp": 1796108404,
+  "scan_time": "2026-12-02T07:00:17.767000+00:00",
+  "feed_timestamp": 1796194803,
   "agency": "Durham Region Transit",
   "city": "Durham, ON",
   "transit_system": "DRT",
@@ -9,7 +9,7 @@
   "country": "Canada",
   "source": "live",
   "total_scheduled_trips": 16,
-  "total_tracked_vehicles": 7,
+  "total_tracked_vehicles": 8,
   "total_ghost_trips": 3,
   "ghost_bus_rate_pct": 18.75,
   "vehicle_tracking_rate_pct": 81.25,
@@ -57,20 +57,6 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "N1",
-      "route_name": "Route N1",
-      "total_trips": 9,
-      "tracked_vehicles": 5,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
       "route_id": "N2",
       "route_name": "Route N2",
       "total_trips": 7,
@@ -83,32 +69,46 @@
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
+    },
+    {
+      "route_id": "N1",
+      "route_name": "Route N1",
+      "total_trips": 9,
+      "tracked_vehicles": 5,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
     }
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "5159__491001_Timetable_-_2026-12",
-      "route_id": "N2",
-      "start_time": "N/A",
-      "start_date": "20261201",
-      "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 5159__491001_Timetable_-_2026-12"
-    },
-    {
       "trip_id": "417__491001_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261201",
+      "start_date": "20261202",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 417__491001_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6140 is broadcasting off-schedule with no vehicle covering 417__491001_Timetable_-_2026-12"
+    },
+    {
+      "trip_id": "5159__491001_Timetable_-_2026-12",
+      "route_id": "N2",
+      "start_time": "N/A",
+      "start_date": "20261202",
+      "status": "SCHEDULED",
+      "reason": "Assigned vehicle 6140 is broadcasting off-schedule with no vehicle covering 5159__491001_Timetable_-_2026-12"
     },
     {
       "trip_id": "406__491001_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261201",
+      "start_date": "20261202",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8508 is broadcasting off-schedule with no vehicle covering 406__491001_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6140 is broadcasting off-schedule with no vehicle covering 406__491001_Timetable_-_2026-12"
     }
   ],
   "headway_metrics": []
