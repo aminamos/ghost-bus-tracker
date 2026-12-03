@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-02T07:00:18.114000+00:00",
-  "feed_timestamp": 1796194818,
+  "scan_time": "2026-12-03T07:00:26.187000+00:00",
+  "feed_timestamp": 1796281222,
   "agency": "Knoxville Area Transit",
   "city": "Knoxville, TN",
   "transit_system": "KAT",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 2,
+  "total_tracked_vehicles": 3,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
   "vehicle_tracking_rate_pct": 0.0,

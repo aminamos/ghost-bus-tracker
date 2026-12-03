@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Valley Metro** in **Phoenix, AZ** (Phoenix–Mesa Metropolitan Area, Arizona).
-> **Transit System:** Valley Metro | **Location:** Phoenix, AZ | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-02T07:00:18.312000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** Valley Metro | **Location:** Phoenix, AZ | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-03T07:00:25.261000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -10,12 +10,12 @@
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
 | **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`53.97%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `63` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `350` | GPS transponders broadcasting valid coordinates |
+| **On-Time Adherence** | **`68.89%`** | Departures within standard window (-1m to +5m) |
+| **Scheduled Active Trips** | `46` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `368` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+250.4s` (`+4.2 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+90.0s` (`+1.5 min`) | Median schedule deviation |
+| **Mean Delay** | `+162.7s` (`+2.7 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+16.0s` (`+0.3 min`) | Median schedule deviation |
 
 ---
 
@@ -23,10 +23,10 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 34 | 54.0% |
-| ⏩ **Early Departure** | More than 1 min ahead of schedule | 11 | 17.5% |
-| 🟡 **Minor Delay** | +5m to +15m late | 15 | 23.8% |
-| 🔴 **Severe Delay** | Over 15m late | 3 | 4.8% |
+| 🟢 **On-Time** | Within -60s to +300s | 31 | 67.4% |
+| ⏩ **Early Departure** | More than 1 min ahead of schedule | 9 | 19.6% |
+| 🟡 **Minor Delay** | +5m to +15m late | 3 | 6.5% |
+| 🔴 **Severe Delay** | Over 15m late | 2 | 4.3% |
 | 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0.0% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
@@ -36,16 +36,16 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 19** | 4 | 4 | 0 | **`0.0%`** | `100.0%` | `+0.2 min` |
-| **Route 35** | 5 | 5 | 0 | **`0.0%`** | `40.0%` | `+0.5 min` |
-| **Route 16** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `-26.0s` |
-| **Route 27** | 3 | 3 | 0 | **`0.0%`** | `33.33%` | `+1.5 min` |
-| **Route 3** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `+1.7 min` |
-| **Route 41** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `+2.7 min` |
-| **Route 17** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `+15.3 min` |
-| **Route 70** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `+35.1 min` |
-| **Route 44** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `+2.5 min` |
-| **Route 50** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `+0.8 min` |
+| **Route 19** | 4 | 4 | 0 | **`0.0%`** | `100.0%` | `+0.8 min` |
+| **Route 35** | 5 | 5 | 0 | **`0.0%`** | `40.0%` | `+1.7 min` |
+| **Route 16** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `-22.5s` |
+| **Route 27** | 3 | 3 | 0 | **`0.0%`** | `66.67%` | `+0.6 min` |
+| **Route 3** | 3 | 3 | 0 | **`0.0%`** | `66.67%` | `+6.1 min` |
+| **Route 41** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `-36.5s` |
+| **Route 17** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `-14.0s` |
+| **Route 70** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `+6.7 min` |
+| **Route 50** | 2 | 3 | 0 | **`0.0%`** | `100.0%` | `-24.0s` |
+| **Route 0** | 2 | 2 | 0 | **`0.0%`** | `50.0%` | `+1.1 min` |
 
 ---
 
@@ -53,16 +53,16 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 70** | `+35.1 min (+2107.0s)` | `+69.9 min (+4192s)` | 2 | `50.0%` |
-| **Route 17** | `+15.3 min (+919.0s)` | `+17.6 min (+1056s)` | 2 | `0.0%` |
-| **Route 45** | `+11.2 min (+670.0s)` | `+11.2 min (+670s)` | 1 | `0.0%` |
-| **Route 32** | `+10.8 min (+647.0s)` | `+10.8 min (+647s)` | 1 | `0.0%` |
-| **Route S** | `+8.5 min (+510.0s)` | `+8.5 min (+510s)` | 1 | `0.0%` |
-| **Route B** | `+6.8 min (+405.0s)` | `+21.0 min (+1260s)` | 8 | `50.0%` |
-| **Route A** | `+5.6 min (+336.0s)` | `+14.0 min (+840s)` | 5 | `60.0%` |
-| **Route 51** | `+4.8 min (+285.0s)` | `+4.8 min (+285s)` | 1 | `100.0%` |
-| **Route DBUZ** | `+4.5 min (+267.0s)` | `+4.5 min (+267s)` | 1 | `100.0%` |
-| **Route 7** | `+3.5 min (+212.8s)` | `+11.1 min (+667s)` | 4 | `50.0%` |
+| **Route 138** | `+33.5 min (+2007.5s)` | `+65.0 min (+3902s)` | 2 | `50.0%` |
+| **Route 70** | `+6.7 min (+403.0s)` | `+10.6 min (+638s)` | 2 | `50.0%` |
+| **Route 3** | `+6.1 min (+363.3s)` | `+18.5 min (+1110s)` | 3 | `66.67%` |
+| **Route 29** | `+4.7 min (+282.0s)` | `+5.0 min (+298s)` | 2 | `100.0%` |
+| **Route 51** | `+3.0 min (+183.0s)` | `+3.0 min (+183s)` | 2 | `100.0%` |
+| **Route 35** | `+1.7 min (+103.0s)` | `+11.7 min (+702s)` | 5 | `40.0%` |
+| **Route 7** | `+1.5 min (+90.2s)` | `+5.9 min (+352s)` | 4 | `50.0%` |
+| **Route 44** | `+1.3 min (+76.0s)` | `+1.3 min (+76s)` | 1 | `100.0%` |
+| **Route 0** | `+1.1 min (+69.0s)` | `+3.5 min (+212s)` | 2 | `50.0%` |
+| **Route 45** | `+1.1 min (+65.0s)` | `+1.1 min (+65s)` | 1 | `100.0%` |
 
 ---
 
@@ -88,14 +88,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-02 07:00:18` | `0.0%` | `53.97%` | 63 | 350 | `+250.4s` |
-| `2026-12-02 06:30:18` | `0.0%` | `66.23%` | 155 | 391 | `+199.7s` |
-| `2026-12-02 06:00:19` | `3.82%` | `78.09%` | 262 | 420 | `+125.4s` |
-| `2026-12-02 05:30:20` | `4.28%` | `79.58%` | 304 | 477 | `+170.7s` |
-| `2026-12-02 05:00:18` | `4.82%` | `76.65%` | 353 | 505 | `+179.0s` |
-| `2026-12-02 04:30:19` | `5.28%` | `80.85%` | 379 | 506 | `+182.4s` |
-| `2026-12-02 04:00:28` | `3.12%` | `82.46%` | 417 | 572 | `+179.1s` |
-| `2026-12-02 03:30:18` | `4.12%` | `80.43%` | 437 | 615 | `+165.4s` |
+| `2026-12-03 07:00:25` | `0.0%` | `68.89%` | 46 | 368 | `+162.7s` |
+| `2026-12-03 06:30:19` | `0.0%` | `75.76%` | 132 | 400 | `+182.8s` |
+| `2026-12-03 06:00:18` | `4.0%` | `78.75%` | 250 | 434 | `+197.6s` |
+| `2026-12-03 05:30:20` | `3.78%` | `78.14%` | 291 | 479 | `+171.0s` |
+| `2026-12-03 05:00:19` | `3.43%` | `73.0%` | 350 | 498 | `+178.3s` |
+| `2026-12-03 04:30:20` | `4.5%` | `74.24%` | 378 | 499 | `+203.5s` |
+| `2026-12-03 04:00:19` | `4.49%` | `75.13%` | 401 | 563 | `+198.5s` |
+| `2026-12-03 03:30:20` | `3.85%` | `81.66%` | 416 | 594 | `+174.8s` |
 
 ---
 
@@ -107,4 +107,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-02T07:00:18.312000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-03T07:00:25.261000+00:00`.*
