@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-03T07:00:24.562000+00:00",
-  "feed_timestamp": 1796281207,
+  "scan_time": "2026-12-04T07:00:19.631000+00:00",
+  "feed_timestamp": 1796367610,
   "agency": "Halifax Transit",
   "city": "Halifax, NS",
   "transit_system": "Halifax Transit",
@@ -8,9 +8,9 @@
   "state": "Nova Scotia",
   "country": "Canada",
   "source": "live",
-  "total_scheduled_trips": 286,
+  "total_scheduled_trips": 257,
   "total_tracked_vehicles": 0,
-  "total_ghost_trips": 286,
+  "total_ghost_trips": 257,
   "ghost_bus_rate_pct": 100.0,
   "vehicle_tracking_rate_pct": 0.0,
   "overall_on_time_pct": 0.0,
@@ -19,7 +19,7 @@
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 286,
+    "ghost": 257,
     "canceled": 0
   },
   "mean_delay_sec": 0.0,
@@ -110,20 +110,6 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "24",
-      "route_name": "Route 24",
-      "total_trips": 29,
-      "tracked_vehicles": 0,
-      "ghost_trips": 29,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 100.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
       "route_id": "135",
       "route_name": "Route 135",
       "total_trips": 7,
@@ -141,11 +127,11 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "56",
-      "route_name": "Route 56",
-      "total_trips": 36,
+      "route_id": "9A",
+      "route_name": "Route 9A",
+      "total_trips": 64,
       "tracked_vehicles": 0,
-      "ghost_trips": 36,
+      "ghost_trips": 64,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -155,11 +141,11 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "9A",
-      "route_name": "Route 9A",
-      "total_trips": 64,
+      "route_id": "10C",
+      "route_name": "Route 10C",
+      "total_trips": 46,
       "tracked_vehicles": 0,
-      "ghost_trips": 64,
+      "ghost_trips": 46,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -197,11 +183,11 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "72",
-      "route_name": "Route 72",
-      "total_trips": 30,
+      "route_id": "56",
+      "route_name": "Route 56",
+      "total_trips": 36,
       "tracked_vehicles": 0,
-      "ghost_trips": 30,
+      "ghost_trips": 36,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -211,11 +197,11 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "10C",
-      "route_name": "Route 10C",
-      "total_trips": 46,
+      "route_id": "72",
+      "route_name": "Route 72",
+      "total_trips": 30,
       "tracked_vehicles": 0,
-      "ghost_trips": 46,
+      "ghost_trips": 30,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -237,140 +223,126 @@
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
-    },
-    {
-      "route_id": "24",
-      "route_name": "Route 24",
-      "total_trips": 29,
-      "tracked_vehicles": 0,
-      "ghost_trips": 29,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 100.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
     }
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "4697128",
-      "route_id": "56",
-      "start_time": "08:47:00",
-      "start_date": "20261203",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "4702413",
+      "trip_id": "4702446",
       "route_id": "9A",
-      "start_time": "06:56:00",
-      "start_date": "20261203",
+      "start_time": "16:35:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4702644",
-      "route_id": "9B",
-      "start_time": "09:00:00",
-      "start_date": "20261203",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "4702646",
-      "route_id": "9B",
-      "start_time": "11:00:00",
-      "start_date": "20261203",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "4702435",
+      "trip_id": "4702426",
       "route_id": "9A",
-      "start_time": "13:20:00",
-      "start_date": "20261203",
+      "start_time": "10:20:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4702441",
+      "trip_id": "4702432",
       "route_id": "9A",
-      "start_time": "15:20:00",
-      "start_date": "20261203",
+      "start_time": "12:20:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4702449",
+      "trip_id": "4702438",
       "route_id": "9A",
-      "start_time": "17:30:00",
-      "start_date": "20261203",
+      "start_time": "14:20:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4690664",
-      "route_id": "10B",
-      "start_time": "14:52:00",
-      "start_date": "20261203",
+      "trip_id": "4702418",
+      "route_id": "9A",
+      "start_time": "07:56:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4690669",
-      "route_id": "10B",
-      "start_time": "16:32:00",
-      "start_date": "20261203",
+      "trip_id": "4702420",
+      "route_id": "9A",
+      "start_time": "08:25:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4697125",
-      "route_id": "56",
-      "start_time": "07:17:00",
-      "start_date": "20261203",
+      "trip_id": "4702427",
+      "route_id": "9A",
+      "start_time": "10:35:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4699216",
-      "route_id": "72",
-      "start_time": "09:02:00",
-      "start_date": "20261203",
+      "trip_id": "4702433",
+      "route_id": "9A",
+      "start_time": "12:35:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4699220",
-      "route_id": "72",
-      "start_time": "11:00:00",
-      "start_date": "20261203",
+      "trip_id": "4702439",
+      "route_id": "9A",
+      "start_time": "14:35:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4699212",
-      "route_id": "72",
-      "start_time": "06:57:00",
-      "start_date": "20261203",
+      "trip_id": "4716647",
+      "route_id": "9A",
+      "start_time": "16:50:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
     {
-      "trip_id": "4690654",
-      "route_id": "10B",
-      "start_time": "10:30:00",
-      "start_date": "20261203",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "4690966",
+      "trip_id": "4690969",
       "route_id": "10C",
-      "start_time": "12:15:00",
-      "start_date": "20261203",
+      "start_time": "13:45:00",
+      "start_date": "20261204",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "4702666",
+      "route_id": "9B",
+      "start_time": "23:55:00",
+      "start_date": "20261204",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "4690663",
+      "route_id": "10B",
+      "start_time": "14:32:00",
+      "start_date": "20261204",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "4702651",
+      "route_id": "9B",
+      "start_time": "15:30:00",
+      "start_date": "20261204",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "4690986",
+      "route_id": "10C",
+      "start_time": "19:34:00",
+      "start_date": "20261204",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     }

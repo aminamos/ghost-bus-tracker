@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **York Region Transit** in **York Region, ON** (Regional Municipality of York, Ontario).
-> **Transit System:** YRT | **Location:** York Region, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-03T07:00:26.023000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** YRT | **Location:** York Region, ON | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-04T07:00:20.292000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,12 +9,12 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`16.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`95.24%`** | Departures within standard window (-1m to +5m) |
+| **Ghost Bus Rate** | **`8.0%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`91.3%`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `25` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `15` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `4` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+48.8s` (`+0.8 min`) | Average delay across all active tracked runs |
+| **Confirmed Ghost Trips** | `2` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+75.2s` (`+1.3 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
 ---
@@ -23,11 +23,11 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 20 | 80.0% |
+| 🟢 **On-Time** | Within -60s to +300s | 21 | 84.0% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 1 | 4.0% |
-| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
+| 🟡 **Minor Delay** | +5m to +15m late | 1 | 4.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 4 | 16.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 2 | 8.0% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,10 +36,10 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 20** | 7 | 4 | 3 | **`42.86%`** | `100.0%` | `+1.1 min` |
-| **Route 9899** | 5 | 4 | 1 | **`20.0%`** | `100.0%` | `+1.3 min` |
-| **Route 77** | 6 | 4 | 0 | **`0.0%`** | `100.0%` | `+1.4 min` |
-| **Route 107** | 6 | 2 | 0 | **`0.0%`** | `100.0%` | `+0.1 min` |
+| **Route 9899** | 5 | 4 | 1 | **`20.0%`** | `75.0%` | `+4.4 min` |
+| **Route 20** | 7 | 4 | 1 | **`14.29%`** | `100.0%` | `+0.6 min` |
+| **Route 77** | 6 | 4 | 0 | **`0.0%`** | `100.0%` | `+1.2 min` |
+| **Route 107** | 6 | 2 | 0 | **`0.0%`** | `100.0%` | `+0.3 min` |
 
 ---
 
@@ -47,10 +47,10 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 77** | `+1.4 min (+83.2s)` | `+3.0 min (+182s)` | 4 | `100.0%` |
-| **Route 9899** | `+1.3 min (+79.5s)` | `+3.4 min (+203s)` | 4 | `100.0%` |
-| **Route 20** | `+1.1 min (+64.0s)` | `+3.4 min (+201s)` | 4 | `100.0%` |
-| **Route 107** | `+0.1 min (+3.7s)` | `+1.0 min (+58s)` | 2 | `100.0%` |
+| **Route 9899** | `+4.4 min (+266.2s)` | `+13.5 min (+811s)` | 4 | `75.0%` |
+| **Route 77** | `+1.2 min (+74.5s)` | `+2.8 min (+169s)` | 4 | `100.0%` |
+| **Route 20** | `+0.6 min (+35.2s)` | `+3.8 min (+225s)` | 4 | `100.0%` |
+| **Route 107** | `+0.3 min (+18.3s)` | `+1.9 min (+113s)` | 2 | `100.0%` |
 
 ---
 
@@ -60,10 +60,10 @@
 
 | Route | Nominal Headway | Observed Headway | Excess Wait Time (EWT) | Regularity Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 20** | ~11.0m | ~11.0m | **`+0.0 min`** | `87.5 / 100` |
-| **Route 77** | ~10.0m | ~10.0m | **`+0.0 min`** | `87.9 / 100` |
-| **Route 9899** | ~17.5m | ~17.5m | **`+0.0 min`** | `92.8 / 100` |
-| **Route 107** | ~6.0m | ~6.0m | **`+0.0 min`** | `92.3 / 100` |
+| **Route 9899** | ~17.5m | ~17.5m | **`+0.0 min`** | `69.6 / 100` |
+| **Route 20** | ~11.0m | ~11.0m | **`+0.0 min`** | `87.1 / 100` |
+| **Route 77** | ~10.0m | ~10.0m | **`+0.0 min`** | `88.7 / 100` |
+| **Route 107** | ~6.0m | ~6.0m | **`+0.0 min`** | `88.2 / 100` |
 
 ---
 
@@ -71,10 +71,8 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `2024938` | Route 20 | `02:03:00` | `SCHEDULED` | Assigned vehicle C2017 is broadcasting off-schedule with no vehicle covering 2024938 |
-| `2025027` | Route 20 | `02:04:00` | `SCHEDULED` | Assigned vehicle C2022 is broadcasting off-schedule with no vehicle covering 2025027 |
-| `2024940` | Route 20 | `02:47:00` | `SCHEDULED` | Assigned vehicle C2022 is broadcasting off-schedule with no vehicle covering 2024940 |
-| `2022510` | Route 9899 | `01:58:00` | `SCHEDULED` | Assigned vehicle M1401 is broadcasting off-schedule with no vehicle covering 2022510 |
+| `2022519` | Route 9899 | `01:55:00` | `SCHEDULED` | Assigned vehicle M1410 is broadcasting off-schedule with no vehicle covering 2022519 |
+| `2024938` | Route 20 | `02:03:00` | `SCHEDULED` | Assigned vehicle C1824 is broadcasting off-schedule with no vehicle covering 2024938 |
 
 ---
 
@@ -82,14 +80,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-03 07:00:26` | `16.0%` | `95.24%` | 25 | 15 | `+48.8s` |
-| `2026-12-03 06:30:18` | `0.0%` | `82.35%` | 34 | 19 | `+91.4s` |
-| `2026-12-03 06:00:17` | `2.22%` | `90.91%` | 45 | 29 | `+58.8s` |
-| `2026-12-03 05:30:20` | `5.88%` | `85.94%` | 68 | 46 | `+94.7s` |
-| `2026-12-03 05:00:20` | `10.42%` | `87.21%` | 96 | 63 | `+73.8s` |
-| `2026-12-03 04:30:20` | `8.06%` | `86.84%` | 124 | 74 | `+59.9s` |
-| `2026-12-03 04:00:18` | `6.49%` | `88.89%` | 154 | 86 | `+56.5s` |
-| `2026-12-03 03:30:20` | `7.73%` | `91.62%` | 181 | 96 | `+53.2s` |
+| `2026-12-04 07:00:20` | `8.0%` | `91.3%` | 25 | 15 | `+75.2s` |
+| `2026-12-04 06:30:20` | `2.94%` | `78.79%` | 34 | 19 | `+69.2s` |
+| `2026-12-04 06:00:17` | `4.44%` | `81.4%` | 45 | 28 | `+142.6s` |
+| `2026-12-04 05:30:21` | `8.82%` | `90.32%` | 68 | 45 | `+82.6s` |
+| `2026-12-04 05:00:18` | `10.42%` | `83.72%` | 96 | 61 | `+107.0s` |
+| `2026-12-04 04:30:17` | `8.0%` | `82.61%` | 125 | 74 | `+108.0s` |
+| `2026-12-04 04:00:17` | `9.09%` | `87.86%` | 154 | 85 | `+62.4s` |
+| `2026-12-04 03:30:21` | `6.63%` | `91.72%` | 181 | 98 | `+78.9s` |
 
 ---
 
@@ -101,4 +99,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-03T07:00:26.023000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-04T07:00:20.292000+00:00`.*

@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Capital Metropolitan Transportation Authority** in **Austin, TX** (Austin–Round Rock Metropolitan Area, Texas).
-> **Transit System:** CapMetro | **Location:** Austin, TX | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-03T07:00:27.278000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** CapMetro | **Location:** Austin, TX | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-04T07:00:21.378000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`97.3%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`47.83%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `1924` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `203` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `1872` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `-32.6s` (`-0.5 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `-30.0s` (`-0.5 min`) | Median schedule deviation |
+| **Ghost Bus Rate** | **`97.29%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`47.62%`** | Departures within standard window (-1m to +5m) |
+| **Scheduled Active Trips** | `1953` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `179` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `1900` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `-44.3s` (`-0.7 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `-39.0s` (`-0.7 min`) | Median schedule deviation |
 
 ---
 
@@ -23,12 +23,12 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 11 | 0.6% |
+| 🟢 **On-Time** | Within -60s to +300s | 10 | 0.5% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 10 | 0.5% |
-| 🟡 **Minor Delay** | +5m to +15m late | 2 | 0.1% |
+| 🟡 **Minor Delay** | +5m to +15m late | 1 | 0.1% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1872 | 97.3% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1900 | 97.3% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 4 | 0.2% |
 
 ---
 
@@ -53,7 +53,7 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 485** | `+0.7 min (+41.8s)` | `+1.4 min (+81s)` | 3 | `100.0%` |
+| **Route 485** | `+0.7 min (+41.0s)` | `+1.3 min (+79s)` | 2 | `100.0%` |
 
 ---
 
@@ -63,10 +63,10 @@
 
 | Route | Nominal Headway | Observed Headway | Excess Wait Time (EWT) | Regularity Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 481** | ~25.0m | ~25.0m | **`+0.0 min`** | `83.9 / 100` |
+| **Route 481** | ~25.0m | ~25.0m | **`+0.0 min`** | `87.8 / 100` |
 | **Route 483** | ~30.0m | ~30.0m | **`+0.0 min`** | `89.1 / 100` |
-| **Route 485** | ~35.0m | ~35.0m | **`+0.0 min`** | `98.1 / 100` |
-| **Route 483** | ~30.0m | ~30.0m | **`+0.0 min`** | `99.3 / 100` |
+| **Route 483** | ~30.0m | ~30.0m | **`+0.0 min`** | `97.2 / 100` |
+| **Route 485** | ~35.0m | ~35.0m | **`+0.0 min`** | `98.2 / 100` |
 
 ---
 
@@ -96,14 +96,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-03 07:00:27` | `97.3%` | `47.83%` | 1924 | 203 | `-32.6s` |
-| `2026-12-03 06:30:21` | `96.33%` | `51.52%` | 1933 | 223 | `-38.3s` |
-| `2026-12-03 05:30:20` | `92.19%` | `55.41%` | 1973 | 257 | `-6.1s` |
-| `2026-12-03 05:00:20` | `88.81%` | `57.14%` | 2010 | 263 | `-17.3s` |
-| `2026-12-03 04:30:21` | `85.26%` | `59.12%` | 2056 | 268 | `-7.9s` |
-| `2026-12-03 04:00:19` | `81.96%` | `62.35%` | 2106 | 279 | `-17.5s` |
-| `2026-12-03 03:30:21` | `78.48%` | `63.92%` | 2147 | 292 | `-7.4s` |
-| `2026-12-03 03:00:21` | `77.46%` | `62.5%` | 2165 | 305 | `+44.6s` |
+| `2026-12-04 07:00:21` | `97.29%` | `47.62%` | 1953 | 179 | `-44.3s` |
+| `2026-12-04 06:30:22` | `96.43%` | `53.12%` | 1959 | 212 | `-35.7s` |
+| `2026-12-04 06:00:18` | `94.69%` | `48.94%` | 1979 | 236 | `-26.7s` |
+| `2026-12-04 05:30:21` | `92.3%` | `52.7%` | 2000 | 250 | `-52.9s` |
+| `2026-12-04 05:00:21` | `88.78%` | `58.49%` | 2041 | 251 | `-8.2s` |
+| `2026-12-04 04:30:18` | `85.3%` | `60.74%` | 2089 | 263 | `-12.8s` |
+| `2026-12-04 04:00:21` | `82.06%` | `64.6%` | 2135 | 274 | `-12.8s` |
+| `2026-12-04 03:30:29` | `79.22%` | `68.95%` | 2170 | 281 | `-14.6s` |
 
 ---
 
@@ -115,4 +115,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-03T07:00:27.278000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-04T07:00:21.378000+00:00`.*

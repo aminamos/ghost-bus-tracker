@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Central Florida Regional Transportation Authority** in **Orlando, FL** (Orlando Metropolitan Area, Florida).
-> **Transit System:** LYNX | **Location:** Orlando, FL | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-03T06:30:17.696000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** LYNX | **Location:** Orlando, FL | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-04T06:00:17.556000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`12.5%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`50.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `8` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `4` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `1` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+341.5s` (`+5.7 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+356.5s` (`+5.9 min`) | Median schedule deviation |
+| **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`46.67%`** | Departures within standard window (-1m to +5m) |
+| **Scheduled Active Trips** | `16` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `14` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+355.5s` (`+5.9 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+325.0s` (`+5.4 min`) | Median schedule deviation |
 
 ---
 
@@ -23,12 +23,12 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 2 | 25.0% |
+| 🟢 **On-Time** | Within -60s to +300s | 7 | 43.8% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
-| 🟡 **Minor Delay** | +5m to +15m late | 2 | 25.0% |
+| 🟡 **Minor Delay** | +5m to +15m late | 8 | 50.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1 | 12.5% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 3 | 37.5% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0.0% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 1 | 6.2% |
 
 ---
 
@@ -36,8 +36,9 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 17577** | 2 | 0 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 17567** | 3 | 3 | 0 | **`0.0%`** | `33.33%` | `+6.9 min` |
+| **Route 17567** | 5 | 4 | 0 | **`0.0%`** | `40.0%` | `+4.4 min` |
+| **Route 17585** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `+3.0 min` |
+| **Route 17604** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `+3.0 min` |
 
 ---
 
@@ -45,8 +46,15 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 17567** | `+6.9 min (+414.7s)` | `+10.1 min (+607s)` | 3 | `33.33%` |
-| **Route 17598** | `+2.0 min (+122.0s)` | `+2.0 min (+122s)` | 1 | `100.0%` |
+| **Route 17608** | `+13.4 min (+802.0s)` | `+13.4 min (+802s)` | 1 | `0.0%` |
+| **Route 17591** | `+11.7 min (+703.0s)` | `+11.7 min (+703s)` | 1 | `0.0%` |
+| **Route 17614** | `+10.3 min (+618.0s)` | `+10.3 min (+618s)` | 1 | `0.0%` |
+| **Route 17579** | `+10.2 min (+615.0s)` | `+10.2 min (+615s)` | 1 | `0.0%` |
+| **Route 17600** | `+8.2 min (+493.0s)` | `+8.2 min (+493s)` | 1 | `0.0%` |
+| **Route 17567** | `+4.4 min (+263.4s)` | `+6.3 min (+380s)` | 4 | `40.0%` |
+| **Route 17585** | `+3.0 min (+179.5s)` | `+4.4 min (+266s)` | 2 | `100.0%` |
+| **Route 17604** | `+3.0 min (+179.5s)` | `+3.0 min (+182s)` | 2 | `100.0%` |
+| **Route 17574** | `+1.1 min (+66.0s)` | `+1.1 min (+66s)` | 1 | `100.0%` |
 
 ---
 
@@ -64,7 +72,7 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `2202047` | Route 17585 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| *Zero ghost trips detected! All scheduled runs have verified GPS transponders.* | - | - | - | - |
 
 ---
 
@@ -72,14 +80,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-03 06:30:17` | `12.5%` | `50.0%` | 8 | 4 | `+341.5s` |
-| `2026-12-03 06:00:17` | `0.0%` | `71.43%` | 15 | 13 | `+256.6s` |
-| `2026-12-03 04:00:17` | `0.0%` | `87.3%` | 126 | 70 | `+137.0s` |
-| `2026-12-03 02:30:17` | `1.09%` | `89.71%` | 275 | 106 | `+116.9s` |
-| `2026-12-03 02:00:18` | `1.16%` | `87.68%` | 345 | 126 | `+123.4s` |
-| `2026-12-03 01:00:18` | `0.22%` | `86.0%` | 459 | 153 | `+162.6s` |
-| `2026-12-03 00:00:17` | `0.5%` | `78.96%` | 604 | 186 | `+233.5s` |
-| `2026-12-02 23:00:18` | `1.33%` | `79.38%` | 753 | 212 | `+225.5s` |
+| `2026-12-04 06:00:17` | `0.0%` | `46.67%` | 16 | 14 | `+355.5s` |
+| `2026-12-04 05:00:17` | `0.0%` | `74.07%` | 54 | 42 | `+208.2s` |
+| `2026-12-04 04:30:17` | `0.0%` | `72.73%` | 88 | 56 | `+216.1s` |
+| `2026-12-04 04:00:17` | `0.0%` | `82.4%` | 125 | 72 | `+173.6s` |
+| `2026-12-04 03:00:17` | `0.0%` | `86.4%` | 229 | 102 | `+135.3s` |
+| `2026-12-04 01:00:17` | `1.71%` | `79.91%` | 468 | 154 | `+209.9s` |
+| `2026-12-04 00:30:18` | `0.54%` | `80.47%` | 553 | 174 | `+241.2s` |
+| `2026-12-04 00:00:18` | `1.14%` | `77.19%` | 612 | 189 | `+280.4s` |
 
 ---
 
@@ -91,4 +99,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-03T06:30:17.696000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-04T06:00:17.556000+00:00`.*

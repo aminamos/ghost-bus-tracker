@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-03T07:00:18.841000+00:00",
-  "feed_timestamp": 1796281213,
+  "scan_time": "2026-12-04T07:00:18.069000+00:00",
+  "feed_timestamp": 1796367601,
   "agency": "Capital Area Transportation Authority",
   "city": "Lansing, MI",
   "transit_system": "CATA",
@@ -8,55 +8,39 @@
   "state": "Michigan",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 3,
-  "total_tracked_vehicles": 3,
+  "total_scheduled_trips": 2,
+  "total_tracked_vehicles": 2,
   "total_ghost_trips": 1,
-  "ghost_bus_rate_pct": 33.33,
-  "vehicle_tracking_rate_pct": 66.67,
-  "overall_on_time_pct": 100.0,
+  "ghost_bus_rate_pct": 50.0,
+  "vehicle_tracking_rate_pct": 50.0,
+  "overall_on_time_pct": 0.0,
   "delay_distribution": {
     "early": 0,
-    "on_time": 2,
+    "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
     "ghost": 1,
     "canceled": 0
   },
-  "mean_delay_sec": 5.0,
-  "median_delay_sec": 5.0,
-  "worst_routes_by_ghost": [
-    {
-      "route_id": "12615",
-      "route_name": "Route 12615",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 2,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 5.0,
-      "max_delay_sec": 8
-    }
-  ],
-  "most_delayed_routes": [
-    {
-      "route_id": "12615",
-      "route_name": "Route 12615",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 2,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 5.0,
-      "max_delay_sec": 8
-    }
-  ],
+  "mean_delay_sec": 0.0,
+  "median_delay_sec": 0.0,
+  "worst_routes_by_ghost": [],
+  "most_delayed_routes": [],
   "route_metrics": [
+    {
+      "route_id": "12622",
+      "route_name": "Route 12622",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
     {
       "route_id": "12616",
       "route_name": "Route 12616",
@@ -70,30 +54,16 @@
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
-    },
-    {
-      "route_id": "12615",
-      "route_name": "Route 12615",
-      "total_trips": 2,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 2,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 5.0,
-      "max_delay_sec": 8
     }
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "4341587",
+      "trip_id": "4341795",
       "route_id": "12616",
       "start_time": "N/A",
-      "start_date": "20261203",
+      "start_date": "20261204",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8013 is broadcasting off-schedule with no vehicle covering 4341587"
+      "reason": "Assigned vehicle 8019 is broadcasting off-schedule with no vehicle covering 4341795"
     }
   ],
   "headway_metrics": []
