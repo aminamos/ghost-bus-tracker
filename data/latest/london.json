@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-04T07:00:19.711000+00:00",
-  "feed_timestamp": 1796367616,
+  "scan_time": "2026-12-05T07:00:19.847000+00:00",
+  "feed_timestamp": 1796454014,
   "agency": "London Transit Commission",
   "city": "London, ON",
   "transit_system": "LTC",
@@ -8,53 +8,24 @@
   "state": "Ontario",
   "country": "Canada",
   "source": "live",
-  "total_scheduled_trips": 3,
-  "total_tracked_vehicles": 3,
+  "total_scheduled_trips": 1,
+  "total_tracked_vehicles": 1,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
   "vehicle_tracking_rate_pct": 100.0,
-  "overall_on_time_pct": 33.33,
+  "overall_on_time_pct": 0.0,
   "delay_distribution": {
     "early": 0,
-    "on_time": 1,
+    "on_time": 0,
     "minor_delay": 0,
-    "severe_delay": 2,
+    "severe_delay": 1,
     "ghost": 0,
     "canceled": 0
   },
-  "mean_delay_sec": 1359.0,
-  "median_delay_sec": 1818.0,
-  "worst_routes_by_ghost": [
-    {
-      "route_id": "02",
-      "route_name": "Route 02",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 2,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 1935.0,
-      "max_delay_sec": 2052
-    }
-  ],
+  "mean_delay_sec": 910.0,
+  "median_delay_sec": 910.0,
+  "worst_routes_by_ghost": [],
   "most_delayed_routes": [
-    {
-      "route_id": "02",
-      "route_name": "Route 02",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 2,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 1935.0,
-      "max_delay_sec": 2052
-    },
     {
       "route_id": "10",
       "route_name": "Route 10",
@@ -62,12 +33,12 @@
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
-      "on_time_trips": 1,
-      "delayed_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 1,
       "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 207.0,
-      "max_delay_sec": 207
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 910.0,
+      "max_delay_sec": 910
     }
   ],
   "route_metrics": [
@@ -78,37 +49,14 @@
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
-      "on_time_trips": 1,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 207.0,
-      "max_delay_sec": 207
-    },
-    {
-      "route_id": "02",
-      "route_name": "Route 02",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
       "on_time_trips": 0,
-      "delayed_trips": 2,
+      "delayed_trips": 1,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 1935.0,
-      "max_delay_sec": 2052
+      "avg_delay_sec": 910.0,
+      "max_delay_sec": 910
     }
   ],
   "sample_ghost_trips": [],
-  "headway_metrics": [
-    {
-      "route_id": "02",
-      "direction_id": null,
-      "scheduled_headway_min": 9.0,
-      "observed_headway_min": 9.0,
-      "excess_wait_time_min": 0.21,
-      "headway_regularity_score": 78.3
-    }
-  ]
+  "headway_metrics": []
 }
