@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-05T07:00:19.754000+00:00",
-  "feed_timestamp": 1796453999,
+  "scan_time": "2026-12-06T07:00:17.814000+00:00",
+  "feed_timestamp": 1796540399,
   "agency": "Durham Region Transit",
   "city": "Durham, ON",
   "transit_system": "DRT",
@@ -87,18 +87,10 @@
   ],
   "sample_ghost_trips": [
     {
-      "trip_id": "400__491003_Timetable_-_2026-12",
-      "route_id": "N2",
-      "start_time": "N/A",
-      "start_date": "20261205",
-      "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 400__491003_Timetable_-_2026-12"
-    },
-    {
       "trip_id": "406__491001_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
       "reason": "Assigned vehicle 6144 is broadcasting off-schedule with no vehicle covering 406__491001_Timetable_-_2026-12"
     },
@@ -106,31 +98,39 @@
       "trip_id": "402__491003_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 402__491003_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6136 is broadcasting off-schedule with no vehicle covering 402__491003_Timetable_-_2026-12"
     },
     {
-      "trip_id": "417__491001_Timetable_-_2026-12",
+      "trip_id": "400__491003_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 6144 is broadcasting off-schedule with no vehicle covering 417__491001_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6136 is broadcasting off-schedule with no vehicle covering 400__491003_Timetable_-_2026-12"
     },
     {
       "trip_id": "420__491003_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 420__491003_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6136 is broadcasting off-schedule with no vehicle covering 420__491003_Timetable_-_2026-12"
+    },
+    {
+      "trip_id": "417__491001_Timetable_-_2026-12",
+      "route_id": "N2",
+      "start_time": "N/A",
+      "start_date": "20261206",
+      "status": "SCHEDULED",
+      "reason": "Assigned vehicle 6144 is broadcasting off-schedule with no vehicle covering 417__491001_Timetable_-_2026-12"
     },
     {
       "trip_id": "5159__491001_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
       "reason": "Assigned vehicle 6144 is broadcasting off-schedule with no vehicle covering 5159__491001_Timetable_-_2026-12"
     },
@@ -138,9 +138,9 @@
       "trip_id": "5160__491003_Timetable_-_2026-12",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261205",
+      "start_date": "20261206",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 5160__491003_Timetable_-_2026-12"
+      "reason": "Assigned vehicle 6136 is broadcasting off-schedule with no vehicle covering 5160__491003_Timetable_-_2026-12"
     }
   ],
   "headway_metrics": []
