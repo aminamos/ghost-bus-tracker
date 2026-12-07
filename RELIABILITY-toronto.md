@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Toronto Transit Commission** in **Toronto, ON** (Greater Toronto Area, Ontario).
-> **Transit System:** TTC | **Location:** Toronto, ON | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-06T07:00:17.472000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** TTC | **Location:** Toronto, ON | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-07T07:00:17.910000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`7.29%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`7.53%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `549` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `983` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `40` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `518` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `904` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `39` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 40 | 7.3% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 39 | 7.5% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,16 +36,16 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 106** | 3 | 2 | 2 | **`66.67%`** | `0.0%` | `+0.0s` |
-| **Route 352** | 4 | 1 | 2 | **`50.0%`** | `0.0%` | `+0.0s` |
+| **Route 12** | 3 | 3 | 2 | **`66.67%`** | `0.0%` | `+0.0s` |
+| **Route 325** | 4 | 2 | 2 | **`50.0%`** | `0.0%` | `+0.0s` |
 | **Route 339** | 2 | 1 | 1 | **`50.0%`** | `0.0%` | `+0.0s` |
-| **Route 70** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `+0.0s` |
-| **Route 12** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `+0.0s` |
 | **Route 65** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `+0.0s` |
-| **Route 304** | 7 | 4 | 3 | **`42.86%`** | `0.0%` | `+0.0s` |
-| **Route 47** | 6 | 3 | 2 | **`33.33%`** | `0.0%` | `+0.0s` |
+| **Route 25** | 5 | 5 | 2 | **`40.0%`** | `0.0%` | `+0.0s` |
 | **Route 84** | 6 | 5 | 2 | **`33.33%`** | `0.0%` | `+0.0s` |
-| **Route 51** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
+| **Route 310** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
+| **Route 396** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
+| **Route 168** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
+| **Route 70** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -71,21 +71,21 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `31985070` | Route 339 | `N/A` | `SCHEDULED` | Assigned vehicle 9232 is broadcasting off-schedule with no vehicle covering 31985070 |
-| `48957070` | Route 51 | `N/A` | `SCHEDULED` | Assigned vehicle 8689 is broadcasting off-schedule with no vehicle covering 48957070 |
-| `12892070` | Route 70 | `N/A` | `SCHEDULED` | Assigned vehicle 8551 is broadcasting off-schedule with no vehicle covering 12892070 |
-| `71216070` | Route 106 | `N/A` | `SCHEDULED` | Assigned vehicle 8385 is broadcasting off-schedule with no vehicle covering 71216070 |
-| `77919070` | Route 304 | `N/A` | `SCHEDULED` | Assigned vehicle 4484 is broadcasting off-schedule with no vehicle covering 77919070 |
-| `3440070` | Route 89 | `N/A` | `SCHEDULED` | Assigned vehicle 7073 is broadcasting off-schedule with no vehicle covering 3440070 |
-| `9157070` | Route 503 | `N/A` | `SCHEDULED` | Assigned vehicle 8691 is broadcasting off-schedule with no vehicle covering 9157070 |
-| `54732070` | Route 129 | `N/A` | `SCHEDULED` | Assigned vehicle 3100 is broadcasting off-schedule with no vehicle covering 54732070 |
-| `58852070` | Route 165 | `N/A` | `SCHEDULED` | Assigned vehicle 8885 is broadcasting off-schedule with no vehicle covering 58852070 |
-| `28383070` | Route 53 | `N/A` | `SCHEDULED` | Assigned vehicle 3114 is broadcasting off-schedule with no vehicle covering 28383070 |
-| `17528070` | Route 84 | `N/A` | `SCHEDULED` | Assigned vehicle 8894 is broadcasting off-schedule with no vehicle covering 17528070 |
-| `67504070` | Route 102 | `N/A` | `SCHEDULED` | Assigned vehicle 3440 is broadcasting off-schedule with no vehicle covering 67504070 |
-| `100425070` | Route 300 | `N/A` | `SCHEDULED` | Assigned vehicle 3346 is broadcasting off-schedule with no vehicle covering 100425070 |
-| `227070` | Route 310 | `N/A` | `SCHEDULED` | Assigned vehicle 4481 is broadcasting off-schedule with no vehicle covering 227070 |
-| `94998070` | Route 47 | `N/A` | `SCHEDULED` | Assigned vehicle 7127 is broadcasting off-schedule with no vehicle covering 94998070 |
+| `58294010` | Route 339 | `N/A` | `SCHEDULED` | Assigned vehicle 3155 is broadcasting off-schedule with no vehicle covering 58294010 |
+| `33228010` | Route 396 | `N/A` | `SCHEDULED` | Assigned vehicle 8722 is broadcasting off-schedule with no vehicle covering 33228010 |
+| `58717010` | Route 354 | `N/A` | `SCHEDULED` | Assigned vehicle 9235 is broadcasting off-schedule with no vehicle covering 58717010 |
+| `7439010` | Route 306 | `N/A` | `SCHEDULED` | Assigned vehicle 7330 is broadcasting off-schedule with no vehicle covering 7439010 |
+| `72521010` | Route 305 | `N/A` | `SCHEDULED` | Assigned vehicle 4618 is broadcasting off-schedule with no vehicle covering 72521010 |
+| `36551010` | Route 343 | `N/A` | `SCHEDULED` | Assigned vehicle 3110 is broadcasting off-schedule with no vehicle covering 36551010 |
+| `65319010` | Route 512 | `N/A` | `SCHEDULED` | Assigned vehicle 4499 is broadcasting off-schedule with no vehicle covering 65319010 |
+| `68223010` | Route 168 | `N/A` | `SCHEDULED` | Assigned vehicle 7278 is broadcasting off-schedule with no vehicle covering 68223010 |
+| `86593010` | Route 386 | `N/A` | `SCHEDULED` | Assigned vehicle 3492 is broadcasting off-schedule with no vehicle covering 86593010 |
+| `92267010` | Route 35 | `N/A` | `SCHEDULED` | Assigned vehicle 7242 is broadcasting off-schedule with no vehicle covering 92267010 |
+| `28487010` | Route 325 | `N/A` | `SCHEDULED` | Assigned vehicle 6734 is broadcasting off-schedule with no vehicle covering 28487010 |
+| `77342010` | Route 25 | `N/A` | `SCHEDULED` | Assigned vehicle 8814 is broadcasting off-schedule with no vehicle covering 77342010 |
+| `91725010` | Route 352 | `N/A` | `SCHEDULED` | Assigned vehicle 8793 is broadcasting off-schedule with no vehicle covering 91725010 |
+| `11075010` | Route 165 | `N/A` | `SCHEDULED` | Assigned vehicle 8947 is broadcasting off-schedule with no vehicle covering 11075010 |
+| `88767010` | Route 129 | `N/A` | `SCHEDULED` | Assigned vehicle 8627 is broadcasting off-schedule with no vehicle covering 88767010 |
 
 ---
 
@@ -93,14 +93,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-06 07:00:17` | `7.29%` | `0.0%` | 549 | 983 | `+0.0s` |
-| `2026-12-06 06:30:17` | `6.36%` | `0.0%` | 739 | 1038 | `+0.0s` |
-| `2026-12-06 06:00:17` | `7.24%` | `0.0%` | 980 | 1048 | `+0.0s` |
-| `2026-12-06 05:30:17` | `6.28%` | `0.0%` | 1115 | 1080 | `+0.0s` |
-| `2026-12-06 05:00:17` | `4.85%` | `0.0%` | 1133 | 1129 | `+0.0s` |
-| `2026-12-06 04:30:17` | `6.43%` | `0.0%` | 1135 | 1166 | `+0.0s` |
-| `2026-12-06 04:00:17` | `5.8%` | `0.0%` | 1155 | 1238 | `+0.0s` |
-| `2026-12-06 03:30:17` | `5.66%` | `0.0%` | 1219 | 1298 | `+0.0s` |
+| `2026-12-07 07:00:17` | `7.53%` | `0.0%` | 518 | 904 | `+0.0s` |
+| `2026-12-07 06:30:19` | `7.96%` | `0.0%` | 678 | 982 | `+0.0s` |
+| `2026-12-07 06:00:18` | `9.59%` | `0.0%` | 907 | 1032 | `+0.0s` |
+| `2026-12-07 05:30:17` | `10.86%` | `0.0%` | 1031 | 1053 | `+0.0s` |
+| `2026-12-07 05:00:19` | `10.07%` | `0.0%` | 1063 | 1057 | `+0.0s` |
+| `2026-12-07 04:30:18` | `9.46%` | `0.0%` | 1068 | 1050 | `+0.0s` |
+| `2026-12-07 04:00:17` | `8.52%` | `0.0%` | 1092 | 1141 | `+0.0s` |
+| `2026-12-07 03:30:17` | `8.43%` | `0.0%` | 1162 | 1219 | `+0.0s` |
 
 ---
 
@@ -112,4 +112,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-06T07:00:17.472000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-07T07:00:17.910000+00:00`.*
