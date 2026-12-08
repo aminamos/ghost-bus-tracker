@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **King County Metro / Sound Transit** in **Seattle, WA** (Central Puget Sound Region, Washington).
-> **Transit System:** Sound Transit & KCM | **Location:** Seattle, WA | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-07T07:00:17.576000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** Sound Transit & KCM | **Location:** Seattle, WA | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-08T07:00:17.980000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`18.46%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`16.67%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `65` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `53` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `12` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `84` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `56` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `14` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 12 | 18.5% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 14 | 16.7% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,14 +36,16 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route UNKNOWN** | 21 | 10 | 10 | **`47.62%`** | `0.0%` | `+0.0s` |
-| **Route 100232** | 5 | 2 | 2 | **`40.0%`** | `0.0%` | `+0.0s` |
-| **Route 100451** | 2 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 100236** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 2LINE** | 12 | 12 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 594** | 3 | 5 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 100479** | 13 | 13 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route 560** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 100451** | 3 | 2 | 2 | **`66.67%`** | `0.0%` | `+0.0s` |
+| **Route UNKNOWN** | 33 | 18 | 9 | **`27.27%`** | `0.0%` | `+0.0s` |
+| **Route 2LINE** | 12 | 12 | 1 | **`8.33%`** | `0.0%` | `+0.0s` |
+| **Route 100479** | 12 | 12 | 1 | **`8.33%`** | `0.0%` | `+0.0s` |
+| **Route 594** | 6 | 7 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 100236** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 100232** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 578** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 560** | 2 | 3 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 574** | 2 | 4 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -69,18 +71,20 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `3936010` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9714 is broadcasting off-schedule with no vehicle covering 3936010 |
-| `851804801` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8326925 is missing from active GPS transponder fleet |
-| `851805191` | Route 100232 | `N/A` | `SCHEDULED` | Assigned vehicle 8326924 is missing from active GPS transponder fleet |
-| `851805201` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8326924 is missing from active GPS transponder fleet |
-| `851804231` | Route 100232 | `N/A` | `SCHEDULED` | Assigned vehicle 8326934 is missing from active GPS transponder fleet |
-| `867187601` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8326933 is missing from active GPS transponder fleet |
-| `881925221` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8326977 is missing from active GPS transponder fleet |
-| `17097781__H:111:6:Sunday:4:26SEP:51010:1234567` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle H:111:6:Sunday:4:26SEP:51010:1234567 is missing from active GPS transponder fleet |
-| `3292010` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9123 is broadcasting off-schedule with no vehicle covering 3292010 |
-| `1274010` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9207 is broadcasting off-schedule with no vehicle covering 1274010 |
-| `3875010` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9212 is broadcasting off-schedule with no vehicle covering 3875010 |
-| `17097780__H:111:6:Sunday:4:26SEP:51012:1234567` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle H:111:6:Sunday:4:26SEP:51012:1234567 is missing from active GPS transponder fleet |
+| `881956891` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9648 is broadcasting off-schedule with no vehicle covering 881956891 |
+| `79020` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 41504 is broadcasting off-schedule with no vehicle covering 79020 |
+| `2295020` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9715 is broadcasting off-schedule with no vehicle covering 2295020 |
+| `LLR_2026-10-19_20260903_Link_Fall26PHActive_Weekday_2LINE_4077` | Route 2LINE | `14:14:30` | `DUPLICATED` | Assigned vehicle 685.029649 is broadcasting off-schedule with no vehicle covering LLR_2026-10-19_20260903_Link_Fall26PHActive_Weekday_2LINE_4077 |
+| `3660020` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 61401 is broadcasting off-schedule with no vehicle covering 3660020 |
+| `17100492__H:121:0:Weekday:4:26SEP:52057:12345` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle H:121:0:Weekday:4:26SEP:52057:12345 is missing from active GPS transponder fleet |
+| `17100742__H:121:0:Weekday:4:26SEP:52051:12345` | Route 535 | `N/A` | `SCHEDULED` | Assigned vehicle H:121:0:Weekday:4:26SEP:52051:12345 is missing from active GPS transponder fleet |
+| `3010020` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 9205 is broadcasting off-schedule with no vehicle covering 3010020 |
+| `LLR_2026-10-19_20260903_Link_Fall26PHActive_Weekday_100479_2098` | Route 100479 | `16:53:30` | `DUPLICATED` | Assigned vehicle 647.741109 is broadcasting off-schedule with no vehicle covering LLR_2026-10-19_20260903_Link_Fall26PHActive_Weekday_100479_2098 |
+| `881957561` | Route 100451 | `N/A` | `SCHEDULED` | Assigned vehicle 8327174 is missing from active GPS transponder fleet |
+| `881957551` | Route 100451 | `N/A` | `SCHEDULED` | Assigned vehicle 8327170 is missing from active GPS transponder fleet |
+| `881956901` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8327170 is missing from active GPS transponder fleet |
+| `851857221` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8327070 is missing from active GPS transponder fleet |
+| `851857161` | Route UNKNOWN | `N/A` | `SCHEDULED` | Assigned vehicle 8327081 is missing from active GPS transponder fleet |
 
 ---
 
@@ -88,14 +92,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-07 07:00:17` | `18.46%` | `0.0%` | 65 | 53 | `+0.0s` |
-| `2026-12-07 06:30:18` | `18.42%` | `0.0%` | 76 | 56 | `+0.0s` |
-| `2026-12-07 06:00:17` | `17.07%` | `0.0%` | 82 | 62 | `+0.0s` |
-| `2026-12-07 05:30:17` | `19.57%` | `0.0%` | 92 | 67 | `+0.0s` |
-| `2026-12-07 05:00:18` | `19.78%` | `0.0%` | 91 | 67 | `+0.0s` |
-| `2026-12-07 04:30:17` | `16.19%` | `0.0%` | 105 | 72 | `+0.0s` |
-| `2026-12-07 04:00:17` | `19.81%` | `0.0%` | 106 | 73 | `+0.0s` |
-| `2026-12-07 03:30:17` | `15.83%` | `0.0%` | 120 | 80 | `+0.0s` |
+| `2026-12-08 07:00:17` | `16.67%` | `0.0%` | 84 | 56 | `+0.0s` |
+| `2026-12-08 06:30:18` | `21.51%` | `0.0%` | 93 | 65 | `+0.0s` |
+| `2026-12-08 06:00:18` | `24.56%` | `0.0%` | 114 | 71 | `+0.0s` |
+| `2026-12-08 05:30:18` | `21.88%` | `0.0%` | 128 | 78 | `+0.0s` |
+| `2026-12-08 05:00:18` | `27.01%` | `0.0%` | 137 | 86 | `+0.0s` |
+| `2026-12-08 04:30:18` | `23.68%` | `0.0%` | 152 | 96 | `+0.0s` |
+| `2026-12-08 04:00:17` | `25.17%` | `0.0%` | 151 | 99 | `+0.0s` |
+| `2026-12-08 03:30:17` | `19.05%` | `0.0%` | 21 | 109 | `+0.0s` |
 
 ---
 
@@ -107,4 +111,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-07T07:00:17.576000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-08T07:00:17.980000+00:00`.*
