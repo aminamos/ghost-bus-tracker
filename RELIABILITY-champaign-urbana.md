@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Champaign-Urbana Mass Transit District** in **Champaign–Urbana, IL** (Champaign County, Illinois).
-> **Transit System:** MTD | **Location:** Champaign–Urbana, IL | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-08T07:00:18.527000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** MTD | **Location:** Champaign–Urbana, IL | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-09T07:00:17.456000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`10.87%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`21.74%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `46` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `15` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `5` | Disappeared or unassigned scheduled runs |
+| **Confirmed Ghost Trips** | `10` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 5 | 10.9% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 10 | 21.7% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,9 +36,9 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route GREEN LATE NIGHT** | 7 | 2 | 3 | **`42.86%`** | `0.0%` | `+0.0s` |
-| **Route ILLINI EVENING** | 18 | 7 | 2 | **`11.11%`** | `0.0%` | `+0.0s` |
-| **Route YELLOW LATE NIGHT** | 6 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route GREEN LATE NIGHT** | 7 | 2 | 7 | **`100.0%`** | `0.0%` | `+0.0s` |
+| **Route YELLOW LATE NIGHT** | 6 | 2 | 3 | **`50.0%`** | `0.0%` | `+0.0s` |
+| **Route ILLINI EVENING** | 18 | 7 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 | **Route SILVER LATE NIGHT** | 7 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 | **Route TEAL LATE NIGHT** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
@@ -66,11 +66,16 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `1735__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:23:00` | `SCHEDULED` | Assigned vehicle 1603 is broadcasting off-schedule with no vehicle covering 1735__GN7_UI_MTH |
-| `1267__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:40:00` | `SCHEDULED` | Assigned vehicle 1603 is broadcasting off-schedule with no vehicle covering 1267__GN7_UI_MTH |
-| `2434__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:00:00` | `SCHEDULED` | Assigned vehicle 1603 is broadcasting off-schedule with no vehicle covering 2434__GN7_UI_MTH |
-| `2241__I1_UI_MTH_LATE` | Route ILLINI EVENING | `01:35:00` | `SCHEDULED` | Assigned vehicle 2263 is broadcasting off-schedule with no vehicle covering 2241__I1_UI_MTH_LATE |
-| `2323__I1_UI_MTH_LATE` | Route ILLINI EVENING | `01:00:00` | `SCHEDULED` | Assigned vehicle 2263 is broadcasting off-schedule with no vehicle covering 2323__I1_UI_MTH_LATE |
+| `1735__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:23:00` | `SCHEDULED` | Assigned vehicle 1725 is broadcasting off-schedule with no vehicle covering 1735__GN7_UI_MTH |
+| `911__GR3_UI` | Route GREEN LATE NIGHT | `01:03:00` | `SCHEDULED` | Assigned vehicle 2437 is broadcasting off-schedule with no vehicle covering 911__GR3_UI |
+| `1671__Y2_UI_MF` | Route YELLOW LATE NIGHT | `02:00:00` | `SCHEDULED` | Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 1671__Y2_UI_MF |
+| `1383__Y2_UI_MF` | Route YELLOW LATE NIGHT | `01:00:00` | `SCHEDULED` | Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 1383__Y2_UI_MF |
+| `2690__Y2_UI_MF` | Route YELLOW LATE NIGHT | `01:31:00` | `SCHEDULED` | Assigned vehicle 2439 is broadcasting off-schedule with no vehicle covering 2690__Y2_UI_MF |
+| `1267__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:40:00` | `SCHEDULED` | Assigned vehicle 1725 is broadcasting off-schedule with no vehicle covering 1267__GN7_UI_MTH |
+| `1666__GR3_UI` | Route GREEN LATE NIGHT | `01:43:00` | `SCHEDULED` | Assigned vehicle 2437 is broadcasting off-schedule with no vehicle covering 1666__GR3_UI |
+| `464__GR3_UI` | Route GREEN LATE NIGHT | `02:00:00` | `SCHEDULED` | Assigned vehicle 2437 is broadcasting off-schedule with no vehicle covering 464__GR3_UI |
+| `2434__GN7_UI_MTH` | Route GREEN LATE NIGHT | `01:00:00` | `SCHEDULED` | Assigned vehicle 1725 is broadcasting off-schedule with no vehicle covering 2434__GN7_UI_MTH |
+| `2641__GR3_UI` | Route GREEN LATE NIGHT | `01:20:00` | `SCHEDULED` | Assigned vehicle 2437 is broadcasting off-schedule with no vehicle covering 2641__GR3_UI |
 
 ---
 
@@ -78,14 +83,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-08 07:00:18` | `10.87%` | `0.0%` | 46 | 15 | `+0.0s` |
-| `2026-12-08 06:30:19` | `4.17%` | `0.0%` | 48 | 15 | `+0.0s` |
-| `2026-12-08 06:00:18` | `31.11%` | `0.0%` | 45 | 16 | `+0.0s` |
-| `2026-12-08 05:30:19` | `7.14%` | `0.0%` | 56 | 24 | `+0.0s` |
-| `2026-12-08 05:00:19` | `11.67%` | `0.0%` | 60 | 28 | `+0.0s` |
-| `2026-12-08 04:30:19` | `14.93%` | `0.0%` | 67 | 29 | `+0.0s` |
-| `2026-12-08 04:00:17` | `8.45%` | `0.0%` | 71 | 30 | `+0.0s` |
-| `2026-12-08 03:30:18` | `4.29%` | `0.0%` | 70 | 30 | `+0.0s` |
+| `2026-12-09 07:00:17` | `21.74%` | `0.0%` | 46 | 15 | `+0.0s` |
+| `2026-12-09 06:30:18` | `4.17%` | `0.0%` | 48 | 15 | `+0.0s` |
+| `2026-12-09 06:00:17` | `37.78%` | `0.0%` | 45 | 15 | `+0.0s` |
+| `2026-12-09 05:30:18` | `9.09%` | `0.0%` | 55 | 24 | `+0.0s` |
+| `2026-12-09 05:00:17` | `11.86%` | `0.0%` | 59 | 28 | `+0.0s` |
+| `2026-12-09 04:30:18` | `6.06%` | `0.0%` | 66 | 31 | `+0.0s` |
+| `2026-12-09 04:00:18` | `23.94%` | `0.0%` | 71 | 30 | `+0.0s` |
+| `2026-12-09 03:30:18` | `20.59%` | `0.0%` | 68 | 29 | `+0.0s` |
 
 ---
 
@@ -97,4 +102,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-08T07:00:18.527000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-09T07:00:17.456000+00:00`.*

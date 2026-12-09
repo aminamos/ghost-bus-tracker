@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Hamilton Street Railway** in **Hamilton, ON** (City of Hamilton, Ontario).
-> **Transit System:** HSR | **Location:** Hamilton, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-08T07:00:20.307000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** HSR | **Location:** Hamilton, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-09T07:00:17.767000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`95.07%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`95.81%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`100.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `223` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `10` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `212` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `-16.5s` (`-0.3 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `-16.5s` (`-0.3 min`) | Median schedule deviation |
+| **Scheduled Active Trips** | `215` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `8` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `206` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `-26.0s` (`-0.4 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `-26.0s` (`-0.4 min`) | Median schedule deviation |
 
 ---
 
@@ -27,7 +27,7 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 212 | 95.1% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 206 | 95.8% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -37,10 +37,8 @@
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Route 5799** | 76 | 0 | 76 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 5823** | 4 | 0 | 4 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 5831** | 2 | 0 | 2 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 5783** | 78 | 2 | 76 | **`97.44%`** | `0.0%` | `+0.0s` |
-| **Route 5782** | 56 | 1 | 54 | **`96.43%`** | `100.0%` | `-16.5s` |
+| **Route 5783** | 77 | 1 | 76 | **`98.7%`** | `0.0%` | `+0.0s` |
+| **Route 5782** | 56 | 1 | 54 | **`96.43%`** | `100.0%` | `-26.0s` |
 | **Route 5808** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
@@ -59,7 +57,7 @@
 
 | Route | Nominal Headway | Observed Headway | Excess Wait Time (EWT) | Regularity Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 5782** | ~20.0m | ~20.0m | **`+0.0 min`** | `98.6 / 100` |
+| **Route 5782** | ~20.0m | ~20.0m | **`+0.0 min`** | `97.8 / 100` |
 
 ---
 
@@ -67,21 +65,21 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `2200820` | Route 5799 | `20:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200823` | Route 5799 | `21:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200825` | Route 5799 | `22:40:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200777` | Route 5799 | `10:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200829` | Route 5799 | `23:40:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200759` | Route 5799 | `06:51:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200770` | Route 5799 | `09:05:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200757` | Route 5799 | `06:27:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200768` | Route 5799 | `08:39:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200785` | Route 5799 | `12:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200789` | Route 5799 | `13:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200763` | Route 5799 | `07:39:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200773` | Route 5799 | `09:50:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200760` | Route 5799 | `07:03:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `2200771` | Route 5799 | `09:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200755` | Route 5799 | `05:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200765` | Route 5799 | `08:03:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200775` | Route 5799 | `10:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200783` | Route 5799 | `12:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200779` | Route 5799 | `11:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200787` | Route 5799 | `13:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200776` | Route 5799 | `10:35:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200803` | Route 5799 | `16:45:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200797` | Route 5799 | `15:33:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200791` | Route 5799 | `14:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200800` | Route 5799 | `16:09:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200762` | Route 5799 | `07:27:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200754` | Route 5799 | `05:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200822` | Route 5799 | `21:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `2200772` | Route 5799 | `09:35:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -89,14 +87,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-08 07:00:20` | `95.07%` | `100.0%` | 223 | 10 | `-16.5s` |
-| `2026-12-08 06:00:18` | `71.23%` | `100.0%` | 292 | 77 | `+4.7s` |
-| `2026-12-08 05:30:23` | `68.75%` | `100.0%` | 304 | 87 | `+34.2s` |
-| `2026-12-08 04:00:17` | `8.65%` | `100.0%` | 104 | 94 | `+55.2s` |
-| `2026-12-08 03:30:20` | `11.61%` | `100.0%` | 112 | 98 | `+54.4s` |
-| `2026-12-08 03:00:18` | `12.6%` | `90.91%` | 127 | 109 | `+18.9s` |
-| `2026-12-08 02:30:26` | `13.87%` | `90.91%` | 137 | 116 | `+5.4s` |
-| `2026-12-08 02:00:17` | `16.9%` | `87.5%` | 142 | 120 | `+96.4s` |
+| `2026-12-09 07:00:17` | `95.81%` | `100.0%` | 215 | 8 | `-26.0s` |
+| `2026-12-09 06:30:18` | `79.38%` | `100.0%` | 257 | 50 | `+50.8s` |
+| `2026-12-09 06:00:17` | `70.88%` | `90.91%` | 285 | 76 | `-6.7s` |
+| `2026-12-09 05:30:18` | `68.58%` | `100.0%` | 296 | 85 | `+28.1s` |
+| `2026-12-09 05:00:17` | `5.21%` | `88.89%` | 96 | 89 | `+29.8s` |
+| `2026-12-09 04:30:20` | `7.92%` | `100.0%` | 101 | 91 | `+62.2s` |
+| `2026-12-09 04:00:19` | `9.52%` | `100.0%` | 105 | 92 | `+35.5s` |
+| `2026-12-09 03:30:20` | `12.93%` | `100.0%` | 116 | 99 | `+55.4s` |
 
 ---
 
@@ -108,4 +106,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-08T07:00:20.307000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-09T07:00:17.767000+00:00`.*

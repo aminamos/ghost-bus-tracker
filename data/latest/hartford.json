@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-08T07:00:19.794000+00:00",
-  "feed_timestamp": 1796713218,
+  "scan_time": "2026-12-09T07:00:17.767000+00:00",
+  "feed_timestamp": 1796799614,
   "agency": "Connecticut Transit",
   "city": "Hartford, CT",
   "transit_system": "CTtransit",
@@ -28,8 +28,8 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "16217",
-      "route_name": "Route 16217",
+      "route_id": "16464",
+      "route_name": "Route 16464",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -42,8 +42,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "16432",
-      "route_name": "Route 16432",
+      "route_id": "16430",
+      "route_name": "Route 16430",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
