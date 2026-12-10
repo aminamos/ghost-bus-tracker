@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Capital Area Transportation Authority** in **Lansing, MI** (Lansing Metropolitan Area, Michigan).
-> **Transit System:** CATA | **Location:** Lansing, MI | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-09T07:00:17.438000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** CATA | **Location:** Lansing, MI | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-10T07:00:17.989000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`100.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
+| **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`100.0%`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `2` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `2` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `2` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
+| **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+189.5s` (`+3.2 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+189.5s` (`+3.2 min`) | Median schedule deviation |
 
 ---
 
@@ -23,11 +23,11 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 0 | 0.0% |
+| 🟢 **On-Time** | Within -60s to +300s | 2 | 100.0% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 2 | 100.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0.0% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,7 +36,7 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *No multi-trip routes recorded in current window* | - | - | - | - | - | - |
+| **Route 12615** | 2 | 1 | 0 | **`0.0%`** | `100.0%` | `+3.2 min` |
 
 ---
 
@@ -44,7 +44,7 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| *All active tracked routes currently operating within nominal bounds* | - | - | - | - |
+| **Route 12615** | `+3.2 min (+189.5s)` | `+4.0 min (+238s)` | 1 | `100.0%` |
 
 ---
 
@@ -62,8 +62,7 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `4340380` | Route 12615 | `N/A` | `SCHEDULED` | Assigned vehicle 8015 is broadcasting off-schedule with no vehicle covering 4340380 |
-| `4341379` | Route 12616 | `N/A` | `SCHEDULED` | Assigned vehicle 8020 is broadcasting off-schedule with no vehicle covering 4341379 |
+| *Zero ghost trips detected! All scheduled runs have verified GPS transponders.* | - | - | - | - |
 
 ---
 
@@ -71,14 +70,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-09 07:00:17` | `100.0%` | `0.0%` | 2 | 2 | `+0.0s` |
-| `2026-12-09 06:30:18` | `100.0%` | `0.0%` | 3 | 3 | `+0.0s` |
-| `2026-12-09 06:00:17` | `50.0%` | `50.0%` | 4 | 3 | `-42.0s` |
-| `2026-12-09 05:30:18` | `100.0%` | `0.0%` | 4 | 4 | `+0.0s` |
-| `2026-12-09 05:00:17` | `33.33%` | `25.0%` | 6 | 4 | `+27.8s` |
-| `2026-12-09 04:30:18` | `14.29%` | `66.67%` | 7 | 4 | `-33.8s` |
-| `2026-12-09 04:00:18` | `23.08%` | `60.0%` | 13 | 10 | `-36.0s` |
-| `2026-12-09 03:30:18` | `10.71%` | `84.0%` | 28 | 21 | `+14.7s` |
+| `2026-12-10 07:00:17` | `0.0%` | `100.0%` | 2 | 2 | `+189.5s` |
+| `2026-12-10 06:30:17` | `100.0%` | `0.0%` | 2 | 3 | `+0.0s` |
+| `2026-12-10 06:00:17` | `0.0%` | `100.0%` | 5 | 4 | `+70.0s` |
+| `2026-12-10 05:30:17` | `100.0%` | `0.0%` | 3 | 4 | `+0.0s` |
+| `2026-12-10 05:00:18` | `40.0%` | `33.33%` | 5 | 4 | `-36.7s` |
+| `2026-12-10 04:30:18` | `28.57%` | `60.0%` | 7 | 6 | `-78.0s` |
+| `2026-12-10 04:00:18` | `7.14%` | `91.67%` | 14 | 12 | `+7.6s` |
+| `2026-12-10 03:30:17` | `10.34%` | `88.46%` | 29 | 23 | `+49.5s` |
 
 ---
 
@@ -90,4 +89,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-09T07:00:17.438000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-10T07:00:17.989000+00:00`.*

@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-09T07:00:17.452000+00:00",
-  "feed_timestamp": 1796799602,
+  "scan_time": "2026-12-10T06:30:17.767000+00:00",
+  "feed_timestamp": 1796884204,
   "agency": "Central Florida Regional Transportation Authority",
   "city": "Orlando, FL",
   "transit_system": "LYNX",
@@ -8,56 +8,41 @@
   "state": "Florida",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 6,
-  "total_tracked_vehicles": 3,
+  "total_scheduled_trips": 2,
+  "total_tracked_vehicles": 2,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 50.0,
-  "overall_on_time_pct": 33.33,
+  "vehicle_tracking_rate_pct": 100.0,
+  "overall_on_time_pct": 50.0,
   "delay_distribution": {
     "early": 0,
     "on_time": 1,
-    "minor_delay": 2,
+    "minor_delay": 1,
     "severe_delay": 0,
     "ghost": 0,
-    "canceled": 3
+    "canceled": 0
   },
-  "mean_delay_sec": 409.7,
-  "median_delay_sec": 445.0,
-  "worst_routes_by_ghost": [
-    {
-      "route_id": "17567",
-      "route_name": "Route 17567",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 2,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 553.5,
-      "max_delay_sec": 662
-    }
-  ],
+  "mean_delay_sec": 263.5,
+  "median_delay_sec": 263.5,
+  "worst_routes_by_ghost": [],
   "most_delayed_routes": [
     {
       "route_id": "17567",
       "route_name": "Route 17567",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "total_trips": 1,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
-      "delayed_trips": 2,
+      "delayed_trips": 1,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 553.5,
-      "max_delay_sec": 662
+      "avg_delay_sec": 355.0,
+      "max_delay_sec": 355
     },
     {
-      "route_id": "17592",
-      "route_name": "Route 17592",
+      "route_id": "17585",
+      "route_name": "Route 17585",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -66,70 +51,28 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 122.0,
-      "max_delay_sec": 122
+      "avg_delay_sec": 172.0,
+      "max_delay_sec": 172
     }
   ],
   "route_metrics": [
     {
-      "route_id": "17602",
-      "route_name": "Route 17602",
-      "total_trips": 1,
-      "tracked_vehicles": 0,
-      "ghost_trips": 0,
-      "canceled_trips": 1,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "17584",
-      "route_name": "Route 17584",
-      "total_trips": 1,
-      "tracked_vehicles": 0,
-      "ghost_trips": 0,
-      "canceled_trips": 1,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
-      "route_id": "17572",
-      "route_name": "Route 17572",
-      "total_trips": 1,
-      "tracked_vehicles": 0,
-      "ghost_trips": 0,
-      "canceled_trips": 1,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
-    {
       "route_id": "17567",
       "route_name": "Route 17567",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "total_trips": 1,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
-      "delayed_trips": 2,
+      "delayed_trips": 1,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 553.5,
-      "max_delay_sec": 662
+      "avg_delay_sec": 355.0,
+      "max_delay_sec": 355
     },
     {
-      "route_id": "17592",
-      "route_name": "Route 17592",
+      "route_id": "17585",
+      "route_name": "Route 17585",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -138,8 +81,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 122.0,
-      "max_delay_sec": 122
+      "avg_delay_sec": 172.0,
+      "max_delay_sec": 172
     }
   ],
   "sample_ghost_trips": [],

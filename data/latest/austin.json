@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-09T07:00:19.005000+00:00",
-  "feed_timestamp": 1796799601,
+  "scan_time": "2026-12-10T07:00:22.155000+00:00",
+  "feed_timestamp": 1796886001,
   "agency": "Capital Metropolitan Transportation Authority",
   "city": "Austin, TX",
   "transit_system": "CapMetro",
@@ -8,37 +8,23 @@
   "state": "Texas",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 1927,
-  "total_tracked_vehicles": 159,
-  "total_ghost_trips": 1876,
-  "ghost_bus_rate_pct": 97.35,
-  "vehicle_tracking_rate_pct": 2.59,
-  "overall_on_time_pct": 46.34,
+  "total_scheduled_trips": 1999,
+  "total_tracked_vehicles": 143,
+  "total_ghost_trips": 1948,
+  "ghost_bus_rate_pct": 97.45,
+  "vehicle_tracking_rate_pct": 2.5,
+  "overall_on_time_pct": 47.5,
   "delay_distribution": {
-    "early": 19,
+    "early": 20,
     "on_time": 19,
-    "minor_delay": 3,
+    "minor_delay": 1,
     "severe_delay": 0,
-    "ghost": 1876,
+    "ghost": 1948,
     "canceled": 1
   },
-  "mean_delay_sec": -26.1,
-  "median_delay_sec": -40.0,
+  "mean_delay_sec": -26.5,
+  "median_delay_sec": -60.5,
   "worst_routes_by_ghost": [
-    {
-      "route_id": "800",
-      "route_name": "Route 800",
-      "total_trips": 196,
-      "tracked_vehicles": 0,
-      "ghost_trips": 196,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 100.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
-    },
     {
       "route_id": "20",
       "route_name": "Route 20",
@@ -152,6 +138,20 @@
       "max_delay_sec": 0
     },
     {
+      "route_id": "324",
+      "route_name": "Route 324",
+      "total_trips": 71,
+      "tracked_vehicles": 0,
+      "ghost_trips": 71,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
       "route_id": "333",
       "route_name": "Route 333",
       "total_trips": 66,
@@ -168,60 +168,18 @@
   ],
   "most_delayed_routes": [
     {
-      "route_id": "1",
-      "route_name": "Route 1",
-      "total_trips": 76,
-      "tracked_vehicles": 1,
-      "ghost_trips": 75,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 1,
-      "ghost_rate_pct": 98.68,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": 460.0,
-      "max_delay_sec": 460
-    },
-    {
-      "route_id": "485",
-      "route_name": "Route 485",
-      "total_trips": 10,
-      "tracked_vehicles": 3,
-      "ghost_trips": 2,
-      "canceled_trips": 0,
-      "on_time_trips": 4,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 20.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 87.0,
-      "max_delay_sec": 276
-    },
-    {
-      "route_id": "483",
-      "route_name": "Route 483",
-      "total_trips": 14,
-      "tracked_vehicles": 3,
-      "ghost_trips": 3,
-      "canceled_trips": 0,
-      "on_time_trips": 4,
-      "delayed_trips": 2,
-      "ghost_rate_pct": 21.43,
-      "on_time_pct": 36.36,
-      "avg_delay_sec": 22.9,
-      "max_delay_sec": 451
-    },
-    {
       "route_id": "486",
       "route_name": "Route 486",
       "total_trips": 11,
       "tracked_vehicles": 2,
       "ghost_trips": 2,
       "canceled_trips": 0,
-      "on_time_trips": 3,
-      "delayed_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 1,
       "ghost_rate_pct": 18.18,
-      "on_time_pct": 60.0,
-      "avg_delay_sec": 12.0,
-      "max_delay_sec": 180
+      "on_time_pct": 40.0,
+      "avg_delay_sec": 179.2,
+      "max_delay_sec": 864
     }
   ],
   "route_metrics": [
@@ -233,11 +191,11 @@
       "ghost_trips": 75,
       "canceled_trips": 0,
       "on_time_trips": 0,
-      "delayed_trips": 1,
+      "delayed_trips": 0,
       "ghost_rate_pct": 98.68,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 460.0,
-      "max_delay_sec": 460
+      "avg_delay_sec": -154.0,
+      "max_delay_sec": -154
     },
     {
       "route_id": "3",
@@ -250,8 +208,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 98.63,
       "on_time_pct": 0.0,
-      "avg_delay_sec": -187.0,
-      "max_delay_sec": -187
+      "avg_delay_sec": -117.0,
+      "max_delay_sec": -117
     },
     {
       "route_id": "7",
@@ -271,29 +229,15 @@
       "route_id": "800",
       "route_name": "Route 800",
       "total_trips": 196,
-      "tracked_vehicles": 0,
-      "ghost_trips": 196,
+      "tracked_vehicles": 1,
+      "ghost_trips": 195,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 100.0,
+      "ghost_rate_pct": 99.49,
       "on_time_pct": 0.0,
       "avg_delay_sec": 0.0,
       "max_delay_sec": 0
-    },
-    {
-      "route_id": "483",
-      "route_name": "Route 483",
-      "total_trips": 14,
-      "tracked_vehicles": 3,
-      "ghost_trips": 3,
-      "canceled_trips": 0,
-      "on_time_trips": 4,
-      "delayed_trips": 2,
-      "ghost_rate_pct": 21.43,
-      "on_time_pct": 36.36,
-      "avg_delay_sec": 22.9,
-      "max_delay_sec": 451
     },
     {
       "route_id": "481",
@@ -306,8 +250,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 27.78,
       "on_time_pct": 53.85,
-      "avg_delay_sec": -87.5,
-      "max_delay_sec": 190
+      "avg_delay_sec": -26.5,
+      "max_delay_sec": 241
     },
     {
       "route_id": "837",
@@ -324,18 +268,32 @@
       "max_delay_sec": 0
     },
     {
+      "route_id": "483",
+      "route_name": "Route 483",
+      "total_trips": 14,
+      "tracked_vehicles": 3,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 5,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 28.57,
+      "on_time_pct": 50.0,
+      "avg_delay_sec": -41.6,
+      "max_delay_sec": 69
+    },
+    {
       "route_id": "486",
       "route_name": "Route 486",
       "total_trips": 11,
       "tracked_vehicles": 2,
       "ghost_trips": 2,
       "canceled_trips": 0,
-      "on_time_trips": 3,
-      "delayed_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 1,
       "ghost_rate_pct": 18.18,
-      "on_time_pct": 60.0,
-      "avg_delay_sec": 12.0,
-      "max_delay_sec": 180
+      "on_time_pct": 40.0,
+      "avg_delay_sec": 179.2,
+      "max_delay_sec": 864
     },
     {
       "route_id": "485",
@@ -348,8 +306,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 20.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 87.0,
-      "max_delay_sec": 276
+      "avg_delay_sec": -35.8,
+      "max_delay_sec": 0
     },
     {
       "route_id": "484",
@@ -362,8 +320,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 16.67,
-      "avg_delay_sec": -144.3,
-      "max_delay_sec": 79
+      "avg_delay_sec": -130.3,
+      "max_delay_sec": 33
     },
     {
       "route_id": "20",
@@ -413,6 +371,20 @@
       "total_trips": 130,
       "tracked_vehicles": 0,
       "ghost_trips": 130,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "324",
+      "route_name": "Route 324",
+      "total_trips": 71,
+      "tracked_vehicles": 0,
+      "ghost_trips": 71,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -576,11 +548,11 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "324",
-      "route_name": "Route 324",
-      "total_trips": 36,
+      "route_id": "990",
+      "route_name": "Route 990",
+      "total_trips": 6,
       "tracked_vehicles": 0,
-      "ghost_trips": 36,
+      "ghost_trips": 6,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -590,11 +562,11 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "990",
-      "route_name": "Route 990",
-      "total_trips": 6,
+      "route_id": "335",
+      "route_name": "Route 335",
+      "total_trips": 37,
       "tracked_vehicles": 0,
-      "ghost_trips": 6,
+      "ghost_trips": 37,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
@@ -693,7 +665,7 @@
       "trip_id": "3010891_23447",
       "route_id": "800",
       "start_time": "24:00:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -701,7 +673,7 @@
       "trip_id": "3005827_15869",
       "route_id": "481",
       "start_time": "27:05:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -709,7 +681,7 @@
       "trip_id": "3005856_15994",
       "route_id": "483",
       "start_time": "27:10:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -717,7 +689,7 @@
       "trip_id": "3005977_16237",
       "route_id": "486",
       "start_time": "27:10:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -725,7 +697,7 @@
       "trip_id": "3005911_16142",
       "route_id": "485",
       "start_time": "27:15:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -733,7 +705,7 @@
       "trip_id": "3005819_15791",
       "route_id": "481",
       "start_time": "27:20:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -741,7 +713,7 @@
       "trip_id": "3005862_15932",
       "route_id": "483",
       "start_time": "27:22:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -749,7 +721,7 @@
       "trip_id": "3005826_15853",
       "route_id": "481",
       "start_time": "27:30:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -757,7 +729,7 @@
       "trip_id": "3005909_16127",
       "route_id": "485",
       "start_time": "27:50:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -765,7 +737,7 @@
       "trip_id": "3005823_15854",
       "route_id": "481",
       "start_time": "27:55:00",
-      "start_date": "20261208",
+      "start_date": "20261209",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -773,7 +745,7 @@
       "trip_id": "2999483_3675",
       "route_id": "20",
       "start_time": "03:54:00",
-      "start_date": "20261209",
+      "start_date": "20261210",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -781,7 +753,7 @@
       "trip_id": "3014878_21711",
       "route_id": "7",
       "start_time": "04:10:00",
-      "start_date": "20261209",
+      "start_date": "20261210",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -789,7 +761,7 @@
       "trip_id": "3014944_0948",
       "route_id": "10",
       "start_time": "04:11:00",
-      "start_date": "20261209",
+      "start_date": "20261210",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -797,7 +769,7 @@
       "trip_id": "2998893_1882",
       "route_id": "18",
       "start_time": "04:24:00",
-      "start_date": "20261209",
+      "start_date": "20261210",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -805,67 +777,67 @@
       "trip_id": "3014813_21980",
       "route_id": "7",
       "start_time": "04:28:00",
-      "start_date": "20261209",
+      "start_date": "20261210",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     }
   ],
   "headway_metrics": [
     {
-      "route_id": "483",
-      "direction_id": 1,
-      "scheduled_headway_min": 30.0,
-      "observed_headway_min": 30.0,
-      "excess_wait_time_min": 0.18,
-      "headway_regularity_score": 89.1
-    },
-    {
-      "route_id": "481",
-      "direction_id": 0,
-      "scheduled_headway_min": 25.0,
-      "observed_headway_min": 25.0,
-      "excess_wait_time_min": 0.17,
-      "headway_regularity_score": 88.4
-    },
-    {
-      "route_id": "483",
-      "direction_id": 0,
-      "scheduled_headway_min": 30.0,
-      "observed_headway_min": 30.0,
-      "excess_wait_time_min": 0.16,
-      "headway_regularity_score": 89.7
-    },
-    {
       "route_id": "486",
       "direction_id": 0,
       "scheduled_headway_min": 30.0,
       "observed_headway_min": 30.0,
-      "excess_wait_time_min": 0.05,
-      "headway_regularity_score": 94.2
+      "excess_wait_time_min": 0.6,
+      "headway_regularity_score": 80.0
+    },
+    {
+      "route_id": "481",
+      "direction_id": 0,
+      "scheduled_headway_min": 25.0,
+      "observed_headway_min": 25.0,
+      "excess_wait_time_min": 0.14,
+      "headway_regularity_score": 89.4
     },
     {
       "route_id": "481",
       "direction_id": 1,
       "scheduled_headway_min": 25.0,
       "observed_headway_min": 25.0,
-      "excess_wait_time_min": 0.05,
-      "headway_regularity_score": 93.6
-    },
-    {
-      "route_id": "485",
-      "direction_id": 1,
-      "scheduled_headway_min": 35.0,
-      "observed_headway_min": 35.0,
-      "excess_wait_time_min": 0.05,
-      "headway_regularity_score": 94.6
+      "excess_wait_time_min": 0.09,
+      "headway_regularity_score": 91.7
     },
     {
       "route_id": "484",
       "direction_id": 0,
       "scheduled_headway_min": 45.0,
       "observed_headway_min": 45.0,
-      "excess_wait_time_min": 0.04,
-      "headway_regularity_score": 95.6
+      "excess_wait_time_min": 0.02,
+      "headway_regularity_score": 96.9
+    },
+    {
+      "route_id": "483",
+      "direction_id": 0,
+      "scheduled_headway_min": 30.0,
+      "observed_headway_min": 30.0,
+      "excess_wait_time_min": 0.0,
+      "headway_regularity_score": 98.3
+    },
+    {
+      "route_id": "483",
+      "direction_id": 1,
+      "scheduled_headway_min": 30.0,
+      "observed_headway_min": 30.0,
+      "excess_wait_time_min": 0.0,
+      "headway_regularity_score": 99.3
+    },
+    {
+      "route_id": "485",
+      "direction_id": 1,
+      "scheduled_headway_min": 35.0,
+      "observed_headway_min": 35.0,
+      "excess_wait_time_min": 0.0,
+      "headway_regularity_score": 98.8
     },
     {
       "route_id": "484",
