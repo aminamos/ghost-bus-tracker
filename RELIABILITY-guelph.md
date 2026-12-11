@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Guelph Transit** in **Guelph, ON** (City of Guelph, Ontario).
-> **Transit System:** Guelph Transit | **Location:** Guelph, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-10T07:00:19.257000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** Guelph Transit | **Location:** Guelph, ON | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-11T07:00:17.512000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`77.63%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`77.47%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `684` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `4` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `531` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `688` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `6` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `533` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
 | **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
@@ -27,8 +27,8 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 531 | 77.6% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 144 | 21.1% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 533 | 77.5% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 146 | 21.2% |
 
 ---
 
@@ -44,8 +44,8 @@
 | **Route 2994** | 49 | 0 | 49 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 3009** | 39 | 0 | 39 | **`100.0%`** | `0.0%` | `+0.0s` |
 | **Route 2998** | 38 | 0 | 38 | **`100.0%`** | `0.0%` | `+0.0s` |
-| **Route 3019** | 15 | 1 | 12 | **`80.0%`** | `0.0%` | `+0.0s` |
-| **Route 3017** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route 3019** | 17 | 1 | 14 | **`82.35%`** | `0.0%` | `+0.0s` |
+| **Route 3032** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
 
 ---
 
@@ -71,21 +71,21 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `486165` | Route 3016 | `18:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486174` | Route 3016 | `19:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486183` | Route 3016 | `21:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486089` | Route 3016 | `05:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486098` | Route 3016 | `07:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486107` | Route 3016 | `08:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486116` | Route 3016 | `10:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486125` | Route 3016 | `11:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486134` | Route 3016 | `13:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486143` | Route 3016 | `14:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486153` | Route 3016 | `16:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486162` | Route 3016 | `17:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486171` | Route 3016 | `19:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485439` | Route 3019 | `26:06:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485436` | Route 3019 | `26:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485441` | Route 3019 | `26:46:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485435` | Route 3019 | `26:10:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485440` | Route 3019 | `26:26:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485440` | Route 3019 | `26:26:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485435` | Route 3019 | `26:10:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485438` | Route 3019 | `25:46:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `485433` | Route 3019 | `25:30:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `486180` | Route 3016 | `20:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `486131` | Route 3016 | `12:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `486171` | Route 3016 | `19:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `486162` | Route 3016 | `17:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `486153` | Route 3016 | `16:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `486143` | Route 3016 | `14:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `486134` | Route 3016 | `13:25:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -93,14 +93,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-10 07:00:19` | `77.63%` | `0.0%` | 684 | 4 | `+0.0s` |
-| `2026-12-10 06:30:18` | `77.55%` | `0.0%` | 686 | 3 | `+0.0s` |
-| `2026-12-10 06:00:18` | `77.76%` | `0.0%` | 688 | 2 | `+0.0s` |
-| `2026-12-10 05:30:18` | `73.2%` | `0.0%` | 724 | 31 | `+0.0s` |
-| `2026-12-10 05:00:18` | `18.18%` | `0.0%` | 77 | 33 | `+0.0s` |
-| `2026-12-10 04:30:18` | `24.73%` | `0.0%` | 93 | 33 | `+0.0s` |
-| `2026-12-10 04:00:18` | `30.48%` | `0.0%` | 105 | 33 | `+0.0s` |
-| `2026-12-10 03:30:17` | `35.65%` | `0.0%` | 115 | 33 | `+0.0s` |
+| `2026-12-11 07:00:17` | `77.47%` | `0.0%` | 688 | 6 | `+0.0s` |
+| `2026-12-11 06:30:18` | `77.42%` | `0.0%` | 691 | 5 | `+0.0s` |
+| `2026-12-11 06:00:17` | `77.89%` | `0.0%` | 692 | 2 | `+0.0s` |
+| `2026-12-11 05:30:20` | `73.79%` | `0.0%` | 725 | 30 | `+0.0s` |
+| `2026-12-11 05:00:17` | `25.0%` | `0.0%` | 76 | 31 | `+0.0s` |
+| `2026-12-11 04:30:18` | `29.03%` | `0.0%` | 93 | 32 | `+0.0s` |
+| `2026-12-11 04:00:18` | `35.24%` | `0.0%` | 105 | 32 | `+0.0s` |
+| `2026-12-11 03:30:17` | `38.46%` | `0.0%` | 117 | 33 | `+0.0s` |
 
 ---
 
@@ -112,4 +112,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-10T07:00:19.257000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-11T07:00:17.512000+00:00`.*

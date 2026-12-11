@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-10T06:30:18.017000+00:00",
-  "feed_timestamp": 1796884213,
+  "scan_time": "2026-12-11T07:00:17.524000+00:00",
+  "feed_timestamp": 1796972414,
   "agency": "Capital District Transportation Authority",
   "city": "Albany, NY",
   "transit_system": "CDTA",
@@ -8,7 +8,7 @@
   "state": "New York",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 5,
+  "total_scheduled_trips": 6,
   "total_tracked_vehicles": 6,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
@@ -26,10 +26,10 @@
   "median_delay_sec": 0.0,
   "worst_routes_by_ghost": [
     {
-      "route_id": "910",
-      "route_name": "Route 910",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "route_id": "452",
+      "route_name": "Route 452",
+      "total_trips": 3,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -40,8 +40,8 @@
       "max_delay_sec": 0
     },
     {
-      "route_id": "905",
-      "route_name": "Route 905",
+      "route_id": "910",
+      "route_name": "Route 910",
       "total_trips": 2,
       "tracked_vehicles": 2,
       "ghost_trips": 0,
@@ -57,10 +57,10 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "93",
-      "route_name": "Route 93",
-      "total_trips": 1,
-      "tracked_vehicles": 2,
+      "route_id": "452",
+      "route_name": "Route 452",
+      "total_trips": 3,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -87,8 +87,8 @@
     {
       "route_id": "905",
       "route_name": "Route 905",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "total_trips": 1,
+      "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
