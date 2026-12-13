@@ -73,6 +73,22 @@ export const SCAN_PRESETS = [
   { id: "york", name: "YRT", agency: "York Region Transit", city: "York Region, ON", region: "Regional Municipality of York, Ontario", state: "Ontario", country: "Canada", requiresKey: false },
   { id: "barrie", name: "Barrie Transit", agency: "Barrie Transit", city: "Barrie, ON", region: "City of Barrie, Ontario", state: "Ontario", country: "Canada", requiresKey: false },
   { id: "knoxville", name: "KAT", agency: "Knoxville Area Transit", city: "Knoxville, TN", region: "Knoxville Metropolitan Area, Tennessee", state: "Tennessee", country: "USA", requiresKey: false, staticUrl: "https://knoxville.syncromatics.com/gtfs" },
+  { id: "sacramento-rt", name: "SacRT", agency: "Sacramento Regional Transit", city: "Sacramento, CA", region: "Sacramento Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "riverside-transit", name: "RTA", agency: "Riverside Transit Agency", city: "Riverside, CA", region: "Riverside Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "goraleigh", name: "GoRaleigh", agency: "GoRaleigh", city: "Raleigh, NC", region: "Raleigh Metropolitan Area, North Carolina", state: "North Carolina", country: "USA", requiresKey: false },
+  { id: "akron-metro", name: "Metro RTA", agency: "Akron Metro Regional Transit Authority", city: "Akron, OH", region: "Akron Metropolitan Area, Ohio", state: "Ohio", country: "USA", requiresKey: false },
+  { id: "spokane-transit", name: "STA", agency: "Spokane Transit Authority", city: "Spokane, WA", region: "Spokane Metropolitan Area, Washington", state: "Washington", country: "USA", requiresKey: false },
+  { id: "lanta-allentown", name: "LANTA", agency: "Lehigh and Northampton Transportation Authority", city: "Allentown, PA", region: "Lehigh Valley Metropolitan Area, Pennsylvania", state: "Pennsylvania", country: "USA", requiresKey: false },
+  { id: "fairfax-connector", name: "Fairfax Connector", agency: "Fairfax Connector", city: "Fairfax, VA", region: "Fairfax County, Virginia", state: "Virginia", country: "USA", requiresKey: false },
+  { id: "santa-barbara-mtd", name: "MTD", agency: "Santa Barbara Metropolitan Transit District", city: "Santa Barbara, CA", region: "Santa Barbara Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "flagstaff-mountain-line", name: "Mountain Line", agency: "Mountain Line Transit", city: "Flagstaff, AZ", region: "Flagstaff Metropolitan Area, Arizona", state: "Arizona", country: "USA", requiresKey: false },
+  { id: "santa-cruz-metro", name: "SCMTD", agency: "Santa Cruz Metro", city: "Santa Cruz, CA", region: "Santa Cruz Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "montebello-bus", name: "Montebello Bus Lines", agency: "Montebello Bus Lines", city: "Montebello, CA", region: "Montebello Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "culver-citybus", name: "Culver CityBus", agency: "Culver CityBus", city: "Culver City, CA", region: "Culver City Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "antelope-valley", name: "AVTA", agency: "Antelope Valley Transit Authority", city: "Lancaster, CA", region: "Antelope Valley, California", state: "California", country: "USA", requiresKey: false },
+  { id: "pasadena-transit", name: "Pasadena Transit", agency: "Pasadena Transit", city: "Pasadena, CA", region: "Pasadena Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "victoria-bc-transit", name: "BC Transit", agency: "BC Transit (Victoria Regional Transit System)", city: "Victoria, BC", region: "Capital Regional District, British Columbia", state: "British Columbia", country: "Canada", requiresKey: false },
+  { id: "bustang-colorado", name: "Bustang", agency: "Bustang", city: "Denver, CO", region: "Statewide, Colorado", state: "Colorado", country: "USA", requiresKey: false },
 ];
 
 export function getScanPreset(id) {
@@ -637,7 +653,7 @@ export async function scanMarket(preset, env = {}) {
 }
 
 // Scan every market (or a subset). Markets run in small batches so one
-// scheduled tick never holds 43 feeds and static schedules in memory at
+// scheduled tick never holds 59 feeds and static schedules in memory at
 // once; one market's failure never blocks the others.
 const SCAN_CONCURRENCY = 8;
 export async function scanAllMarkets(env = {}, onlyIds = null) {

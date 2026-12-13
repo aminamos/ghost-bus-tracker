@@ -13,7 +13,7 @@ test("every market resolves across presets, scan presets, and feed URLs", () => 
   for (const p of SCAN_PRESETS) {
     assert.ok(presetIds.has(p.id), `scan preset ${p.id} has no city preset`);
   }
-  assert.ok(CITY_PRESETS.length >= 43);
+  assert.ok(CITY_PRESETS.length >= 59);
 });
 
 test("new markets get a synthesized entry with coverage details once live", () => {

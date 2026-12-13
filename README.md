@@ -12,7 +12,7 @@ Automated public transit reliability, schedule adherence, and **ghost bus** trac
 - **Live web dashboard:** **[ghost-bus-tracker.a-8c6.workers.dev](https://ghost-bus-tracker.a-8c6.workers.dev)**  
 - **Auto-updating Markdown report:** **[`RELIABILITY.md`](RELIABILITY.md)**  
 - **Data snapshots:** **[`data/latest.json`](data/latest.json)** & **[`data/history.json`](data/history.json)**
-- **Coverage:** 43 built-in market presets across the US and Canada — 38 scan live with no API key (the other 5 unlock with free agency keys), each with its own dashboard page, JSON APIs, `data/latest/<id>.json`, and `RELIABILITY-<id>.md` report. See [Multi-City & Agency Presets](#multi-city--agency-presets).
+- **Coverage:** 59 built-in market presets across the US and Canada — 54 scan live with no API key (the other 5 unlock with free agency keys), each with its own dashboard page, JSON APIs, `data/latest/<id>.json`, and `RELIABILITY-<id>.md` report. See [Multi-City & Agency Presets](#multi-city--agency-presets).
 
 ---
 
@@ -285,7 +285,7 @@ While the live dashboard at [ghost-bus-tracker.a-8c6.workers.dev](https://ghost-
 | **Knoxville, TN** | KAT | `knoxville` | Open (No key) | Bus & Trolley |
 
 > 💡 **Interactive Location Switching in the Dashboard:**
-> On the live web dashboard at [ghost-bus-tracker.a-8c6.workers.dev](https://ghost-bus-tracker.a-8c6.workers.dev), you can click any of the 43 transit market chips to immediately update all KPIs, charts, worst routes, feed diagnostics, and the regional coverage card (agency, jurisdiction/counties, modes, protocol) for that market. You can also deep-link directly via URL parameter: `?city=austin`, `?city=edmonton`, `?city=miway`, `?city=nyc`, `?city=mpls`, etc. Every market also appears in the All Markets overview table on the dashboard.
+> On the live web dashboard at [ghost-bus-tracker.a-8c6.workers.dev](https://ghost-bus-tracker.a-8c6.workers.dev), you can click any of the 59 transit market chips to immediately update all KPIs, charts, worst routes, feed diagnostics, and the regional coverage card (agency, jurisdiction/counties, modes, protocol) for that market. You can also deep-link directly via URL parameter: `?city=austin`, `?city=edmonton`, `?city=miway`, `?city=nyc`, `?city=mpls`, etc. Every market also appears in the All Markets overview table on the dashboard.
 
 > 💡 **Chicago & The Origin of "Ghost Buses":** The term "Ghost Bus" was famously coined and popularized in Chicago by transit advocacy groups (such as Commuters Take Action) investigating severe phantom bus schedules across the Chicago Transit Authority (CTA).
 
@@ -317,7 +317,7 @@ python -m src.cli scan --preset chicago --api-key <YOUR_CTA_KEY>
 ### Scanning every city
 
 ```bash
-# All 43 presets: writes data/latest/<id>.json, data/history/<id>.json, RELIABILITY-<id>.md
+# All 59 presets: writes data/latest/<id>.json, data/history/<id>.json, RELIABILITY-<id>.md
 python -m src.cli scan-all
 
 # Subset only
@@ -370,7 +370,7 @@ Live Worker URL: [https://ghost-bus-tracker.a-8c6.workers.dev](https://ghost-bus
 - `GET /api/latest`: Latest JSON reliability snapshot (supports `?city=<preset>`; includes `stale`/`live` flags)
 - `GET /api/history`: Full all-time per-market series served from D1 (falls back to `data/history.json`); static snapshots for markets with no scan yet
 - `GET /api/summary`: Scorecard KPI object (supports `?city=<preset>`; includes `stale`/`live` flags)
-- `GET /api/markets`: List of all 43 supported transit markets and aliases
+- `GET /api/markets`: List of all 59 supported transit markets and aliases
 - `GET /api/catalog`: Curated sample of the MobilityDatabase catalog (full catalog holds 990+ feeds; supports `?q=<search>`, `?country=<country>`, `?limit=<n>`)
 - `GET /api/live/vp` and `GET /api/live/tu`: Live GTFS-RT protobuf proxy. Defaults follow `?city=<preset>`; an explicit `?url=` must be `https:` on an allowlisted agency feed host, otherwise the proxy returns 400.
 - `GET /api/routes`: Upstream Metro Transit route proxy (Twin Cities only; other `?city=` values return 400)
