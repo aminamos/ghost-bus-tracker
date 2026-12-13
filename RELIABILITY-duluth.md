@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Duluth Transit Authority** in **Duluth, MN** (Duluth–Superior Metropolitan Area, Minnesota).
-> **Transit System:** DTA | **Location:** Duluth, MN | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-12T07:00:32.902000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** DTA | **Location:** Duluth, MN | **Status:** ⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)** | **Last Scan:** `2026-12-12T07:00:32.902000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,8 +9,8 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
+| **Ghost Bus Rate** | **`N/A`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `0` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `0` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
@@ -70,9 +70,9 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-13 06:00:52` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
-| `2026-12-13 05:30:38` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
-| `2026-12-13 05:00:18` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
+| `2026-12-13 06:00:52` | `N/A` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 05:30:38` | `N/A` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 05:00:18` | `N/A` | `0.0%` | 0 | 0 | `+0.0s` |
 | `2026-12-13 04:30:18` | `0.0%` | `0.0%` | 2 | 2 | `+0.0s` |
 | `2026-12-13 04:00:20` | `14.29%` | `0.0%` | 7 | 6 | `+0.0s` |
 | `2026-12-13 03:30:22` | `0.0%` | `0.0%` | 13 | 13 | `+0.0s` |

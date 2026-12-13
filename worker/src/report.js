@@ -61,13 +61,20 @@ function fmtDelayMin(sec) {
   return `${sign}${pyFloatStr(pyRound(Math.abs(sec) / 60.0, 1))} min`;
 }
 
+function fmtPct(v) {
+  if (v == null) return "N/A";
+  return `${pyFloatStr(v)}%`;
+}
+
 export function generateMarkdown(snapshot, history = null) {
   const statusBadge =
-    snapshot.ghost_bus_rate_pct < 5.0
-      ? "🟢 **HEALTHY**"
-      : snapshot.ghost_bus_rate_pct < 15.0
-        ? "🟡 **ELEVATED GHOSTS**"
-        : "🔴 **CRITICAL GHOSTING**";
+    snapshot.ghost_bus_rate_pct == null
+      ? "⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)**"
+      : snapshot.ghost_bus_rate_pct < 5.0
+        ? "🟢 **HEALTHY**"
+        : snapshot.ghost_bus_rate_pct < 15.0
+          ? "🟡 **ELEVATED GHOSTS**"
+          : "🔴 **CRITICAL GHOSTING**";
 
   const sourceLabel =
     snapshot.source === "sample"
@@ -91,8 +98,8 @@ export function generateMarkdown(snapshot, history = null) {
     "",
     "| Metric | Value | Status / Description |",
     "| :--- | :--- | :--- |",
-    `| **Ghost Bus Rate** | **\`${pyFloatStr(snapshot.ghost_bus_rate_pct)}%\`** | Scheduled runs with missing transponders or unannounced cuts |`,
-    `| **On-Time Adherence** | **\`${pyFloatStr(snapshot.overall_on_time_pct)}%\`** | Departures within standard window (-1m to +5m) |`,
+    `| **Ghost Bus Rate** | **\`${fmtPct(snapshot.ghost_bus_rate_pct)}\`** | Scheduled runs with missing transponders or unannounced cuts |`,
+    `| **On-Time Adherence** | **\`${fmtPct(snapshot.overall_on_time_pct)}\`** | Departures within standard window (-1m to +5m) |`,
     `| **Scheduled Active Trips** | \`${snapshot.total_scheduled_trips}\` | Total runs operating in current transit schedule window |`,
     `| **Tracked Fleet Vehicles** | \`${snapshot.total_tracked_vehicles}\` | GPS transponders broadcasting valid coordinates |`,
     `| **Confirmed Ghost Trips** | \`${snapshot.total_ghost_trips}\` | Disappeared or unassigned scheduled runs |`,
@@ -221,7 +228,7 @@ export function generateMarkdown(snapshot, history = null) {
     for (const h of [...history.slice(-8)].reverse()) {
       const tStr = String(h.scan_time ?? "").slice(0, 19).replace("T", " ");
       md.push(
-        `| \`${tStr}\` | \`${pyFloatStr(h.ghost_bus_rate_pct ?? 0)}%\` | \`${pyFloatStr(h.overall_on_time_pct ?? 0)}%\` | ${h.total_scheduled_trips ?? 0} | ${h.total_tracked_vehicles ?? 0} | \`${fmtDelayFloat(h.mean_delay_sec)}\` |`,
+        `| \`${tStr}\` | \`${fmtPct(h.ghost_bus_rate_pct)}\` | \`${fmtPct(h.overall_on_time_pct)}\` | ${h.total_scheduled_trips ?? 0} | ${h.total_tracked_vehicles ?? 0} | \`${fmtDelayFloat(h.mean_delay_sec)}\` |`,
       );
     }
   }

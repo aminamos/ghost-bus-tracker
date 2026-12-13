@@ -45,8 +45,9 @@ def test_tracking_partition_covers_all_trips():
     assert snapshot.total_scheduled_trips == 4
     assert snapshot.total_ghost_trips == 1
     assert snapshot.delay_distribution.canceled == 1
-    assert snapshot.ghost_bus_rate_pct == 25.0
-    assert snapshot.vehicle_tracking_rate_pct == 50.0
+    # Rate base excludes the canceled trip: 3 eligible, 1 ghost.
+    assert snapshot.ghost_bus_rate_pct == pytest.approx(33.33)
+    assert snapshot.vehicle_tracking_rate_pct == pytest.approx(66.67)
 
 
 def test_worst_routes_excludes_single_trip_routes():
@@ -322,3 +323,56 @@ def test_vehicle_snapshot_defaults_are_none():
     assert vehicle.latitude is None
     assert vehicle.longitude is None
     assert vehicle.timestamp is None
+
+
+def test_future_and_past_trips_are_not_ghosts():
+    ts = 1792695208
+    analyzer = ReliabilityAnalyzer()
+
+    def windowed(trip_id, first, last, vehicle_id=None):
+        return TripSnapshot(
+            trip_id=trip_id, route_id="9", vehicle_id=vehicle_id,
+            has_vehicle_assigned=vehicle_id is not None,
+            first_stop_time=first, last_stop_time=last,
+        )
+
+    trips = [
+        windowed("NOW-OK", ts - 600, ts + 600, vehicle_id="V1"),
+        windowed("NOW-GHOST", ts - 600, ts + 600),
+        windowed("FUTURE", ts + 86400, ts + 87000),
+        windowed("PAST", ts - 90000, ts - 80000),
+        TripSnapshot(trip_id="NOTIME-GHOST", route_id="9"),
+    ]
+    vehicles = [VehicleSnapshot(vehicle_id="V1", trip_id="NOW-OK", route_id="9")]
+    snapshot = analyzer.analyze(vehicles, trips, feed_timestamp=ts)
+    ghosts = {t["trip_id"] for t in snapshot.sample_ghost_trips}
+    assert ghosts == {"NOW-GHOST", "NOTIME-GHOST"}
+    # Eligible base: NOW-OK, NOW-GHOST, NOTIME-GHOST.
+    assert snapshot.ghost_bus_rate_pct == pytest.approx(66.67)
+    assert snapshot.vehicle_tracking_rate_pct == pytest.approx(33.33)
+
+
+def test_parse_trip_updates_collects_stop_time_bounds():
+    def fill(tu):
+        tu.trip.trip_id = "T1"
+        tu.trip.route_id = "9"
+        first = tu.stop_time_update.add()
+        first.departure.time = 1000
+        second = tu.stop_time_update.add()
+        second.arrival.time = 2000
+        second.departure.delay = 30
+
+    trips, _ = FeedFetcher().parse_trip_updates(build_trip_feed(fill))
+    assert trips[0].first_stop_time == 1000
+    assert trips[0].last_stop_time == 2000
+
+
+def test_reporter_shows_no_data_for_null_rates(sample_snapshot):
+    snap = sample_snapshot.model_copy(update={
+        "ghost_bus_rate_pct": None,
+        "vehicle_tracking_rate_pct": None,
+        "overall_on_time_pct": None,
+    })
+    md = ReportGenerator().generate_markdown(snap)
+    assert "NO DATA" in md
+    assert "`N/A`" in md

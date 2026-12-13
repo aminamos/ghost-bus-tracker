@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Des Moines Area Regional Transit Authority** in **Des Moines, IA** (Des Moines Metropolitan Area, Iowa).
-> **Transit System:** DART | **Location:** Des Moines, IA | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-12T07:00:32.883000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** DART | **Location:** Des Moines, IA | **Status:** ⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)** | **Last Scan:** `2026-12-12T07:00:32.883000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,8 +9,8 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
+| **Ghost Bus Rate** | **`N/A`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `0` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `0` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
@@ -70,8 +70,8 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-13 06:00:52` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
-| `2026-12-13 05:30:38` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 06:00:52` | `N/A` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 05:30:38` | `N/A` | `0.0%` | 0 | 0 | `N/A` |
 | `2026-12-13 05:00:18` | `100.0%` | `0.0%` | 46 | 0 | `+0.0s` |
 | `2026-12-13 04:30:18` | `100.0%` | `0.0%` | 46 | 0 | `+0.0s` |
 | `2026-12-13 04:00:20` | `95.65%` | `100.0%` | 46 | 7 | `+5.0s` |

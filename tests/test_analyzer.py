@@ -122,9 +122,10 @@ def test_full_analysis_calculation():
     assert snapshot.total_scheduled_trips == 6
     assert snapshot.total_tracked_vehicles == 3
     assert snapshot.total_ghost_trips == 1
-    assert snapshot.ghost_bus_rate_pct == pytest.approx(16.67)  # 1/6 * 100
-    # Tracked = 6 - 1 ghost - 1 canceled = 4 -> 66.67%
-    assert snapshot.vehicle_tracking_rate_pct == pytest.approx(66.67)
+    # Rates use the active-window base: 5 non-canceled trips.
+    assert snapshot.ghost_bus_rate_pct == pytest.approx(20.0)  # 1/5 * 100
+    # Tracked = 5 eligible - 1 ghost = 4 -> 80.0%
+    assert snapshot.vehicle_tracking_rate_pct == pytest.approx(80.0)
 
     # Delay distribution check: each category is a distinct bucket
     dist = snapshot.delay_distribution
@@ -186,8 +187,9 @@ def test_analyze_empty_feeds():
     assert snapshot.total_scheduled_trips == 0
     assert snapshot.total_tracked_vehicles == 0
     assert snapshot.total_ghost_trips == 0
-    assert snapshot.ghost_bus_rate_pct == 0.0
-    assert snapshot.overall_on_time_pct == 0.0
+    assert snapshot.ghost_bus_rate_pct is None
+    assert snapshot.vehicle_tracking_rate_pct is None
+    assert snapshot.overall_on_time_pct is None
     assert snapshot.worst_routes_by_ghost == []
     assert snapshot.route_metrics == []
 

@@ -206,6 +206,26 @@ test("trend chart renders points and an empty state", () => {
   assert.ok(el("chartContainer").innerHTML.includes("No historical scans"));
 });
 
+test("server render shows No Data and N/A rates for an empty feed", () => {
+  const html = renderHtml("twin-cities", {
+    "twin-cities": {
+      latest: fakeLatest({
+        total_scheduled_trips: 0, total_ghost_trips: 0,
+        ghost_bus_rate_pct: null, vehicle_tracking_rate_pct: null,
+        overall_on_time_pct: null, mean_delay_sec: null, median_delay_sec: null,
+        delay_distribution: { early: 0, on_time: 0, minor_delay: 0, severe_delay: 0, ghost: 0, canceled: 0 },
+        worst_routes_by_ghost: [],
+      }),
+      history: [], icon: "B", website: "https://x",
+    },
+  }, true);
+  assert.ok(html.includes("No Data (No Scheduled Trips)"), "badge shows No Data");
+  assert.ok(html.includes('id="kpiGhostRate">N/A<'), "ghost KPI shows N/A");
+  assert.ok(html.includes('id="kpiOnTime">N/A<'), "on-time KPI shows N/A");
+  assert.ok(html.includes("no trips with delay data"), "on-time desc explains the null");
+  assert.ok(!html.includes(">0%<"), "no false zero percent KPI");
+});
+
 test("server render shows N/A when no delay data exists", () => {
   const html = renderHtml("twin-cities", {
     "twin-cities": { latest: fakeLatest({ mean_delay_sec: null, median_delay_sec: null }), history: [], icon: "B", website: "https://x" },

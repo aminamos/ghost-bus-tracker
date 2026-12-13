@@ -228,6 +228,57 @@ test("vehicle positions carry speed, bearing, timestamp, and direction", () => {
   assert.equal(vehicles[0].direction_id, 1);
 });
 
+test("empty feeds produce null rates, never false zeros", () => {
+  const labels = { agency: "A", city: "C", transitSystem: "S", region: "R", state: "ST", country: "USA" };
+  const snapshot = analyzeReliability([], [], labels);
+  assert.equal(snapshot.ghost_bus_rate_pct, null);
+  assert.equal(snapshot.vehicle_tracking_rate_pct, null);
+  assert.equal(snapshot.overall_on_time_pct, null);
+});
+
+test("future and past trips outside the feed window are not ghosts", () => {
+  const ts = 1792695208;
+  const mk = (id, first, last, vid = null) => ({
+    trip_id: id, route_id: "9", direction_id: null, start_time: null, start_date: null,
+    schedule_relationship: "SCHEDULED", vehicle_id: vid,
+    delay_seconds: vid ? 10 : null, first_time: first, last_time: last,
+    stop_updates_count: 1, is_canceled: false, has_vehicle_assigned: vid != null,
+    is_ghost: false, ghost_reason: null,
+  });
+  const trips = [
+    mk("NOW-OK", ts - 600, ts + 600, "V1"),
+    mk("NOW-GHOST", ts - 600, ts + 600),
+    mk("FUTURE", ts + 86400, ts + 87000),
+    mk("PAST", ts - 90000, ts - 80000),
+    mk("NOTIME-GHOST", null, null),
+  ];
+  const vehicles = [{ vehicle_id: "V1", trip_id: "NOW-OK", route_id: "9" }];
+  const labels = { agency: "A", city: "C", transitSystem: "S", region: "R", state: "ST", country: "USA" };
+  const snapshot = analyzeReliability(vehicles, trips, labels, { feedTimestamp: ts });
+  assert.deepEqual(
+    snapshot.sample_ghost_trips.map((t) => t.trip_id).sort(),
+    ["NOTIME-GHOST", "NOW-GHOST"],
+  );
+  assert.equal(snapshot.ghost_bus_rate_pct, 66.67);
+  assert.equal(snapshot.vehicle_tracking_rate_pct, 33.33);
+});
+
+test("trip updates collect first and last stop times", () => {
+  const tu = encodeFeed([{
+    id: "a",
+    tripUpdate: {
+      trip: { tripId: "T1", routeId: "5" },
+      stopTimeUpdate: [
+        { stopSequence: 1, departure: { time: 1000 } },
+        { stopSequence: 2, arrival: { time: 2000 }, departure: { delay: 30 } },
+      ],
+    },
+  }]);
+  const { trips } = parseTripUpdates(tu);
+  assert.equal(trips[0].first_time, 1000);
+  assert.equal(trips[0].last_time, 2000);
+});
+
 test("delay categories respect the exact threshold boundaries", () => {
   const mk = (id, delay) => ({
     trip: {

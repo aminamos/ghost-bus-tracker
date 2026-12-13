@@ -49,6 +49,39 @@ test("proxy rejects a redirect off the allowlisted domain", async () => {
   });
 });
 
+test("proxy follows a redirect to the documented Austin S3 host only", async () => {
+  let hits = 0;
+  await withStubFetch(async () => {
+    hits++;
+    if (hits === 1) {
+      return new Response(null, {
+        status: 302,
+        headers: { location: "https://sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com/feed.pb?sig=1" },
+      });
+    }
+    return new Response(new Uint8Array([7]), { status: 200 });
+  }, async () => {
+    const res = await worker.fetch(
+      new Request("https://example.test/api/live/vp?city=austin"),
+      {},
+      {},
+    );
+    assert.equal(res.status, 200);
+  });
+
+  await withStubFetch(async () => new Response(null, {
+    status: 302,
+    headers: { location: "https://other-bucket.s3.amazonaws.com/feed.pb" },
+  }), async () => {
+    const res = await worker.fetch(
+      new Request("https://example.test/api/live/vp?city=austin"),
+      {},
+      {},
+    );
+    assert.equal(res.status, 400);
+  });
+});
+
 test("proxy still rejects a non-allowlisted custom url without fetching", async () => {
   let fetched = false;
   await withStubFetch(async () => {

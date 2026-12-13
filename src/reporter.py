@@ -86,12 +86,16 @@ class ReportGenerator:
     ) -> str:
         """Generates comprehensive Markdown reliability report."""
         status_badge = (
-            "🟢 **HEALTHY**"
-            if snapshot.ghost_bus_rate_pct < 5.0
+            "⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)**"
+            if snapshot.ghost_bus_rate_pct is None
             else (
-                "🟡 **ELEVATED GHOSTS**"
-                if snapshot.ghost_bus_rate_pct < 15.0
-                else "🔴 **CRITICAL GHOSTING**"
+                "🟢 **HEALTHY**"
+                if snapshot.ghost_bus_rate_pct < 5.0
+                else (
+                    "🟡 **ELEVATED GHOSTS**"
+                    if snapshot.ghost_bus_rate_pct < 15.0
+                    else "🔴 **CRITICAL GHOSTING**"
+                )
             )
         )
 
@@ -118,6 +122,11 @@ class ReportGenerator:
             sign = "+" if sec >= 0 else "-"
             return f"{sign}{round(abs(sec) / 60.0, 1)} min"
 
+        def fmt_pct(v) -> str:
+            if v is None:
+                return "N/A"
+            return f"{v}%"
+
         md: List[str] = [
             "# 🚌 Automated Public Transit Reliability & Ghost Bus Tracker",
             "",
@@ -130,8 +139,8 @@ class ReportGenerator:
             "",
             "| Metric | Value | Status / Description |",
             "| :--- | :--- | :--- |",
-            f"| **Ghost Bus Rate** | **`{snapshot.ghost_bus_rate_pct}%`** | Scheduled runs with missing transponders or unannounced cuts |",
-            f"| **On-Time Adherence** | **`{snapshot.overall_on_time_pct}%`** | Departures within standard window (-1m to +5m) |",
+            f"| **Ghost Bus Rate** | **`{fmt_pct(snapshot.ghost_bus_rate_pct)}`** | Scheduled runs with missing transponders or unannounced cuts |",
+            f"| **On-Time Adherence** | **`{fmt_pct(snapshot.overall_on_time_pct)}`** | Departures within standard window (-1m to +5m) |",
             f"| **Scheduled Active Trips** | `{snapshot.total_scheduled_trips}` | Total runs operating in current transit schedule window |",
             f"| **Tracked Fleet Vehicles** | `{snapshot.total_tracked_vehicles}` | GPS transponders broadcasting valid coordinates |",
             f"| **Confirmed Ghost Trips** | `{snapshot.total_ghost_trips}` | Disappeared or unassigned scheduled runs |",
@@ -252,7 +261,7 @@ class ReportGenerator:
             for h in reversed(history[-8:]):
                 t_str = str(h.get("scan_time", ""))[:19].replace("T", " ")
                 md.append(
-                    f"| `{t_str}` | `{h.get('ghost_bus_rate_pct', 0)}%` | `{h.get('overall_on_time_pct', 0)}%` | {h.get('total_scheduled_trips', 0)} | {h.get('total_tracked_vehicles', 0)} | `{fmt_delay(h.get('mean_delay_sec'))}` |"
+                    f"| `{t_str}` | `{fmt_pct(h.get('ghost_bus_rate_pct'))}` | `{fmt_pct(h.get('overall_on_time_pct'))}` | {h.get('total_scheduled_trips', 0)} | {h.get('total_tracked_vehicles', 0)} | `{fmt_delay(h.get('mean_delay_sec'))}` |"
                 )
 
         md.extend([
@@ -298,6 +307,8 @@ class ReportGenerator:
             mean_sign = "+" if mean_sec >= 0 else "-"
             mean_str = f"{mean_sign}{abs(mean_sec)}s ({mean_sign}{round(abs(mean_sec) / 60.0, 1)}m)"
         source_str = "SAMPLE (offline bundle)" if snapshot.source == "sample" else "LIVE GTFS-RT feed"
+        ghost_pct_str = "N/A" if snapshot.ghost_bus_rate_pct is None else f"{snapshot.ghost_bus_rate_pct}%"
+        ontime_pct_str = "N/A" if snapshot.overall_on_time_pct is None else f"{snapshot.overall_on_time_pct}%"
         lines = [
             "=" * 60,
             f" [BUS] GHOST BUS TRACKER: {snapshot.agency.upper()}",
@@ -309,8 +320,8 @@ class ReportGenerator:
             f" Scheduled Trips:    {snapshot.total_scheduled_trips}",
             f" Active GPS Fleet:   {snapshot.total_tracked_vehicles}",
             f" Confirmed Ghosts:   {snapshot.total_ghost_trips}",
-            f" Ghost Bus Rate:     {snapshot.ghost_bus_rate_pct}%",
-            f" On-Time Adherence:  {snapshot.overall_on_time_pct}%",
+            f" Ghost Bus Rate:     {ghost_pct_str}",
+            f" On-Time Adherence:  {ontime_pct_str}",
             f" Mean Delay:         {mean_str}",
             "-" * 60,
             " Delay Breakdown:",

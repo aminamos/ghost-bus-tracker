@@ -161,12 +161,16 @@ class FeedFetcher:
 
             # Determine representative delay from stop time updates
             delays: List[int] = []
+            stop_times: List[int] = []
             stop_count = len(tu.stop_time_update)
             for stu in tu.stop_time_update:
                 if stu.HasField("departure") and stu.departure.HasField("delay"):
                     delays.append(stu.departure.delay)
                 elif stu.HasField("arrival") and stu.arrival.HasField("delay"):
                     delays.append(stu.arrival.delay)
+                for part_name in ("departure", "arrival"):
+                    if stu.HasField(part_name) and getattr(stu, part_name).HasField("time"):
+                        stop_times.append(int(getattr(stu, part_name).time))
 
             # Representative delay = median across per-stop delays. The first
             # stop's delay is usually ~0 (origin departure) while lateness
@@ -189,6 +193,8 @@ class FeedFetcher:
                     schedule_relationship=rel_name,
                     vehicle_id=vehicle_id,
                     delay_seconds=rep_delay,
+                    first_stop_time=min(stop_times) if stop_times else None,
+                    last_stop_time=max(stop_times) if stop_times else None,
                     stop_updates_count=stop_count,
                     is_canceled=is_canceled,
                     has_vehicle_assigned=(vehicle_id is not None and vehicle_id != ""),

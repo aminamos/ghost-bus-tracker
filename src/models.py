@@ -36,6 +36,8 @@ class TripSnapshot(BaseModel):
     schedule_relationship: str = "SCHEDULED"
     vehicle_id: Optional[str] = None
     delay_seconds: Optional[int] = None
+    first_stop_time: Optional[int] = None
+    last_stop_time: Optional[int] = None
     stop_updates_count: int = 0
     is_canceled: bool = False
     has_vehicle_assigned: bool = False
@@ -91,9 +93,9 @@ class ReliabilitySnapshot(BaseModel):
     total_scheduled_trips: int = 0
     total_tracked_vehicles: int = 0
     total_ghost_trips: int = 0
-    ghost_bus_rate_pct: float = 0.0
-    vehicle_tracking_rate_pct: float = 0.0
-    overall_on_time_pct: float = 0.0
+    ghost_bus_rate_pct: Optional[float] = None
+    vehicle_tracking_rate_pct: Optional[float] = None
+    overall_on_time_pct: Optional[float] = None
     delay_distribution: DelayCategoryBreakdown = Field(default_factory=DelayCategoryBreakdown)
     mean_delay_sec: Optional[float] = None
     median_delay_sec: Optional[float] = None
@@ -106,8 +108,8 @@ class ReliabilitySnapshot(BaseModel):
 
 class HistoryEntry(BaseModel):
     scan_time: str
-    ghost_bus_rate_pct: float
-    overall_on_time_pct: float
+    ghost_bus_rate_pct: Optional[float]
+    overall_on_time_pct: Optional[float]
     total_scheduled_trips: int
     total_tracked_vehicles: int
     total_ghost_trips: int

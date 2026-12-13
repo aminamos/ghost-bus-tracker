@@ -280,9 +280,11 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
   const latest = cityData.latest;
   const history = cityData.history || [];
   const staticNote = cityIsLive ? "" : `<div id="staticNote" style="margin-top:0.5rem;font-size:0.8rem;color:var(--text-muted);">Static snapshot for this market (no live scan ingested yet).</div>`;
-  const isHealthy = latest.ghost_bus_rate_pct < 5.0;
-  const isElevated = latest.ghost_bus_rate_pct < 15.0;
-  const statusBadge = isHealthy
+  const isHealthy = latest.ghost_bus_rate_pct != null && latest.ghost_bus_rate_pct < 5.0;
+  const isElevated = latest.ghost_bus_rate_pct != null && latest.ghost_bus_rate_pct < 15.0;
+  const statusBadge = latest.ghost_bus_rate_pct == null
+    ? `<span class="badge badge-info" id="statusBadge">⚪ No Data (No Scheduled Trips)</span>`
+    : isHealthy
     ? `<span class="badge badge-success" id="statusBadge">🟢 Healthy (&lt;5% Ghosts)</span>`
     : isElevated
     ? `<span class="badge badge-warning" id="statusBadge">🟡 Elevated Ghosts (${esc(latest.ghost_bus_rate_pct)}%)</span>`
@@ -294,6 +296,11 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
   const cov = latest.coverage_details || {};
   const meanDelayLabel = latest.mean_delay_sec == null ? "N/A" : `${latest.mean_delay_sec >= 0 ? "+" : "-"}${(Math.abs(latest.mean_delay_sec) / 60.0).toFixed(1)}m`;
   const meanDelayDesc = latest.mean_delay_sec == null ? "no delay data in current snapshot" : `${latest.mean_delay_sec >= 0 ? "+" : "-"}${Math.abs(latest.mean_delay_sec)}s average delay`;
+  const delayN = (dist.early || 0) + (dist.on_time || 0) + (dist.minor_delay || 0) + (dist.severe_delay || 0);
+  const ghostLabel = latest.ghost_bus_rate_pct == null ? "N/A" : `${latest.ghost_bus_rate_pct}%`;
+  const ghostDesc = latest.ghost_bus_rate_pct == null ? "no scheduled trips in feed window" : `${latest.total_ghost_trips} missing or dropped runs`;
+  const onTimeLabel = latest.overall_on_time_pct == null ? "N/A" : `${latest.overall_on_time_pct}%`;
+  const onTimeDesc = latest.overall_on_time_pct == null ? "no trips with delay data" : delayN < 10 ? `Departures within -1m to +5m · based on ${delayN} trips` : "Departures within -1m to +5m";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -659,13 +666,13 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-title">Ghost Bus Rate</div>
-        <div class="kpi-value text-ghost" id="kpiGhostRate">${esc(latest.ghost_bus_rate_pct)}%</div>
-        <div class="kpi-desc" id="kpiGhostDesc">${esc(latest.total_ghost_trips)} missing or dropped runs</div>
+        <div class="kpi-value text-ghost" id="kpiGhostRate">${esc(ghostLabel)}</div>
+        <div class="kpi-desc" id="kpiGhostDesc">${esc(ghostDesc)}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-title">On-Time Adherence</div>
-        <div class="kpi-value text-success" id="kpiOnTime">${esc(latest.overall_on_time_pct)}%</div>
-        <div class="kpi-desc">Departures within -1m to +5m</div>
+        <div class="kpi-value text-success" id="kpiOnTime">${esc(onTimeLabel)}</div>
+        <div class="kpi-desc" id="kpiOnTimeDesc">${esc(onTimeDesc)}</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-title">Active GPS Fleet</div>
@@ -1004,7 +1011,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       // a space separator that Safari Date.parse rejects, so normalize first.
       const parseScanTime = (s) => new Date(String(s || "").replace(" ", "T"));
       // Sort chronological
-      const pts = [...history].sort((a, b) => parseScanTime(a.scan_time) - parseScanTime(b.scan_time));
+      const pts = [...history].filter((p) => p.ghost_bus_rate_pct != null).sort((a, b) => parseScanTime(a.scan_time) - parseScanTime(b.scan_time));
       const width = container.clientWidth || 900;
       const height = 200;
       const padLeft = 45;
@@ -1099,9 +1106,11 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       document.getElementById('pillModes').innerHTML = \`🚊 <strong>Modes:</strong> \${escHtml(cov.modes || "Bus, Rail & Transit")}\`;
 
       // 4. Update Status Badge
-      const isHealthy = latest.ghost_bus_rate_pct < 5.0;
-      const isElevated = latest.ghost_bus_rate_pct < 15.0;
-      const badgeHtml = isHealthy
+      const isHealthy = latest.ghost_bus_rate_pct != null && latest.ghost_bus_rate_pct < 5.0;
+      const isElevated = latest.ghost_bus_rate_pct != null && latest.ghost_bus_rate_pct < 15.0;
+      const badgeHtml = latest.ghost_bus_rate_pct == null
+        ? \`<span class="badge badge-info" id="statusBadge">⚪ No Data (No Scheduled Trips)</span>\`
+        : isHealthy
         ? \`<span class="badge badge-success" id="statusBadge">🟢 Healthy (&lt;5% Ghosts)</span>\`
         : isElevated
         ? \`<span class="badge badge-warning" id="statusBadge">🟡 Elevated Ghosts (\${escHtml(latest.ghost_bus_rate_pct)}%)</span>\`
@@ -1109,9 +1118,12 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       document.getElementById('badgeContainer').innerHTML = badgeHtml;
 
       // 5. Update KPI Cards
-      document.getElementById('kpiGhostRate').textContent = \`\${latest.ghost_bus_rate_pct}%\`;
-      document.getElementById('kpiGhostDesc').textContent = \`\${latest.total_ghost_trips} missing or dropped runs\`;
-      document.getElementById('kpiOnTime').textContent = \`\${latest.overall_on_time_pct}%\`;
+      document.getElementById('kpiGhostRate').textContent = latest.ghost_bus_rate_pct == null ? 'N/A' : \`\${latest.ghost_bus_rate_pct}%\`;
+      document.getElementById('kpiGhostDesc').textContent = latest.ghost_bus_rate_pct == null ? 'no scheduled trips in feed window' : \`\${latest.total_ghost_trips} missing or dropped runs\`;
+      document.getElementById('kpiOnTime').textContent = latest.overall_on_time_pct == null ? 'N/A' : \`\${latest.overall_on_time_pct}%\`;
+      const dd0 = latest.delay_distribution || {};
+      const delayN = (dd0.early || 0) + (dd0.on_time || 0) + (dd0.minor_delay || 0) + (dd0.severe_delay || 0);
+      document.getElementById('kpiOnTimeDesc').textContent = latest.overall_on_time_pct == null ? 'no trips with delay data' : delayN < 10 ? \`\${'Departures within -1m to +5m'} · based on \${delayN} trips\` : 'Departures within -1m to +5m';
       document.getElementById('kpiFleet').textContent = latest.total_tracked_vehicles;
       document.getElementById('kpiScheduled').textContent = latest.total_scheduled_trips;
       if (latest.mean_delay_sec == null) {
@@ -1287,8 +1299,8 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
         <tr>
           <td><input type="checkbox" checked onchange="overviewToggle('\${id}', this.checked)" aria-label="Show \${escHtml(d.shortName || id)}"></td>
           <td><a href="javascript:void(0)" onclick="switchCity('\${id}')" style="color:#93c5fd;">\${escHtml(d.shortName || id)}</a> <span style="color:var(--text-muted); font-size:0.75rem;">\${escHtml(d.agency || '')}</span></td>
-          <td><strong class="text-ghost">\${escHtml(s.ghost_bus_rate_pct)}%</strong></td>
-          <td>\${escHtml(s.overall_on_time_pct)}%</td>
+          <td><strong class="text-ghost">\${s.ghost_bus_rate_pct == null ? "N/A" : escHtml(s.ghost_bus_rate_pct) + "%"}</strong></td>
+          <td>\${s.overall_on_time_pct == null ? "N/A" : escHtml(s.overall_on_time_pct) + "%"}</td>
           <td>\${escHtml(s.total_scheduled_trips)}</td>
           <td>\${escHtml(s.total_tracked_vehicles)}</td>
           <td>\${ms}</td>
@@ -1631,10 +1643,17 @@ export default {
             return domains;
           })
         );
+        // Exact redirect hosts beyond the domain rule. Austin CapMetro
+        // Socrata downloads redirect to this FedRAMP S3 host (observed
+        // 2026-12-13). Other S3 buckets stay rejected.
+        const REDIRECT_EXACT_HOSTS = new Set([
+          "sa-core-blob-storage-us-east-1-fedramp-prod.s3-fips.us-east-1.amazonaws.com",
+        ]);
         const urlAllowed = (u, isRedirect = false) =>
           canonicalUrls.has(u.href) ||
           (u.protocol === "https:" && allowedProxyHost(u.hostname)) ||
-          (isRedirect && u.protocol === "https:" && allowedDomains.has(registrableDomain(u.hostname)));
+          (isRedirect && u.protocol === "https:" && allowedDomains.has(registrableDomain(u.hostname))) ||
+          (isRedirect && u.protocol === "https:" && REDIRECT_EXACT_HOSTS.has(u.hostname));
         let upstreamUrl = requested || defaultFeed;
         let parsed;
         try {

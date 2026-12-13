@@ -192,12 +192,16 @@ export function parseTripUpdates(rawBytes) {
     const relName = SCHEDULE_RELATIONSHIP[relInt] || "UNKNOWN";
     const vehicleId = tu.vehicle != null && tu.vehicle.id ? String(tu.vehicle.id) : null;
     const delays = [];
+    const stopTimes = [];
     const stopUpdates = tu.stopTimeUpdate || [];
     for (const stu of stopUpdates) {
       if (stu.departure != null && has(stu.departure, "delay")) {
         delays.push(stu.departure.delay);
       } else if (stu.arrival != null && has(stu.arrival, "delay")) {
         delays.push(stu.arrival.delay);
+      }
+      for (const ev of [stu.departure, stu.arrival]) {
+        if (ev != null && has(ev, "time")) stopTimes.push(toNum(ev.time));
       }
     }
     // Representative delay = median across per-stop delays.
@@ -228,6 +232,8 @@ export function parseTripUpdates(rawBytes) {
       schedule_relationship: relName,
       vehicle_id: vehicleId,
       delay_seconds: repDelay,
+      first_time: stopTimes.length ? stopTimes.reduce((a, b) => Math.min(a, b)) : null,
+      last_time: stopTimes.length ? stopTimes.reduce((a, b) => Math.max(a, b)) : null,
       rt_times: rtTimes,
       stop_updates_count: stopUpdates.length,
       is_canceled: isCanceled,
@@ -243,7 +249,18 @@ export function parseTripUpdates(rawBytes) {
 // Analysis (mirrors ReliabilityAnalyzer)
 // ---------------------------------------------------------------------------
 
-export function identifyGhostTrips(trips, vehicles) {
+// True when stop times overlap the feed moment (plus/minus 2h). Some
+// agencies publish the full service day in trip updates while vehicles
+// only broadcast current trips. Without this rule every future trip
+// reads as a ghost. Trips without absolute stop times stay eligible,
+// preserving the old behavior for delay-only feeds.
+export function tripInFeedWindow(trip, feedTimestamp) {
+  if (feedTimestamp == null || trip.first_time == null) return true;
+  const last = trip.last_time != null ? trip.last_time : trip.first_time;
+  return trip.first_time <= feedTimestamp + 7200 && last >= feedTimestamp - 7200;
+}
+
+export function identifyGhostTrips(trips, vehicles, feedTimestamp = null) {
   const activeTripIds = new Set(vehicles.map((v) => v.trip_id).filter((t) => t));
   const scheduledTripIds = new Set(trips.map((t) => t.trip_id).filter((t) => t));
   const tripsByVehicle = new Map();
@@ -257,6 +274,11 @@ export function identifyGhostTrips(trips, vehicles) {
   return trips.map((trip) => {
     const updated = { ...trip };
     if (updated.is_canceled) {
+      updated.is_ghost = false;
+      updated.ghost_reason = null;
+    } else if (!tripInFeedWindow(updated, feedTimestamp)) {
+      // Outside the active window (future or ended trips in a full-day
+      // update feed). Never a ghost.
       updated.is_ghost = false;
       updated.ghost_reason = null;
     } else if (!updated.has_vehicle_assigned && !activeTripIds.has(updated.trip_id)) {
@@ -360,17 +382,21 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
   const nowIso = scanTime || pyIsoNow();
   const { earlySec, onTimeSec, minorDelaySec } = thresholds;
 
-  const annotated = identifyGhostTrips(trips, vehicles);
+  const annotated = identifyGhostTrips(trips, vehicles, feedTimestamp);
   const totalScheduled = annotated.length;
   // Fleet size counts unique buses, matching src/analyzer.py.
   const totalVehicles = new Set(vehicles.map((v) => v.vehicle_id).filter((v) => v)).size;
   const ghostTrips = annotated.filter((t) => t.is_ghost);
   const totalGhosts = ghostTrips.length;
 
-  const ghostRate = totalScheduled > 0 ? pyRound((totalGhosts / totalScheduled) * 100, 2) : 0.0;
+  // Rates use active-window trips as the base. An empty base means
+  // unknown (null), never a false 0%.
+  const eligibleTotal = annotated.filter(
+    (t) => !t.is_canceled && tripInFeedWindow(t, feedTimestamp),
+  ).length;
+  const ghostRate = eligibleTotal > 0 ? pyRound((totalGhosts / eligibleTotal) * 100, 2) : null;
   const totalCanceled = annotated.filter((t) => t.is_canceled).length;
-  const trackedCount = totalScheduled - totalGhosts - totalCanceled;
-  const trackingRate = totalScheduled > 0 ? pyRound((trackedCount / totalScheduled) * 100, 2) : 0.0;
+  const trackingRate = eligibleTotal > 0 ? pyRound(((eligibleTotal - totalGhosts) / eligibleTotal) * 100, 2) : null;
 
   const breakdown = { early: 0, on_time: 0, minor_delay: 0, severe_delay: 0, ghost: totalGhosts, canceled: totalCanceled };
   const validDelays = [];
@@ -397,11 +423,12 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
     if (!routeMap.has(rId)) {
       routeMap.set(rId, {
         route_id: rId, total_trips: 0, ghost_trips: 0, canceled_trips: 0,
-        on_time_trips: 0, early_trips: 0, delayed_trips: 0, delays: [],
+        on_time_trips: 0, early_trips: 0, delayed_trips: 0, eligible_trips: 0, delays: [],
       });
     }
     const rm = routeMap.get(rId);
     rm.total_trips += 1;
+    if (!trip.is_canceled && tripInFeedWindow(trip, feedTimestamp)) rm.eligible_trips += 1;
 
     if (trip.is_canceled) {
       rm.canceled_trips += 1;
@@ -436,12 +463,12 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
   const medianDelay = validDelays.length > 0 ? pyRound(pyMedian(validDelays), 1) : null;
 
   const totalDelayTracked = breakdown.early + breakdown.on_time + breakdown.minor_delay + breakdown.severe_delay;
-  const overallOnTimePct = totalDelayTracked > 0 ? pyRound((breakdown.on_time / totalDelayTracked) * 100, 2) : 0.0;
+  const overallOnTimePct = totalDelayTracked > 0 ? pyRound((breakdown.on_time / totalDelayTracked) * 100, 2) : null;
 
   const routeMetrics = [];
   for (const [rId, stats] of routeMap) {
     const tot = stats.total_trips;
-    const gRate = tot > 0 ? pyRound((stats.ghost_trips / tot) * 100, 2) : 0.0;
+    const gRate = stats.eligible_trips > 0 ? pyRound((stats.ghost_trips / stats.eligible_trips) * 100, 2) : 0.0;
     const dList = stats.delays;
     const avgD = dList.length > 0 ? pyRound(pyMean(dList), 1) : null;
     const maxD = dList.length > 0 ? Math.max(...dList) : null;

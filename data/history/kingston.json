@@ -4382,7 +4382,7 @@
   },
   {
     "scan_time": "2026-10-31T07:00:22.706000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 30,
@@ -5006,7 +5006,7 @@
   },
   {
     "scan_time": "2026-11-01T07:00:18.502000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 29,
@@ -5019,7 +5019,7 @@
   },
   {
     "scan_time": "2026-11-01T07:30:18.353000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 29,
@@ -5032,7 +5032,7 @@
   },
   {
     "scan_time": "2026-11-01T08:00:20.445000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 31,
@@ -8750,7 +8750,7 @@
   },
   {
     "scan_time": "2026-11-07T08:00:18.610000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 30,
@@ -9374,7 +9374,7 @@
   },
   {
     "scan_time": "2026-11-08T08:00:19.030000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 36,
@@ -13118,7 +13118,7 @@
   },
   {
     "scan_time": "2026-11-14T08:00:18.092000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 33,
@@ -13742,7 +13742,7 @@
   },
   {
     "scan_time": "2026-11-15T08:00:17.986000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 36,
@@ -17460,7 +17460,7 @@
   },
   {
     "scan_time": "2026-11-21T08:00:18.285000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 27,
@@ -18084,7 +18084,7 @@
   },
   {
     "scan_time": "2026-11-22T08:00:20.205000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 9,
@@ -21815,7 +21815,7 @@
   },
   {
     "scan_time": "2026-11-28T08:00:19.664000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 32,
@@ -22426,7 +22426,7 @@
   },
   {
     "scan_time": "2026-11-29T08:00:21.348000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 33,
@@ -25780,7 +25780,7 @@
   },
   {
     "scan_time": "2026-12-05T08:00:17.681000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 29,
@@ -26404,7 +26404,7 @@
   },
   {
     "scan_time": "2026-12-06T08:00:17.713000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 30,
@@ -30148,7 +30148,7 @@
   },
   {
     "scan_time": "2026-12-12T08:00:17.841000+00:00",
-    "ghost_bus_rate_pct": 0.0,
+    "ghost_bus_rate_pct": null,
     "overall_on_time_pct": 0.0,
     "total_scheduled_trips": 0,
     "total_tracked_vehicles": 35,

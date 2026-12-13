@@ -13,7 +13,7 @@
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": 0.0,
   "vehicle_tracking_rate_pct": 0.0,
-  "overall_on_time_pct": 0.0,
+  "overall_on_time_pct": null,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,

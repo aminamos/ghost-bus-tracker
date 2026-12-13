@@ -10,7 +10,7 @@
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
 | **Ghost Bus Rate** | **`75.84%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`0.0%`** | Departures within standard window (-1m to +5m) |
+| **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `807` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `573` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `612` | Disappeared or unassigned scheduled runs |

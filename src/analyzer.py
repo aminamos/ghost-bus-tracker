@@ -39,8 +39,25 @@ class ReliabilityAnalyzer:
         self.state_name = state_name
         self.country_name = country_name
 
+    @staticmethod
+    def _trip_in_feed_window(trip: TripSnapshot, feed_timestamp: Optional[int]) -> bool:
+        """True when stop times overlap the feed moment (plus/minus 2h).
+
+        Some agencies publish the full service day in trip updates while
+        vehicles only broadcast current trips. Without this rule every
+        future trip reads as a ghost. Trips without absolute stop times
+        stay eligible, preserving the old behavior for delay-only feeds.
+        """
+        if feed_timestamp is None or trip.first_stop_time is None:
+            return True
+        last = trip.last_stop_time or trip.first_stop_time
+        return trip.first_stop_time <= feed_timestamp + 7200 and last >= feed_timestamp - 7200
+
     def identify_ghost_trips(
-        self, trips: List[TripSnapshot], vehicles: List[VehicleSnapshot]
+        self,
+        trips: List[TripSnapshot],
+        vehicles: List[VehicleSnapshot],
+        feed_timestamp: Optional[int] = None,
     ) -> List[TripSnapshot]:
         """Correlates trips with active vehicle positions to flag ghost buses."""
         # Pairing-aware correlation: a trip is covered when a vehicle
@@ -65,6 +82,11 @@ class ReliabilityAnalyzer:
             # Canceled trips are their own category: NOT ghosts, NOT tracked,
             # and excluded from delay stats. No ghost_reason applies.
             if updated_trip.is_canceled:
+                updated_trip.is_ghost = False
+                updated_trip.ghost_reason = None
+            elif not self._trip_in_feed_window(updated_trip, feed_timestamp):
+                # Outside the active window (future or ended trips in a
+                # full-day update feed). Never a ghost.
                 updated_trip.is_ghost = False
                 updated_trip.ghost_reason = None
             # Condition 2: Trip update exists but no vehicle assigned and no GPS broadcast for trip_id
@@ -210,7 +232,7 @@ class ReliabilityAnalyzer:
         now_iso = scan_time or datetime.now(timezone.utc).isoformat()
 
         # Flag ghost trips
-        annotated_trips = self.identify_ghost_trips(trips, vehicles)
+        annotated_trips = self.identify_ghost_trips(trips, vehicles, feed_timestamp=feed_timestamp)
 
         total_scheduled_trips = len(annotated_trips)
         # Fleet size counts unique buses. Duplicate position entities for
@@ -219,20 +241,28 @@ class ReliabilityAnalyzer:
         ghost_trips = [t for t in annotated_trips if t.is_ghost]
         total_ghosts = len(ghost_trips)
 
+        # Rates use active-window trips as the base. Out-of-window trips in
+        # full-day update feeds neither ghost nor dilute the rate. An empty
+        # base means unknown (None), never a false 0%.
+        eligible_total = sum(
+            1
+            for t in annotated_trips
+            if not t.is_canceled and self._trip_in_feed_window(t, feed_timestamp)
+        )
         ghost_rate = (
-            round((total_ghosts / total_scheduled_trips) * 100, 2)
-            if total_scheduled_trips > 0
-            else 0.0
+            round((total_ghosts / eligible_total) * 100, 2)
+            if eligible_total > 0
+            else None
         )
 
         total_canceled = len([t for t in annotated_trips if t.is_canceled])
         # Tracked = verified-running trips only: canceled trips are neither
-        # ghosts nor tracked, so ghost% + tracked% + canceled% partitions 100%.
-        tracked_trips_count = total_scheduled_trips - total_ghosts - total_canceled
+        # ghosts nor tracked, so ghost% + tracked% partitions the active
+        # window (canceled trips sit outside that base).
         tracking_rate = (
-            round((tracked_trips_count / total_scheduled_trips) * 100, 2)
-            if total_scheduled_trips > 0
-            else 0.0
+            round(((eligible_total - total_ghosts) / eligible_total) * 100, 2)
+            if eligible_total > 0
+            else None
         )
 
         # Delay categorization
@@ -271,11 +301,14 @@ class ReliabilityAnalyzer:
                     "on_time_trips": 0,
                     "early_trips": 0,
                     "delayed_trips": 0,
+                    "eligible_trips": 0,
                     "delays": [],
                 }
 
             rm = route_map[r_id]
             rm["total_trips"] += 1
+            if not trip.is_canceled and self._trip_in_feed_window(trip, feed_timestamp):
+                rm["eligible_trips"] += 1
 
             if trip.is_canceled:
                 # Canceled trips are their own bucket: not ghosts, not
@@ -320,7 +353,7 @@ class ReliabilityAnalyzer:
         overall_on_time_pct = (
             round((breakdown.on_time / total_delay_tracked) * 100, 2)
             if total_delay_tracked > 0
-            else 0.0
+            else None
         )
 
         # Build route reliability summaries
@@ -328,7 +361,8 @@ class ReliabilityAnalyzer:
         for r_id, stats in route_map.items():
             tot = stats["total_trips"]
             ghosts = stats["ghost_trips"]
-            g_rate = round((ghosts / tot) * 100, 2) if tot > 0 else 0.0
+            eligible = stats.get("eligible_trips", 0)
+            g_rate = round((ghosts / eligible) * 100, 2) if eligible > 0 else 0.0
             
             d_list = stats["delays"]
             avg_d = round(statistics.mean(d_list), 1) if d_list else None
