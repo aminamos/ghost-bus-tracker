@@ -4,8 +4,8 @@
 CREATE TABLE IF NOT EXISTS scans (
   market_id TEXT NOT NULL DEFAULT 'twin-cities',
   scan_time TEXT NOT NULL,
-  ghost_bus_rate_pct REAL NOT NULL,
-  overall_on_time_pct REAL NOT NULL,
+  ghost_bus_rate_pct REAL,
+  overall_on_time_pct REAL,
   total_scheduled_trips INTEGER NOT NULL,
   total_tracked_vehicles INTEGER NOT NULL,
   total_ghost_trips INTEGER NOT NULL,
