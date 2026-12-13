@@ -36,8 +36,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "8",
@@ -50,8 +50,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "2",
@@ -134,8 +134,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "44",
@@ -148,8 +148,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "35",
@@ -162,8 +162,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     }
   ],
   "most_delayed_routes": [
@@ -194,6 +194,48 @@
       "on_time_pct": 100.0,
       "avg_delay_sec": 223.0,
       "max_delay_sec": 223
+    },
+    {
+      "route_id": "23",
+      "route_name": "Route 23",
+      "total_trips": 54,
+      "tracked_vehicles": 2,
+      "ghost_trips": 52,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 96.3,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": -71.0,
+      "max_delay_sec": -71
+    },
+    {
+      "route_id": "2",
+      "route_name": "Route 2",
+      "total_trips": 81,
+      "tracked_vehicles": 2,
+      "ghost_trips": 79,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 97.53,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": -113.0,
+      "max_delay_sec": -113
+    },
+    {
+      "route_id": "1",
+      "route_name": "Route 1",
+      "total_trips": 77,
+      "tracked_vehicles": 7,
+      "ghost_trips": 69,
+      "canceled_trips": 0,
+      "on_time_trips": 1,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 89.61,
+      "on_time_pct": 33.33,
+      "avg_delay_sec": -141.0,
+      "max_delay_sec": -23
     }
   ],
   "route_metrics": [
@@ -208,8 +250,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "48",
@@ -222,8 +264,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "44",
@@ -236,8 +278,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "35",
@@ -250,8 +292,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "68",
@@ -264,8 +306,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "17",
@@ -292,8 +334,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "13",
@@ -306,8 +348,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "23",
@@ -348,8 +390,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "39",
@@ -362,8 +404,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "7",
@@ -376,8 +418,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "103",
@@ -404,8 +446,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "3",
@@ -418,8 +460,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "5",
@@ -432,8 +474,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "51",
@@ -446,8 +488,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "11",
@@ -460,8 +502,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "42",
@@ -474,8 +516,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "9",
@@ -488,8 +530,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "10",
@@ -502,8 +544,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "6",
@@ -516,8 +558,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "22",
@@ -530,8 +572,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "2",
@@ -558,8 +600,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "31",
@@ -572,8 +614,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "36",
@@ -586,8 +628,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "46",
@@ -600,8 +642,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "20",
@@ -614,8 +656,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "38",
@@ -628,8 +670,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "8",
@@ -642,8 +684,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "101",
@@ -656,8 +698,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     }
   ],
   "sample_ghost_trips": [

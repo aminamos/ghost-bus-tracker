@@ -40,7 +40,22 @@
       "max_delay_sec": 6
     }
   ],
-  "most_delayed_routes": [],
+  "most_delayed_routes": [
+    {
+      "route_id": "N1",
+      "route_name": "Route N1",
+      "total_trips": 4,
+      "tracked_vehicles": 3,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 25.0,
+      "on_time_pct": 66.67,
+      "avg_delay_sec": -39.7,
+      "max_delay_sec": 6
+    }
+  ],
   "route_metrics": [
     {
       "route_id": "N1",

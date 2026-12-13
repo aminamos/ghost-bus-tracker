@@ -22,8 +22,8 @@
     "ghost": 0,
     "canceled": 0
   },
-  "mean_delay_sec": 0.0,
-  "median_delay_sec": 0.0,
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
   "worst_routes_by_ghost": [],
   "most_delayed_routes": [],
   "route_metrics": [],

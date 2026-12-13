@@ -22,8 +22,8 @@
     "ghost": 0,
     "canceled": 2
   },
-  "mean_delay_sec": 0.0,
-  "median_delay_sec": 0.0,
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
   "worst_routes_by_ghost": [],
   "most_delayed_routes": [],
   "route_metrics": [
@@ -38,8 +38,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     },
     {
       "route_id": "17567",
@@ -52,8 +52,8 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
-      "avg_delay_sec": 0.0,
-      "max_delay_sec": 0
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     }
   ],
   "sample_ghost_trips": [],

@@ -180,6 +180,34 @@
       "on_time_pct": 83.33,
       "avg_delay_sec": 2.3,
       "max_delay_sec": 76
+    },
+    {
+      "route_id": "6",
+      "route_name": "Route 6",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 1,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": -19.0,
+      "max_delay_sec": -19
+    },
+    {
+      "route_id": "601",
+      "route_name": "Route 601",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 1,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": -49.0,
+      "max_delay_sec": -49
     }
   ],
   "route_metrics": [

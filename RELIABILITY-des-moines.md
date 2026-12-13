@@ -14,8 +14,8 @@
 | **Scheduled Active Trips** | `0` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `0` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
+| **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
+| **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
 
 ---
 
@@ -70,14 +70,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-12 07:00:32` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 06:30:17` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 06:00:23` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 05:30:21` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 05:00:17` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 04:30:18` | `0.0%` | `0.0%` | 0 | 0 | `+0.0s` |
-| `2026-12-12 04:00:18` | `0.0%` | `100.0%` | 6 | 6 | `+135.0s` |
-| `2026-12-12 03:30:18` | `0.0%` | `100.0%` | 17 | 17 | `+0.0s` |
+| `2026-12-13 06:00:52` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 05:30:38` | `0.0%` | `0.0%` | 0 | 0 | `N/A` |
+| `2026-12-13 05:00:18` | `100.0%` | `0.0%` | 46 | 0 | `+0.0s` |
+| `2026-12-13 04:30:18` | `100.0%` | `0.0%` | 46 | 0 | `+0.0s` |
+| `2026-12-13 04:00:20` | `95.65%` | `100.0%` | 46 | 7 | `+5.0s` |
+| `2026-12-13 03:30:21` | `91.3%` | `100.0%` | 46 | 18 | `+13.8s` |
+| `2026-12-13 03:00:22` | `91.3%` | `100.0%` | 46 | 18 | `+26.2s` |
+| `2026-12-13 02:30:21` | `91.3%` | `100.0%` | 46 | 18 | `+24.0s` |
 
 ---
 

@@ -14,8 +14,8 @@
 | **Scheduled Active Trips** | `45` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `15` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `5` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+0.0s` (`+0.0 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
+| **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
+| **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
 
 ---
 
@@ -36,11 +36,11 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route GREEN LATE NIGHT** | 6 | 2 | 3 | **`50.0%`** | `0.0%` | `+0.0s` |
-| **Route ILLINI EVENING** | 17 | 7 | 2 | **`11.76%`** | `0.0%` | `+0.0s` |
-| **Route SILVER LATE NIGHT** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route TEAL LATE NIGHT** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
-| **Route YELLOW LATE NIGHT** | 6 | 2 | 0 | **`0.0%`** | `0.0%` | `+0.0s` |
+| **Route GREEN LATE NIGHT** | 6 | 2 | 3 | **`50.0%`** | `0.0%` | `N/A` |
+| **Route ILLINI EVENING** | 17 | 7 | 2 | **`11.76%`** | `0.0%` | `N/A` |
+| **Route SILVER LATE NIGHT** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route TEAL LATE NIGHT** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route YELLOW LATE NIGHT** | 6 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
 
 ---
 
@@ -78,14 +78,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-12 07:00:19` | `11.11%` | `0.0%` | 45 | 15 | `+0.0s` |
-| `2026-12-12 06:30:17` | `0.0%` | `0.0%` | 48 | 15 | `+0.0s` |
-| `2026-12-12 06:00:18` | `17.78%` | `0.0%` | 45 | 15 | `+0.0s` |
-| `2026-12-12 05:30:18` | `3.64%` | `0.0%` | 55 | 24 | `+0.0s` |
-| `2026-12-12 05:00:17` | `3.33%` | `0.0%` | 60 | 29 | `+0.0s` |
-| `2026-12-12 04:30:17` | `5.97%` | `0.0%` | 67 | 30 | `+0.0s` |
-| `2026-12-12 04:00:17` | `9.86%` | `0.0%` | 71 | 30 | `+0.0s` |
-| `2026-12-12 03:30:17` | `15.94%` | `0.0%` | 69 | 31 | `+0.0s` |
+| `2026-12-13 06:00:36` | `10.87%` | `0.0%` | 46 | 16 | `N/A` |
+| `2026-12-13 05:30:23` | `5.26%` | `0.0%` | 57 | 23 | `N/A` |
+| `2026-12-13 05:00:17` | `15.52%` | `0.0%` | 58 | 28 | `+0.0s` |
+| `2026-12-13 04:30:18` | `5.97%` | `0.0%` | 67 | 29 | `+0.0s` |
+| `2026-12-13 04:00:18` | `2.9%` | `0.0%` | 69 | 29 | `+0.0s` |
+| `2026-12-13 03:30:18` | `8.45%` | `0.0%` | 71 | 29 | `+0.0s` |
+| `2026-12-13 03:00:18` | `2.82%` | `0.0%` | 71 | 29 | `+0.0s` |
+| `2026-12-13 02:30:18` | `9.72%` | `0.0%` | 72 | 30 | `+0.0s` |
 
 ---
 
