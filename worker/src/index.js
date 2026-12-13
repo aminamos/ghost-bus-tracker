@@ -624,7 +624,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
           <button
             class="city-chip ${cp.id === activeKey ? 'active' : ''}"
             data-city="${cp.id}"
-            onclick="switchCity('${cp.id}')"
+            onclick="switchCity('${cp.id}', true)"
             role="tab"
             aria-selected="${cp.id === activeKey ? 'true' : 'false'}"
           >
@@ -1072,7 +1072,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       container.innerHTML = svg;
     }
 
-    function switchCity(cityKey) {
+    function switchCity(cityKey, narrowOverview = false) {
       const normalized = CITY_ALIASES[cityKey.toLowerCase()] || cityKey;
       const data = CITIES_DATA[normalized];
       if (!data) return;
@@ -1095,6 +1095,14 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       newUrl.searchParams.set('city', normalized);
       window.history.replaceState({ city: normalized }, '', newUrl);
       try { localStorage.setItem('gbt_selected_city', normalized); } catch(e){}
+
+      // Picking one city narrows the overview to that market. The All
+      // button in the overview restores every market.
+      if (narrowOverview) {
+        overviewHidden = new Set(overviewMarketIds().filter(id => id !== normalized));
+        try { localStorage.setItem('gbt_overview_hidden', JSON.stringify([...overviewHidden])); } catch(e){}
+        renderOverview();
+      }
 
       // 3. Update Header & Pills
       document.getElementById('brandIcon').textContent = data.icon || "🚌";
@@ -1298,7 +1306,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
         return \`
         <tr>
           <td><input type="checkbox" checked onchange="overviewToggle('\${id}', this.checked)" aria-label="Show \${escHtml(d.shortName || id)}"></td>
-          <td><a href="javascript:void(0)" onclick="switchCity('\${id}')" style="color:#93c5fd;">\${escHtml(d.shortName || id)}</a> <span style="color:var(--text-muted); font-size:0.75rem;">\${escHtml(d.agency || '')}</span></td>
+          <td><a href="javascript:void(0)" onclick="switchCity('\${id}', true)" style="color:#93c5fd;">\${escHtml(d.shortName || id)}</a> <span style="color:var(--text-muted); font-size:0.75rem;">\${escHtml(d.agency || '')}</span></td>
           <td><strong class="text-ghost">\${s.ghost_bus_rate_pct == null ? "N/A" : escHtml(s.ghost_bus_rate_pct) + "%"}</strong></td>
           <td>\${s.overall_on_time_pct == null ? "N/A" : escHtml(s.overall_on_time_pct) + "%"}</td>
           <td>\${escHtml(s.total_scheduled_trips)}</td>
@@ -1362,7 +1370,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       const initialKey = cityQuery || currentCityKey;
       const normalized = CITY_ALIASES[String(initialKey).toLowerCase()] || initialKey;
       if (normalized && CITIES_DATA[normalized]) {
-        switchCity(normalized);
+        switchCity(normalized, !citiesParam && !!cityQuery);
       } else {
         renderTrendChart(CITIES_DATA[currentCityKey]?.history);
       }
@@ -1372,7 +1380,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
     // Handle browser back/forward buttons
     window.addEventListener('popstate', (e) => {
       if (e.state && e.state.city) {
-        switchCity(e.state.city);
+        switchCity(e.state.city, true);
       }
     });
   </script>

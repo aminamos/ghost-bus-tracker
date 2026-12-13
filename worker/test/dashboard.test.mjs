@@ -28,7 +28,7 @@ test("every market preset renders a select button wired to switchCity", () => {
   const html = renderPage();
   for (const p of CITY_PRESETS) {
     assert.ok(html.includes(`data-city="${p.id}"`), `chip for ${p.id}`);
-    assert.ok(html.includes(`onclick="switchCity('${p.id}')"`), `onclick for ${p.id}`);
+    assert.ok(html.includes(`onclick="switchCity('${p.id}', true)"`), `onclick for ${p.id}`);
   }
 });
 
@@ -182,6 +182,37 @@ test("overview filters and selection controls update the market table", () => {
   body = el("overviewTableBody").innerHTML;
   assert.ok(body.includes("austin"));
   assert.ok(!body.includes("twin-cities"));
+});
+
+test("picking a city narrows the overview to that market", () => {
+  const html = renderHtml("twin-cities", {
+    "twin-cities": { latest: fakeLatest(), history: [], icon: "B", website: "https://x" },
+    austin: { latest: fakeLatest(), history: [], icon: "A", website: "https://x", live: true },
+  }, true);
+  const script = extractScript(html);
+  const { document, window, el } = makeDom({});
+  const saved = {};
+  const ctx = vm.createContext({
+    document, window,
+    localStorage: {
+      setItem: (k, v) => { saved[k] = v; },
+      getItem: (k) => saved[k] ?? null,
+    },
+    URL, console,
+  });
+  vm.runInContext(script, ctx);
+  el("overviewSearch").value = "";
+
+  ctx.switchCity("austin", true);
+  let body = el("overviewTableBody").innerHTML;
+  assert.ok(body.includes("austin"), "picked market stays visible");
+  assert.ok(!body.includes("twin-cities"), "other markets hide after a pick");
+  assert.equal(el("overviewCount").textContent, "Showing 1 of 2 markets");
+
+  ctx.overviewSelectAll(true);
+  body = el("overviewTableBody").innerHTML;
+  assert.ok(body.includes("austin") && body.includes("twin-cities"), "All restores every market");
+  assert.equal(el("overviewCount").textContent, "Showing 2 of 2 markets");
 });
 
 test("trend chart renders points and an empty state", () => {
