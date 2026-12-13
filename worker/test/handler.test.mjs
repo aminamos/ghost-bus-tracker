@@ -1,6 +1,25 @@
 import { test, beforeEach, afterEach } from "node:test";
 import assert from "node:assert/strict";
+import gtfsBindings from "gtfs-realtime-bindings";
 import worker from "../src/index.js";
+
+const FeedMessage = gtfsBindings.transit_realtime.FeedMessage;
+
+function encodeFeed(entity) {
+  return FeedMessage.encode(
+    FeedMessage.create({
+      header: { gtfsRealtimeVersion: "2.0", incrementality: 0, timestamp: 1792695208 },
+      entity,
+    }),
+  ).finish();
+}
+
+async function runScheduled(cron, env) {
+  const ctx = { promise: null, waitUntil(p) { this.promise = p; } };
+  await worker.scheduled({ cron }, env, ctx);
+  if (ctx.promise) await ctx.promise;
+  return ctx;
+}
 
 // Handler paths under test need no storage or network. The dashboard and
 // latest paths reach the GitHub fallback fetch, so stub caches and fetch
@@ -101,4 +120,110 @@ test("departures and routes proxies validate city and stop", async () => {
   assert.equal((await call("/api/departures?stop=abc")).status, 400);
   assert.equal((await call("/api/departures?city=boston")).status, 400);
   assert.equal((await call("/api/routes?city=boston")).status, 400);
+});
+
+test("scheduled scan tick survives all markets failing", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response("x", { status: 502 }); };
+  await runScheduled("*/30 * * * *", {});
+  assert.ok(calls > 0, "feeds were attempted");
+});
+
+test("scheduled scan tick persists a successful market to R2 and D1", async () => {
+  const vp = encodeFeed([{
+    id: "e1",
+    vehicle: {
+      vehicle: { id: "V1" },
+      trip: { tripId: "T1", routeId: "9" },
+      position: { latitude: 44.9, longitude: -93.1 },
+    },
+  }]);
+  const tu = encodeFeed([{
+    id: "a",
+    tripUpdate: {
+      trip: { tripId: "T1", routeId: "9" },
+      vehicle: { id: "V1" },
+      stopTimeUpdate: [{ stopSequence: 1, departure: { delay: 60 } }],
+    },
+  }]);
+  globalThis.fetch = async (url) => {
+    if (!String(url).includes("svc.metrotransit.org")) {
+      return new Response("x", { status: 404 });
+    }
+    return new Response(String(url).includes("tripupdates") ? tu : vp, { status: 200 });
+  };
+  const puts = [];
+  const runs = [];
+  const env = {
+    SNAPSHOT_BUCKET: { put: async (key) => { puts.push(key); } },
+    HISTORY_DB: {
+      prepare: () => ({ bind: (...args) => ({ run: async () => { runs.push(args); } }) }),
+    },
+  };
+  await runScheduled("*/30 * * * *", env);
+  assert.ok(puts.includes("snapshots/twin-cities/latest.json"));
+  assert.equal(runs.length, 1);
+  assert.equal(runs[0][0], "twin-cities");
+});
+
+test("scheduled archive tick skips cleanly without a GitHub token", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => { calls++; return new Response("x", { status: 404 }); };
+  await runScheduled("17 7 * * *", {});
+  assert.equal(calls, 0);
+});
+
+test("scheduled archive tick with a token makes no GitHub calls when no market is live", async () => {
+  const urls = [];
+  globalThis.fetch = async (url) => { urls.push(String(url)); return new Response("x", { status: 404 }); };
+  await runScheduled("17 7 * * *", { GITHUB_TOKEN: "t" });
+  assert.ok(urls.length > 0, "storage fallback was consulted");
+  assert.ok(urls.every((u) => !u.includes("api.github.com")));
+});
+
+test("latest serves an edge-cached store entry without upstream reads for that market", async () => {
+  const cached = { agency: "Cached Transit", transit_system: "Cached", city: "Cache City", scan_time: "t0" };
+  globalThis.caches = {
+    default: {
+      match: async (req) => (String(req.url).includes("store/latest/twin-cities.json")
+        ? new Response(JSON.stringify({ data: cached, live: true }))
+        : undefined),
+      put: async () => {},
+      delete: async () => true,
+    },
+  };
+  const res = await call("/api/latest?city=twin-cities");
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.agency, "Cached Transit");
+  assert.equal(body.live, true);
+});
+
+test("history API reads the full D1 series while assembly reads a capped query", async () => {
+  const sqls = [];
+  const binds = [];
+  const rows = [
+    { scan_time: "2026-01-02T00:00:00+00:00", ghost_bus_rate_pct: 2 },
+    { scan_time: "2026-01-01T00:00:00+00:00", ghost_bus_rate_pct: 1 },
+  ];
+  const env = {
+    HISTORY_DB: {
+      prepare: (sql) => {
+        sqls.push(sql);
+        return {
+          bind: (...args) => {
+            binds.push(args);
+            return { all: async () => ({ results: rows }) };
+          },
+        };
+      },
+    },
+  };
+  const res = await call("/api/history?city=austin", env);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.length, 2);
+  assert.ok(sqls.some((s) => s.includes("ORDER BY scan_time ASC") && !s.includes("LIMIT")));
+  assert.ok(sqls.some((s) => s.includes("ORDER BY scan_time DESC LIMIT ?")));
+  assert.ok(binds.some((a) => a[1] === 500));
 });

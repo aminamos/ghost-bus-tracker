@@ -209,3 +209,45 @@ test("persistSnapshot writes R2 keys and one D1 row", async () => {
     latest: "snapshots/austin/latest.json",
   });
 });
+
+test("vehicle positions carry speed, bearing, timestamp, and direction", () => {
+  const bytes = encodeFeed([{
+    id: "e1",
+    vehicle: {
+      vehicle: { id: "V1" },
+      trip: { tripId: "T1", routeId: "9", directionId: 1 },
+      position: { latitude: 44.9, longitude: -93.1, bearing: 90, speed: 8.5 },
+      timestamp: 1792695208,
+    },
+  }]);
+  const { vehicles } = parseVehiclePositions(bytes);
+  assert.equal(vehicles.length, 1);
+  assert.equal(vehicles[0].speed, 8.5);
+  assert.equal(vehicles[0].bearing, 90);
+  assert.equal(vehicles[0].timestamp, 1792695208);
+  assert.equal(vehicles[0].direction_id, 1);
+});
+
+test("delay categories respect the exact threshold boundaries", () => {
+  const mk = (id, delay) => ({
+    trip: {
+      trip_id: id, route_id: "9", direction_id: null, start_time: null, start_date: null,
+      schedule_relationship: "SCHEDULED", vehicle_id: id, delay_seconds: delay,
+      stop_updates_count: 1, is_canceled: false, has_vehicle_assigned: true,
+      is_ghost: false, ghost_reason: null,
+    },
+    vehicle: { vehicle_id: id, trip_id: id, route_id: "9" },
+  });
+  const pairs = [-61, -60, 300, 301, 900, 901].map((d, i) => mk(`T${i}`, d));
+  const labels = { agency: "A", city: "C", transitSystem: "S", region: "R", state: "ST", country: "USA" };
+  const snapshot = analyzeReliability(pairs.map((p) => p.vehicle), pairs.map((p) => p.trip), labels);
+  assert.deepEqual(
+    [
+      snapshot.delay_distribution.early,
+      snapshot.delay_distribution.on_time,
+      snapshot.delay_distribution.minor_delay,
+      snapshot.delay_distribution.severe_delay,
+    ],
+    [1, 2, 2, 1],
+  );
+});

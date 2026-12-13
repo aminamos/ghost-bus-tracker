@@ -240,3 +240,85 @@ def test_snapshot_list_defaults_not_shared():
     first.route_metrics.append(RouteReliability(route_id="1"))
     assert second.route_metrics == []
     assert second.delay_distribution.ghost == 0
+
+
+class FakeResponse:
+    def __init__(self, payload):
+        self._payload = payload
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self._payload
+
+
+class FakeSession:
+    def __init__(self, payload):
+        self.headers = {}
+        self._payload = payload
+        self.calls = []
+
+    def get(self, url, timeout=None):
+        self.calls.append(url)
+        return FakeResponse(self._payload)
+
+
+def test_fetcher_nextrip_departures_non_dict_passthrough():
+    fetcher = FeedFetcher(session=FakeSession(["a", "b"]))
+    assert fetcher.fetch_nextrip_departures("17941") == ["a", "b"]
+    assert fetcher.session.headers["User-Agent"].startswith("GhostBusTracker")
+
+
+def test_fetcher_http_error_propagates():
+    import requests
+
+    class BoomResponse:
+        def raise_for_status(self):
+            raise requests.HTTPError("500 Server Error")
+
+    class BoomSession:
+        def __init__(self):
+            self.headers = {}
+
+        def get(self, url, timeout=None):
+            return BoomResponse()
+
+    fetcher = FeedFetcher(session=BoomSession())
+    with pytest.raises(requests.HTTPError):
+        fetcher.fetch_vehicle_positions("https://example.test/feed.pb")
+
+
+def test_scan_all_passes_api_key_to_run_scan(monkeypatch):
+    seen = {}
+
+    def fake_run_scan(args):
+        seen["api_key"] = args.api_key
+        seen["preset"] = args.preset
+        return 0
+
+    monkeypatch.setattr("src.cli.run_scan", fake_run_scan)
+    assert main(["scan-all", "--presets", "chicago", "--api-key", "shared-1"]) == 0
+    assert seen == {"api_key": "shared-1", "preset": "chicago"}
+
+
+def test_reporter_write_creates_parent_dirs(tmp_path, sample_snapshot):
+    target = tmp_path / "deep" / "nested" / "REL.md"
+    gen = ReportGenerator(report_path=target)
+    assert gen.write_markdown_report(sample_snapshot) == target
+    assert target.is_file()
+
+
+def test_all_preset_aliases_resolve():
+    for alias, target in config.PRESET_ALIASES.items():
+        preset = config.get_preset(alias)
+        assert preset is not None, alias
+        assert preset["id"] == target
+
+
+def test_vehicle_snapshot_defaults_are_none():
+    vehicle = VehicleSnapshot(vehicle_id="V1")
+    assert vehicle.trip_id is None
+    assert vehicle.latitude is None
+    assert vehicle.longitude is None
+    assert vehicle.timestamp is None

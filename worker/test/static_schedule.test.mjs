@@ -173,3 +173,34 @@ test("getStaticSchedule rebuilds a cache older than two days", async () => {
   assert.equal(sched.trips.get("T1").bySeq.get(2), 29400);
   assert.equal(puts.length, 1);
 });
+
+test("quoted CSV fields keep commas and quotes intact", () => {
+  const zip = zipSync({
+    "agency.txt": strToU8('agency_id,agency_name,agency_url,agency_timezone\nA,"Test, Inc",http://x,"America/New_York"\n'),
+    "stop_times.txt": strToU8(
+      "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n" +
+      '"T,1",08:00:00,08:00:00,S1,1\n',
+    ),
+  });
+  const { tz, trips } = buildScheduleFromZip(zip, new Set(["T,1"]));
+  assert.equal(tz, "America/New_York");
+  assert.equal(trips.get("T,1").bySeq.get(1), 28800);
+});
+
+test("schedule builder rejects missing files and missing time columns", () => {
+  const noStopTimes = zipSync({
+    "agency.txt": strToU8("agency_id,agency_timezone\nA,America/New_York\n"),
+  });
+  assert.throws(
+    () => buildScheduleFromZip(noStopTimes, new Set(["T1"])),
+    /no stop_times\.txt/,
+  );
+  const noTimeCols = zipSync({
+    "agency.txt": strToU8("agency_id,agency_timezone\nA,America/New_York\n"),
+    "stop_times.txt": strToU8("trip_id,stop_id,stop_sequence\nT1,S1,1\n"),
+  });
+  assert.throws(
+    () => buildScheduleFromZip(noTimeCols, new Set(["T1"])),
+    /missing required columns/,
+  );
+});

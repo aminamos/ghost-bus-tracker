@@ -152,6 +152,60 @@ test("switchCity updates the canceled segment width and legend text", () => {
   assert.ok(el("legCanceled").textContent.startsWith(`${d.canceled || 0} (`));
 });
 
+test("overview filters and selection controls update the market table", () => {
+  const html = renderHtml("twin-cities", {
+    "twin-cities": { latest: fakeLatest(), history: [], icon: "B", website: "https://x" },
+    austin: { latest: fakeLatest(), history: [], icon: "A", website: "https://x", live: true },
+  }, true);
+  const script = extractScript(html);
+  const { document, window, el } = makeDom({});
+  const ctx = vm.createContext({
+    document, window,
+    localStorage: { setItem() {}, getItem: () => null },
+    URL, console,
+  });
+  vm.runInContext(script, ctx);
+
+  el("overviewSearch").value = "";
+  ctx.overviewSelectLive(true);
+  let body = el("overviewTableBody").innerHTML;
+  assert.ok(body.includes("austin"), "live market stays visible");
+  assert.ok(!body.includes("twin-cities"), "static market hides under live-only");
+  assert.equal(el("overviewCount").textContent, "Showing 1 of 2 markets");
+
+  ctx.overviewSelectAll(false);
+  assert.equal(el("overviewTableBody").innerHTML, "");
+  assert.equal(el("overviewCount").textContent, "Showing 0 of 2 markets");
+
+  el("overviewSearch").value = "austin";
+  ctx.overviewSelectAll(true);
+  body = el("overviewTableBody").innerHTML;
+  assert.ok(body.includes("austin"));
+  assert.ok(!body.includes("twin-cities"));
+});
+
+test("trend chart renders points and an empty state", () => {
+  const script = extractScript(renderPage());
+  const { document, window, el } = makeDom({});
+  const ctx = vm.createContext({
+    document, window,
+    localStorage: { setItem() {}, getItem: () => null },
+    URL, console,
+  });
+  vm.runInContext(script, ctx);
+  assert.equal(typeof ctx.renderTrendChart, "function");
+
+  ctx.renderTrendChart([
+    { scan_time: "2026-01-01T01:00:00+00:00", ghost_bus_rate_pct: 5, overall_on_time_pct: 60 },
+    { scan_time: "2026-01-01T02:00:00+00:00", ghost_bus_rate_pct: 10, overall_on_time_pct: 50 },
+  ]);
+  assert.ok(el("chartContainer").innerHTML.includes("<svg"));
+  assert.ok(el("chartContainer").innerHTML.includes("10%"));
+
+  ctx.renderTrendChart([]);
+  assert.ok(el("chartContainer").innerHTML.includes("No historical scans"));
+});
+
 test("server render shows N/A when no delay data exists", () => {
   const html = renderHtml("twin-cities", {
     "twin-cities": { latest: fakeLatest({ mean_delay_sec: null, median_delay_sec: null }), history: [], icon: "B", website: "https://x" },

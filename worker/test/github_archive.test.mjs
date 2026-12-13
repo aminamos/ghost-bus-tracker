@@ -123,6 +123,31 @@ test("commitFilesToGitHub creates blobs, tree, commit, and ref update", async ()
   assert.ok(calls.some((c) => c.startsWith("PATCH /repos/aminamos/ghost-bus-tracker/git/refs/")));
 });
 
+test("commitFilesToGitHub guards missing token and empty file sets", async () => {
+  const fetchImpl = async () => { throw new Error("must not fetch"); };
+  await assert.rejects(
+    commitFilesToGitHub({ token: "", files: { "a.txt": "x" }, message: "m", fetchImpl }),
+    /GITHUB_TOKEN/,
+  );
+  const empty = await commitFilesToGitHub({
+    token: "t", files: {}, message: "m", fetchImpl,
+  });
+  assert.deepEqual(empty, { committed: false, reason: "no files", files: 0 });
+});
+
+test("commitFilesToGitHub surfaces GitHub HTTP errors with status and body", async () => {
+  const fetchImpl = async () => ({
+    ok: false,
+    status: 500,
+    text: async () => "boom",
+    json: async () => ({}),
+  });
+  await assert.rejects(
+    commitFilesToGitHub({ token: "t", files: { "a.txt": "x" }, message: "m", fetchImpl }),
+    /500: boom/,
+  );
+});
+
 test("commitFilesToGitHub no-ops when the tree matches HEAD", async () => {
   const { fetchImpl, calls } = fakeGitHub({ treeSha: () => "tree1" });
   const result = await commitFilesToGitHub({
