@@ -38,6 +38,7 @@ def test_identify_ghost_trips_missing_vehicle_and_gps():
             route_id="5",
             vehicle_id=None,
             has_vehicle_assigned=False,
+            delay_seconds=0,
         )
     ]
     vehicles = []

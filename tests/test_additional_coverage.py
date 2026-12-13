@@ -62,7 +62,7 @@ def test_worst_routes_excludes_single_trip_routes():
 
 def test_sample_ghosts_capped_at_15():
     analyzer = ReliabilityAnalyzer()
-    trips = [TripSnapshot(trip_id=f"G{i}", route_id="9") for i in range(20)]
+    trips = [TripSnapshot(trip_id=f"G{i}", route_id="9", delay_seconds=0) for i in range(20)]
     snapshot = analyzer.analyze([], trips)
     assert snapshot.total_ghost_trips == 20
     assert len(snapshot.sample_ghost_trips) == 15
@@ -350,6 +350,32 @@ def test_future_and_past_trips_are_not_ghosts():
     # Eligible base: NOW-OK, NOW-GHOST, NOTIME-GHOST.
     assert snapshot.ghost_bus_rate_pct == pytest.approx(66.67)
     assert snapshot.vehicle_tracking_rate_pct == pytest.approx(33.33)
+
+
+def test_bare_majority_future_trips_excluded_from_ghosts():
+    ts = 1792695208
+    analyzer = ReliabilityAnalyzer()
+
+    def timed(trip_id, vehicle_id):
+        return TripSnapshot(
+            trip_id=trip_id, route_id="9", vehicle_id=vehicle_id,
+            has_vehicle_assigned=True, first_stop_time=ts - 600, last_stop_time=ts + 600,
+        )
+
+    trips = [timed("A1", "V1"), timed("A2", "V2")]
+    trips += [
+        TripSnapshot(trip_id=f"F{i}", route_id="9", stop_updates_count=3)
+        for i in range(6)
+    ]
+    vehicles = [
+        VehicleSnapshot(vehicle_id="V1", trip_id="A1", route_id="9"),
+        VehicleSnapshot(vehicle_id="V2", trip_id=None, route_id="9"),
+    ]
+    snapshot = analyzer.analyze(vehicles, trips, feed_timestamp=ts)
+    assert snapshot.total_scheduled_trips == 8
+    assert snapshot.total_ghost_trips == 0
+    assert snapshot.ghost_bus_rate_pct == 0.0
+    assert snapshot.vehicle_tracking_rate_pct == 100.0
 
 
 def test_parse_trip_updates_collects_stop_time_bounds():

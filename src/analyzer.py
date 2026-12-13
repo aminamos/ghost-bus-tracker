@@ -40,18 +40,44 @@ class ReliabilityAnalyzer:
         self.country_name = country_name
 
     @staticmethod
-    def _trip_in_feed_window(trip: TripSnapshot, feed_timestamp: Optional[int]) -> bool:
-        """True when stop times overlap the feed moment (plus/minus 2h).
+    def _is_bare(trip: TripSnapshot) -> bool:
+        return (
+            not trip.is_canceled
+            and not trip.vehicle_id
+            and trip.first_stop_time is None
+            and trip.delay_seconds is None
+        )
+
+    @classmethod
+    def _bare_majority(cls, trips: List[TripSnapshot]) -> bool:
+        bare = sum(1 for t in trips if cls._is_bare(t))
+        assigned = sum(1 for t in trips if t.vehicle_id)
+        return bare > assigned
+
+    @classmethod
+    def _trip_in_feed_window(
+        cls,
+        trip: TripSnapshot,
+        feed_timestamp: Optional[int],
+        bare_majority: bool = False,
+    ) -> bool:
+        """True when a trip belongs to the active feed window.
 
         Some agencies publish the full service day in trip updates while
-        vehicles only broadcast current trips. Without this rule every
-        future trip reads as a ghost. Trips without absolute stop times
-        stay eligible, preserving the old behavior for delay-only feeds.
+        vehicles only broadcast current trips. Timed trips must overlap
+        the feed moment (plus/minus 2h). Bare trips (no assignment, no
+        stop times, no delay) count as future schedule entries only when
+        they outnumber assigned trips in the same feed; minority bare
+        trips stay eligible so genuine no-bus ghosts still count.
         """
-        if feed_timestamp is None or trip.first_stop_time is None:
+        if trip.first_stop_time is not None:
+            if feed_timestamp is None:
+                return True
+            last = trip.last_stop_time or trip.first_stop_time
+            return trip.first_stop_time <= feed_timestamp + 7200 and last >= feed_timestamp - 7200
+        if trip.vehicle_id or trip.delay_seconds is not None:
             return True
-        last = trip.last_stop_time or trip.first_stop_time
-        return trip.first_stop_time <= feed_timestamp + 7200 and last >= feed_timestamp - 7200
+        return not bare_majority
 
     def identify_ghost_trips(
         self,
@@ -66,6 +92,7 @@ class ReliabilityAnalyzer:
         # later block of the same bus, so it stays tracked. The exception is
         # a bus broadcasting a trip outside the scheduled set while nothing
         # covers this trip: that bus is off-schedule, not serving T.
+        bare_majority = self._bare_majority(trips)
         active_trip_ids: Set[str] = {v.trip_id for v in vehicles if v.trip_id}
         scheduled_trip_ids: Set[str] = {t.trip_id for t in trips if t.trip_id}
         trips_by_vehicle: Dict[str, List[Optional[str]]] = {}
@@ -84,7 +111,7 @@ class ReliabilityAnalyzer:
             if updated_trip.is_canceled:
                 updated_trip.is_ghost = False
                 updated_trip.ghost_reason = None
-            elif not self._trip_in_feed_window(updated_trip, feed_timestamp):
+            elif not self._trip_in_feed_window(updated_trip, feed_timestamp, bare_majority):
                 # Outside the active window (future or ended trips in a
                 # full-day update feed). Never a ghost.
                 updated_trip.is_ghost = False
@@ -244,10 +271,11 @@ class ReliabilityAnalyzer:
         # Rates use active-window trips as the base. Out-of-window trips in
         # full-day update feeds neither ghost nor dilute the rate. An empty
         # base means unknown (None), never a false 0%.
+        bare_majority = self._bare_majority(annotated_trips)
         eligible_total = sum(
             1
             for t in annotated_trips
-            if not t.is_canceled and self._trip_in_feed_window(t, feed_timestamp)
+            if not t.is_canceled and self._trip_in_feed_window(t, feed_timestamp, bare_majority)
         )
         ghost_rate = (
             round((total_ghosts / eligible_total) * 100, 2)
@@ -307,7 +335,7 @@ class ReliabilityAnalyzer:
 
             rm = route_map[r_id]
             rm["total_trips"] += 1
-            if not trip.is_canceled and self._trip_in_feed_window(trip, feed_timestamp):
+            if not trip.is_canceled and self._trip_in_feed_window(trip, feed_timestamp, bare_majority):
                 rm["eligible_trips"] += 1
 
             if trip.is_canceled:

@@ -249,18 +249,35 @@ export function parseTripUpdates(rawBytes) {
 // Analysis (mirrors ReliabilityAnalyzer)
 // ---------------------------------------------------------------------------
 
-// True when stop times overlap the feed moment (plus/minus 2h). Some
-// agencies publish the full service day in trip updates while vehicles
-// only broadcast current trips. Without this rule every future trip
-// reads as a ghost. Trips without absolute stop times stay eligible,
-// preserving the old behavior for delay-only feeds.
-export function tripInFeedWindow(trip, feedTimestamp) {
-  if (feedTimestamp == null || trip.first_time == null) return true;
-  const last = trip.last_time != null ? trip.last_time : trip.first_time;
-  return trip.first_time <= feedTimestamp + 7200 && last >= feedTimestamp - 7200;
+// True when a trip belongs to the active feed window. Some agencies
+// publish the full service day in trip updates while vehicles only
+// broadcast current trips. Timed trips must overlap the feed moment
+// (plus/minus 2h). Bare trips (no assignment, no stop times, no delay)
+// count as future schedule entries only when they outnumber assigned
+// trips in the same feed; minority bare trips stay eligible so genuine
+// no-bus ghosts still count.
+export function isBareTrip(trip) {
+  return !trip.is_canceled && !trip.vehicle_id && trip.first_time == null && trip.delay_seconds == null;
+}
+
+export function bareMajority(trips) {
+  const bare = trips.filter(isBareTrip).length;
+  const assigned = trips.filter((t) => t.vehicle_id).length;
+  return bare > assigned;
+}
+
+export function tripInFeedWindow(trip, feedTimestamp, bareIsMajority = false) {
+  if (trip.first_time != null) {
+    if (feedTimestamp == null) return true;
+    const last = trip.last_time != null ? trip.last_time : trip.first_time;
+    return trip.first_time <= feedTimestamp + 7200 && last >= feedTimestamp - 7200;
+  }
+  if (trip.vehicle_id || trip.delay_seconds != null) return true;
+  return !bareIsMajority;
 }
 
 export function identifyGhostTrips(trips, vehicles, feedTimestamp = null) {
+  const bareIsMajority = bareMajority(trips);
   const activeTripIds = new Set(vehicles.map((v) => v.trip_id).filter((t) => t));
   const scheduledTripIds = new Set(trips.map((t) => t.trip_id).filter((t) => t));
   const tripsByVehicle = new Map();
@@ -276,7 +293,7 @@ export function identifyGhostTrips(trips, vehicles, feedTimestamp = null) {
     if (updated.is_canceled) {
       updated.is_ghost = false;
       updated.ghost_reason = null;
-    } else if (!tripInFeedWindow(updated, feedTimestamp)) {
+    } else if (!tripInFeedWindow(updated, feedTimestamp, bareIsMajority)) {
       // Outside the active window (future or ended trips in a full-day
       // update feed). Never a ghost.
       updated.is_ghost = false;
@@ -391,8 +408,9 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
 
   // Rates use active-window trips as the base. An empty base means
   // unknown (null), never a false 0%.
+  const bareIsMajority = bareMajority(annotated);
   const eligibleTotal = annotated.filter(
-    (t) => !t.is_canceled && tripInFeedWindow(t, feedTimestamp),
+    (t) => !t.is_canceled && tripInFeedWindow(t, feedTimestamp, bareIsMajority),
   ).length;
   const ghostRate = eligibleTotal > 0 ? pyRound((totalGhosts / eligibleTotal) * 100, 2) : null;
   const totalCanceled = annotated.filter((t) => t.is_canceled).length;
@@ -428,7 +446,7 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
     }
     const rm = routeMap.get(rId);
     rm.total_trips += 1;
-    if (!trip.is_canceled && tripInFeedWindow(trip, feedTimestamp)) rm.eligible_trips += 1;
+    if (!trip.is_canceled && tripInFeedWindow(trip, feedTimestamp, bareIsMajority)) rm.eligible_trips += 1;
 
     if (trip.is_canceled) {
       rm.canceled_trips += 1;

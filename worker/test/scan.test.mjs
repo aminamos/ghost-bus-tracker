@@ -51,7 +51,7 @@ test("descriptor-less vehicles clear ghost status by trip id", () => {
   ]);
   const tu = encodeFeed([
     { id: "a", tripUpdate: { trip: { tripId: "T1", routeId: "5" }, stopTimeUpdate: [] } },
-    { id: "b", tripUpdate: { trip: { tripId: "T2", routeId: "5" }, stopTimeUpdate: [] } },
+    { id: "b", tripUpdate: { trip: { tripId: "T2", routeId: "5" }, stopTimeUpdate: [{ stopSequence: 1, departure: { delay: 0 } }] } },
   ]);
   const { vehicles } = parseVehiclePositions(vp);
   const { trips } = parseTripUpdates(tu);
@@ -261,6 +261,36 @@ test("future and past trips outside the feed window are not ghosts", () => {
   );
   assert.equal(snapshot.ghost_bus_rate_pct, 66.67);
   assert.equal(snapshot.vehicle_tracking_rate_pct, 33.33);
+});
+
+test("bare majority trips count as future schedule entries, not ghosts", () => {
+  const ts = 1792695208;
+  const timed = (id, vid) => ({
+    trip_id: id, route_id: "9", direction_id: null, start_time: null, start_date: null,
+    schedule_relationship: "SCHEDULED", vehicle_id: vid, delay_seconds: null,
+    first_time: ts - 600, last_time: ts + 600, stop_updates_count: 3,
+    is_canceled: false, has_vehicle_assigned: true, is_ghost: false, ghost_reason: null,
+  });
+  const bare = (id) => ({
+    trip_id: id, route_id: "9", direction_id: null, start_time: null, start_date: null,
+    schedule_relationship: "SCHEDULED", vehicle_id: null, delay_seconds: null,
+    first_time: null, last_time: null, stop_updates_count: 3,
+    is_canceled: false, has_vehicle_assigned: false, is_ghost: false, ghost_reason: null,
+  });
+  const trips = [
+    timed("A1", "V1"), timed("A2", "V2"),
+    bare("F1"), bare("F2"), bare("F3"), bare("F4"), bare("F5"), bare("F6"),
+  ];
+  const vehicles = [
+    { vehicle_id: "V1", trip_id: "A1", route_id: "9" },
+    { vehicle_id: "V2", trip_id: null, route_id: "9" },
+  ];
+  const labels = { agency: "A", city: "C", transitSystem: "S", region: "R", state: "ST", country: "USA" };
+  const snapshot = analyzeReliability(vehicles, trips, labels, { feedTimestamp: ts });
+  assert.equal(snapshot.total_scheduled_trips, 8);
+  assert.equal(snapshot.total_ghost_trips, 0);
+  assert.equal(snapshot.ghost_bus_rate_pct, 0);
+  assert.equal(snapshot.vehicle_tracking_rate_pct, 100);
 });
 
 test("trip updates collect first and last stop times", () => {
