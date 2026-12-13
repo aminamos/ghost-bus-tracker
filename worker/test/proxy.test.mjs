@@ -82,6 +82,20 @@ test("proxy follows a redirect to the documented Austin S3 host only", async () 
   });
 });
 
+test("proxy blocks redirects to other S3 buckets for S3-hosted feeds", async () => {
+  await withStubFetch(async () => new Response(null, {
+    status: 302,
+    headers: { location: "https://other-bucket.s3.amazonaws.com/feed.pb" },
+  }), async () => {
+    const res = await worker.fetch(
+      new Request("https://example.test/api/live/vp?city=community-transit"),
+      {},
+      {},
+    );
+    assert.equal(res.status, 400);
+  });
+});
+
 test("proxy still rejects a non-allowlisted custom url without fetching", async () => {
   let fetched = false;
   await withStubFetch(async () => {

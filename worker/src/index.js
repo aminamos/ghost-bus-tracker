@@ -1505,7 +1505,7 @@ export default {
       // D1 history, written by the scheduled scan), falling back to the
       // frozen GitHub archive, then the bundle. Twin Cities additionally
       // falls back to the legacy root files. This assembly reads storage
-      // for all 59 markets, so it runs lazily: only the dashboard and the
+      // for all 79 markets, so it runs lazily: only the dashboard and the
       // latest/history/summary APIs need it. Catalog and proxy endpoints
       // skip it entirely.
       let allCitiesCtx = null;
@@ -1638,17 +1638,20 @@ export default {
           })
         );
         // Redirect hops may land on a sibling subdomain of the same
-        // registrable domain (St. Louis: www -> gtfs.metrostlouis.org,
-        // Phoenix: app -> mna.mecatran.com). Custom initial URLs never
-        // get this allowance.
+        // registrable domain as the requested city's own feeds
+        // (St. Louis: www -> gtfs.metrostlouis.org, Phoenix: app ->
+        // mna.mecatran.com). Custom initial URLs never get this
+        // allowance. Shared hosting domains (amazonaws.com) never count
+        // as sibling domains: any bucket there is a different tenant.
         const registrableDomain = (host) =>
           String(host || "").toLowerCase().split(".").slice(-2).join(".");
+        const SHARED_HOSTING_DOMAINS = new Set(["amazonaws.com"]);
         const allowedDomains = new Set(
-          Object.values(CITY_FEED_URLS).flatMap(({ vp, tu }) => {
-            const domains = [];
-            try { domains.push(registrableDomain(new URL(vp).hostname)); } catch { /* skip */ }
-            try { domains.push(registrableDomain(new URL(tu).hostname)); } catch { /* skip */ }
-            return domains;
+          [feeds.vp, feeds.tu].flatMap((u) => {
+            try {
+              const d = registrableDomain(new URL(u).hostname);
+              return SHARED_HOSTING_DOMAINS.has(d) ? [] : [d];
+            } catch { return []; }
           })
         );
         // Exact redirect hosts beyond the domain rule. Austin CapMetro

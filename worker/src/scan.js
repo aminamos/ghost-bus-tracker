@@ -89,6 +89,26 @@ export const SCAN_PRESETS = [
   { id: "pasadena-transit", name: "Pasadena Transit", agency: "Pasadena Transit", city: "Pasadena, CA", region: "Pasadena Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
   { id: "victoria-bc-transit", name: "BC Transit", agency: "BC Transit (Victoria Regional Transit System)", city: "Victoria, BC", region: "Capital Regional District, British Columbia", state: "British Columbia", country: "Canada", requiresKey: false },
   { id: "bustang-colorado", name: "Bustang", agency: "Bustang", city: "Denver, CO", region: "Statewide, Colorado", state: "Colorado", country: "USA", requiresKey: false },
+  { id: "via-san-antonio", name: "VIA", agency: "VIA Metropolitan Transit", city: "San Antonio, TX", region: "San Antonio Metropolitan Area, Texas", state: "Texas", country: "USA", requiresKey: false },
+  { id: "c-tran", name: "C-TRAN", agency: "C-TRAN", city: "Vancouver, WA", region: "Clark County, Washington", state: "Washington", country: "USA", requiresKey: false },
+  { id: "sarasota-county", name: "SCAT", agency: "Sarasota County Area Transit", city: "Sarasota, FL", region: "Sarasota Metropolitan Area, Florida", state: "Florida", country: "USA", requiresKey: false },
+  { id: "baton-rouge-cats", name: "CATS", agency: "Capital Area Transit System", city: "Baton Rouge, LA", region: "Baton Rouge Metropolitan Area, Louisiana", state: "Louisiana", country: "USA", requiresKey: false },
+  { id: "grand-rapids-rapid", name: "The Rapid", agency: "The Rapid", city: "Grand Rapids, MI", region: "Grand Rapids Metropolitan Area, Michigan", state: "Michigan", country: "USA", requiresKey: false },
+  { id: "kalamazoo-metro", name: "Metro Transit", agency: "Kalamazoo Metro Transit", city: "Kalamazoo, MI", region: "Kalamazoo Metropolitan Area, Michigan", state: "Michigan", country: "USA", requiresKey: false },
+  { id: "peoria-transit", name: "CityLink", agency: "Greater Peoria Mass Transit", city: "Peoria, IL", region: "Peoria Metropolitan Area, Illinois", state: "Illinois", country: "USA", requiresKey: false },
+  { id: "lexington-lextran", name: "Lextran", agency: "Lexington Transit Authority", city: "Lexington, KY", region: "Lexington Metropolitan Area, Kentucky", state: "Kentucky", country: "USA", requiresKey: false },
+  { id: "community-transit", name: "Community Transit", agency: "Community Transit", city: "Snohomish County, WA", region: "Snohomish County, Washington", state: "Washington", country: "USA", requiresKey: false },
+  { id: "everett-transit", name: "Everett Transit", agency: "Everett Transit", city: "Everett, WA", region: "Everett Metropolitan Area, Washington", state: "Washington", country: "USA", requiresKey: false },
+  { id: "intercity-transit", name: "Intercity Transit", agency: "Intercity Transit", city: "Olympia, WA", region: "Olympia Metropolitan Area, Washington", state: "Washington", country: "USA", requiresKey: false },
+  { id: "torrance-transit", name: "Torrance Transit", agency: "Torrance Transit", city: "Torrance, CA", region: "Torrance Metropolitan Area, California", state: "California", country: "USA", requiresKey: false },
+  { id: "kelowna-bc-transit", name: "BC Transit", agency: "BC Transit (Kelowna Regional Transit System)", city: "Kelowna, BC", region: "Central Okanagan, British Columbia", state: "British Columbia", country: "Canada", requiresKey: false },
+  { id: "kamloops-bc-transit", name: "BC Transit", agency: "BC Transit (Kamloops Transit System)", city: "Kamloops, BC", region: "Kamloops Metropolitan Area, British Columbia", state: "British Columbia", country: "Canada", requiresKey: false },
+  { id: "chapel-hill-transit", name: "Chapel Hill Transit", agency: "Chapel Hill Transit", city: "Chapel Hill, NC", region: "Chapel Hill Metropolitan Area, North Carolina", state: "North Carolina", country: "USA", requiresKey: false },
+  { id: "athens-transit", name: "Athens Transit", agency: "Athens Clarke County Transit", city: "Athens, GA", region: "Athens-Clarke County, Georgia", state: "Georgia", country: "USA", requiresKey: false },
+  { id: "berks-reading", name: "BARTA", agency: "Berks Area Regional Transportation Authority", city: "Reading, PA", region: "Reading Metropolitan Area, Pennsylvania", state: "Pennsylvania", country: "USA", requiresKey: false },
+  { id: "red-rose-lancaster", name: "Red Rose Transit", agency: "Red Rose Transit Authority", city: "Lancaster, PA", region: "Lancaster Metropolitan Area, Pennsylvania", state: "Pennsylvania", country: "USA", requiresKey: false },
+  { id: "portland-maine-metro", name: "Greater Portland Metro", agency: "Greater Portland Metro Bus", city: "Portland, ME", region: "Greater Portland Metropolitan Area, Maine", state: "Maine", country: "USA", requiresKey: false },
+  { id: "norwalk-ct", name: "Norwalk Transit District", agency: "Norwalk Transit District", city: "Norwalk, CT", region: "Norwalk Metropolitan Area, Connecticut", state: "Connecticut", country: "USA", requiresKey: false },
 ];
 
 export function getScanPreset(id) {
@@ -653,7 +673,7 @@ export async function scanMarket(preset, env = {}) {
 }
 
 // Scan every market (or a subset). Markets run in small batches so one
-// scheduled tick never holds 59 feeds and static schedules in memory at
+// scheduled tick never holds 79 feeds and static schedules in memory at
 // once; one market's failure never blocks the others.
 const SCAN_CONCURRENCY = 8;
 export async function scanAllMarkets(env = {}, onlyIds = null) {

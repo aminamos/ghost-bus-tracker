@@ -53,7 +53,7 @@ test("health reports ok with storage flags", async () => {
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.status, "ok");
-  assert.equal(body.supported_markets.length, 59);
+  assert.equal(body.supported_markets.length, 79);
   assert.equal(body.storage.r2, false);
   assert.equal(body.storage.d1, false);
 });
@@ -62,7 +62,7 @@ test("markets lists every preset and alias", async () => {
   const res = await call("/api/markets");
   assert.equal(res.status, 200);
   const body = await res.json();
-  assert.equal(body.markets.length, 59);
+  assert.equal(body.markets.length, 79);
   assert.equal(body.aliases.mpls, "twin-cities");
 });
 
