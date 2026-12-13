@@ -31,19 +31,30 @@ REGION_NAME = os.getenv("GBT_REGION_NAME", "Twin Cities Metropolitan Area, Minne
 STATE_NAME = os.getenv("GBT_STATE_NAME", "Minnesota")
 COUNTRY_NAME = os.getenv("GBT_COUNTRY_NAME", "USA")
 
+def _int_env(name, default):
+    """Reads an integer env var; invalid values fall back to the default."""
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
 # Reliability Thresholds (seconds)
 # Early: departure is more than 60s ahead of schedule (causes riders to miss the bus!)
-EARLY_THRESHOLD_SEC = int(os.getenv("GBT_EARLY_SEC", "-60"))
+EARLY_THRESHOLD_SEC = _int_env("GBT_EARLY_SEC", -60)
 
 # On-time: from 60s early up to 300s (5 minutes) late
-ON_TIME_THRESHOLD_SEC = int(os.getenv("GBT_ON_TIME_SEC", "300"))
+ON_TIME_THRESHOLD_SEC = _int_env("GBT_ON_TIME_SEC", 300)
 
 # Minor delay: between 300s (5m) and 900s (15m) late
-MINOR_DELAY_THRESHOLD_SEC = int(os.getenv("GBT_MINOR_DELAY_SEC", "900"))
+MINOR_DELAY_THRESHOLD_SEC = _int_env("GBT_MINOR_DELAY_SEC", 900)
 
 # Max historical snapshots to retain in history.json (0 = keep all, forever).
 # Steady state is ~48 scans/day, a few MB per year, so the default is unbounded.
-MAX_HISTORY_SNAPSHOTS = int(os.getenv("GBT_MAX_HISTORY", "0"))
+MAX_HISTORY_SNAPSHOTS = _int_env("GBT_MAX_HISTORY", 0)
 
 # Same key for similar endpoints: a preset's VP and TU feeds always share the
 # preset's own key (run_scan applies it to both URLs). Cross-provider sharing
@@ -71,7 +82,7 @@ def resolve_api_key(preset, cli_key=None):
     return None
 
 # HTTP Request Timeout (seconds)
-REQUEST_TIMEOUT_SEC = int(os.getenv("GBT_REQUEST_TIMEOUT", "15"))
+REQUEST_TIMEOUT_SEC = _int_env("GBT_REQUEST_TIMEOUT", 15)
 USER_AGENT = "GhostBusTracker/0.1.0 (+https://github.com/aminamos/ghost-bus-tracker)"
 
 # Built-in City and Transit Agency Presets
@@ -288,9 +299,12 @@ AGENCY_PRESETS = {
         "region": "Phoenix–Mesa Metropolitan Area, Arizona",
         "state": "Arizona",
         "country": "USA",
-        "vp_url": "https://app.mecatran.com/utw/ws/gtfsfeed/vehicles/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
-        "tu_url": "https://app.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
-        "requires_key": False,
+        "vp_url": "https://app.mecatran.com/utw/ws/gtfsfeed/vehicles/valleymetro",
+        "tu_url": "https://app.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro",
+        "requires_key": True,
+        "key_env_var": "PHOENIX_API_KEY",
+        "key_param": "apiKey",
+        "key_url": "https://app.mecatran.com/utw/",
         "description": "Valley Metro GTFS-RT feed for Phoenix, AZ.",
     },
     "pittsburgh": {

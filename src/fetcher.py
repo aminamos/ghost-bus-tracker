@@ -77,8 +77,16 @@ class FeedFetcher:
                 else None
             )
             # Missing GPS is unknown (None), never (0.0, 0.0) off Ghana.
-            lat = v.position.latitude if v.HasField("position") else None
-            lon = v.position.longitude if v.HasField("position") else None
+            lat = (
+                v.position.latitude
+                if v.HasField("position") and v.position.HasField("latitude")
+                else None
+            )
+            lon = (
+                v.position.longitude
+                if v.HasField("position") and v.position.HasField("longitude")
+                else None
+            )
             bearing = (
                 v.position.bearing
                 if v.HasField("position") and v.position.HasField("bearing")
@@ -132,7 +140,9 @@ class FeedFetcher:
 
             # Schedule relationship
             rel_int = trip_desc.schedule_relationship if trip_desc.HasField("schedule_relationship") else 0
-            # GTFS RT spec: 0=SCHEDULED, 1=ADDED, 2=UNSCHEDULED, 3=CANCELED, 5=REPLACEMENT, 6=DUPLICATED
+            # GTFS RT spec: 0=SCHEDULED, 1=ADDED, 2=UNSCHEDULED, 3=CANCELED,
+            # 5=REPLACEMENT, 6=DUPLICATED, 7=DELETED, 8=NEW. Unmapped values
+            # stay UNKNOWN instead of masquerading as SCHEDULED.
             rel_map = {
                 0: ScheduleRelationship.SCHEDULED.value,
                 1: ScheduleRelationship.ADDED.value,
@@ -140,8 +150,10 @@ class FeedFetcher:
                 3: ScheduleRelationship.CANCELED.value,
                 5: ScheduleRelationship.REPLACEMENT.value,
                 6: ScheduleRelationship.DUPLICATED.value,
+                7: ScheduleRelationship.DELETED.value,
+                8: ScheduleRelationship.NEW.value,
             }
-            rel_name = rel_map.get(rel_int, ScheduleRelationship.SCHEDULED.value)
+            rel_name = rel_map.get(rel_int, "UNKNOWN")
 
             vehicle_id = None
             if tu.HasField("vehicle") and tu.vehicle.id:
@@ -161,7 +173,11 @@ class FeedFetcher:
             # accumulates downstream; the median resists both ends.
             rep_delay = int(round(statistics.median(delays))) if delays else None
 
-            is_canceled = (rel_name == ScheduleRelationship.CANCELED.value)
+            # DELETED trips no longer run, so they share the canceled bucket.
+            is_canceled = rel_name in (
+                ScheduleRelationship.CANCELED.value,
+                ScheduleRelationship.DELETED.value,
+            )
 
             trips.append(
                 TripSnapshot(

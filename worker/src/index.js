@@ -21,6 +21,7 @@ import {
 import {
   scanAllMarkets,
   persistSnapshot,
+  getScanPreset,
 } from "./scan.js";
 import {
   buildArchiveFiles,
@@ -159,9 +160,9 @@ async function fetchMarketLatest(marketId, env, ctx, fresh = false) {
 
 // Full per-market history series: D1 (written by the scheduled scan) first,
 // frozen GitHub archive as fallback.
-async function fetchMarketHistory(marketId, env, ctx, fresh = false) {
+async function fetchMarketHistory(marketId, env, ctx, fresh = false, limit = null) {
   const cache = caches.default;
-  const cacheKey = new Request(`https://gbt-cache.internal/store/history/${marketId}.json`, { method: "GET" });
+  const cacheKey = new Request(`https://gbt-cache.internal/store/history/${marketId}${limit ? `@${limit}` : ""}.json`, { method: "GET" });
 
   if (!fresh) {
     try {
@@ -187,14 +188,19 @@ async function fetchMarketHistory(marketId, env, ctx, fresh = false) {
 
   if (env && env.HISTORY_DB) {
     try {
-      const rows = await env.HISTORY_DB.prepare(
-        "SELECT scan_time, ghost_bus_rate_pct, overall_on_time_pct, " +
+      const columns =
+        "scan_time, ghost_bus_rate_pct, overall_on_time_pct, " +
         "total_scheduled_trips, total_tracked_vehicles, total_ghost_trips, " +
-        "mean_delay_sec, agency, city, transit_system, source " +
-        "FROM scans WHERE market_id = ? ORDER BY scan_time ASC"
-      ).bind(marketId).all();
+        "mean_delay_sec, agency, city, transit_system, source ";
+      const rows = limit
+        ? await env.HISTORY_DB.prepare(
+            `SELECT ${columns}FROM scans WHERE market_id = ? ORDER BY scan_time DESC LIMIT ?`
+          ).bind(marketId, limit).all()
+        : await env.HISTORY_DB.prepare(
+            `SELECT ${columns}FROM scans WHERE market_id = ? ORDER BY scan_time ASC`
+          ).bind(marketId).all();
       if (rows.results && rows.results.length > 0) {
-        const result = { data: rows.results, live: true };
+        const result = { data: limit ? [...rows.results].reverse() : rows.results, live: true };
         cacheResult(result);
         return result;
       }
@@ -250,6 +256,7 @@ async function invalidateMarketCache(marketId) {
     await Promise.all([
       cache.delete(`https://gbt-cache.internal/store/latest/${marketId}.json`),
       cache.delete(`https://gbt-cache.internal/store/history/${marketId}.json`),
+      cache.delete(`https://gbt-cache.internal/store/history/${marketId}@500.json`),
     ]);
   } catch {
     // Best effort; TTL expiry covers a failed invalidation.
@@ -285,6 +292,8 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
   const totalTrips = latest.total_scheduled_trips || 1;
   const pct = (n) => ((n / totalTrips) * 100).toFixed(1);
   const cov = latest.coverage_details || {};
+  const meanDelayLabel = latest.mean_delay_sec == null ? "N/A" : `${latest.mean_delay_sec >= 0 ? "+" : "-"}${(Math.abs(latest.mean_delay_sec) / 60.0).toFixed(1)}m`;
+  const meanDelayDesc = latest.mean_delay_sec == null ? "no delay data in current snapshot" : `${latest.mean_delay_sec >= 0 ? "+" : "-"}${Math.abs(latest.mean_delay_sec)}s average delay`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -670,8 +679,8 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       </div>
       <div class="kpi-card">
         <div class="kpi-title">Mean Schedule Deviation</div>
-        <div class="kpi-value text-warning" id="kpiMeanDelay">+${esc((latest.mean_delay_sec / 60.0).toFixed(1))}m</div>
-        <div class="kpi-desc" id="kpiMeanDelayDesc">+${esc(latest.mean_delay_sec)}s average delay</div>
+        <div class="kpi-value text-warning" id="kpiMeanDelay">${esc(meanDelayLabel)}</div>
+        <div class="kpi-desc" id="kpiMeanDelayDesc">${esc(meanDelayDesc)}</div>
       </div>
     </div>
 
@@ -717,6 +726,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
         <div class="dist-seg bg-minor" id="segMinor" style="width: ${pct(dist.minor_delay || 0)}%" title="Minor Delay"></div>
         <div class="dist-seg bg-severe" id="segSevere" style="width: ${pct(dist.severe_delay || 0)}%" title="Severe Delay"></div>
         <div class="dist-seg bg-ghost" id="segGhost" style="width: ${pct(dist.ghost || 0)}%" title="Ghost/Missing"></div>
+        <div class="dist-seg bg-canceled" id="segCanceled" style="width: ${pct(dist.canceled || 0)}%" title="Agency Canceled"></div>
       </div>
       <div class="dist-legend">
         <div class="legend-item"><span class="legend-dot bg-ontime"></span> On-Time: <strong id="legOnTime">${esc(dist.on_time || 0)} (${pct(dist.on_time || 0)}%)</strong></div>
@@ -724,6 +734,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
         <div class="legend-item"><span class="legend-dot bg-minor"></span> Minor Delay (+5-15m): <strong id="legMinor">${esc(dist.minor_delay || 0)} (${pct(dist.minor_delay || 0)}%)</strong></div>
         <div class="legend-item"><span class="legend-dot bg-severe"></span> Severe Delay (&gt;15m): <strong id="legSevere">${esc(dist.severe_delay || 0)} (${pct(dist.severe_delay || 0)}%)</strong></div>
         <div class="legend-item"><span class="legend-dot bg-ghost"></span> Ghost / Missing: <strong id="legGhost">${esc(dist.ghost || 0)} (${pct(dist.ghost || 0)}%)</strong></div>
+        <div class="legend-item"><span class="legend-dot bg-canceled"></span> Canceled: <strong id="legCanceled">${esc(dist.canceled || 0)} (${pct(dist.canceled || 0)}%)</strong></div>
       </div>
     </div>
 
@@ -761,7 +772,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
                 <td><strong class="text-ghost">${esc(r.ghost_trips)}</strong></td>
                 <td><strong class="text-ghost">${esc(r.ghost_rate_pct)}%</strong></td>
                 <td>${esc(r.on_time_pct)}%</td>
-                <td>+${esc((r.avg_delay_sec / 60.0).toFixed(1))}m</td>
+                <td>${r.avg_delay_sec == null ? "N/A" : `${r.avg_delay_sec >= 0 ? "+" : "-"}${(Math.abs(r.avg_delay_sec) / 60.0).toFixed(1)}m`}</td>
               </tr>
             `).join("")}
           </tbody>
@@ -1103,10 +1114,15 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       document.getElementById('kpiOnTime').textContent = \`\${latest.overall_on_time_pct}%\`;
       document.getElementById('kpiFleet').textContent = latest.total_tracked_vehicles;
       document.getElementById('kpiScheduled').textContent = latest.total_scheduled_trips;
-      const meanSign = latest.mean_delay_sec >= 0 ? '+' : '-';
-      const meanAbs = Math.abs(latest.mean_delay_sec);
-      document.getElementById('kpiMeanDelay').textContent = \`\${meanSign}\${(meanAbs / 60.0).toFixed(1)}m\`;
-      document.getElementById('kpiMeanDelayDesc').textContent = \`\${meanSign}\${meanAbs}s average delay\`;
+      if (latest.mean_delay_sec == null) {
+        document.getElementById('kpiMeanDelay').textContent = 'N/A';
+        document.getElementById('kpiMeanDelayDesc').textContent = 'no delay data in current snapshot';
+      } else {
+        const meanSign = latest.mean_delay_sec >= 0 ? '+' : '-';
+        const meanAbs = Math.abs(latest.mean_delay_sec);
+        document.getElementById('kpiMeanDelay').textContent = \`\${meanSign}\${(meanAbs / 60.0).toFixed(1)}m\`;
+        document.getElementById('kpiMeanDelayDesc').textContent = \`\${meanSign}\${meanAbs}s average delay\`;
+      }
 
       // Refresh is available for markets with live scans; static markets
       // show a note until their first scan lands.
@@ -1139,12 +1155,14 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       document.getElementById('segMinor').style.width = \`\${pct(dist.minor_delay || 0)}%\`;
       document.getElementById('segSevere').style.width = \`\${pct(dist.severe_delay || 0)}%\`;
       document.getElementById('segGhost').style.width = \`\${pct(dist.ghost || 0)}%\`;
+      document.getElementById('segCanceled').style.width = \`\${pct(dist.canceled || 0)}%\`;
 
       document.getElementById('legOnTime').textContent = \`\${dist.on_time || 0} (\${pct(dist.on_time || 0)}%)\`;
       document.getElementById('legEarly').textContent = \`\${dist.early || 0} (\${pct(dist.early || 0)}%)\`;
       document.getElementById('legMinor').textContent = \`\${dist.minor_delay || 0} (\${pct(dist.minor_delay || 0)}%)\`;
       document.getElementById('legSevere').textContent = \`\${dist.severe_delay || 0} (\${pct(dist.severe_delay || 0)}%)\`;
       document.getElementById('legGhost').textContent = \`\${dist.ghost || 0} (\${pct(dist.ghost || 0)}%)\`;
+      document.getElementById('legCanceled').textContent = \`\${dist.canceled || 0} (\${pct(dist.canceled || 0)}%)\`;
 
       // 7. Render Trend Chart
       renderTrendChart(data.history);
@@ -1154,6 +1172,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       const routes = latest.worst_routes_by_ghost || [];
       routesBody.innerHTML = routes.map(r => {
         const s = r.avg_delay_sec >= 0 ? '+' : '-';
+        const avgLabel = r.avg_delay_sec == null ? "N/A" : \`\${s}\${(Math.abs(r.avg_delay_sec) / 60.0).toFixed(1)}m\`;
         return \`
         <tr>
           <td><span class="route-pill">\${escHtml(r.route_name || r.route_id)}</span></td>
@@ -1162,7 +1181,7 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
           <td><strong class="text-ghost">\${escHtml(r.ghost_trips)}</strong></td>
           <td><strong class="text-ghost">\${escHtml(r.ghost_rate_pct)}%</strong></td>
           <td>\${escHtml(r.on_time_pct)}%</td>
-          <td>\${s}\${(Math.abs(r.avg_delay_sec) / 60.0).toFixed(1)}m</td>
+          <td>\${avgLabel}</td>
         </tr>
       \`}).join('');
 
@@ -1259,8 +1278,8 @@ export function renderHtml(activeKey, allCities, cityIsLive = (activeKey === "tw
       tbody.innerHTML = ids.map(id => {
         const d = CITIES_DATA[id];
         const s = d.latest || {};
-        const mean = s.mean_delay_sec || 0;
-        const ms = (mean >= 0 ? '+' : '-') + (Math.abs(mean) / 60.0).toFixed(1) + 'm';
+        const mean = s.mean_delay_sec;
+        const ms = mean == null ? "N/A" : (mean >= 0 ? '+' : '-') + (Math.abs(mean) / 60.0).toFixed(1) + 'm';
         const badge = d.live
           ? '<span class="badge badge-success" style="font-size:0.72rem; padding:0.2rem 0.5rem;">Live</span>'
           : '<span class="badge badge-warning" style="font-size:0.72rem; padding:0.2rem 0.5rem;">Static</span>';
@@ -1465,46 +1484,59 @@ export default {
       // Assemble live snapshots per market from Worker storage (R2 latest +
       // D1 history, written by the scheduled scan), falling back to the
       // frozen GitHub archive, then the bundle. Twin Cities additionally
-      // falls back to the legacy root files.
-      const liveByCity = {};
-      await Promise.all(
-        CITY_PRESETS.map(async (cp) => {
-          const [latestRes, historyRes] = await Promise.all([
-            fetchMarketLatest(cp.id, env, ctx, fresh),
-            fetchMarketHistory(cp.id, env, ctx, fresh),
-          ]);
-          let latest = latestRes.data;
-          let live = latestRes.live;
-          let history = historyRes.data;
-          if (!latest && cp.id === "twin-cities") {
-            const legacy = await fetchSnapshot("latest.json", DEFAULT_LATEST, ctx, fresh);
-            latest = legacy.data;
-            live = false;
-            if (!history) {
-              const legacyHist = await fetchSnapshot("history.json", DEFAULT_HISTORY, ctx, fresh);
-              history = legacyHist.data;
-            }
-          }
-          if (latest) liveByCity[cp.id] = { latest, history, live };
-        })
-      );
-
-      const allCities = getAllCitiesData(liveByCity);
-      const targetCityData = allCities[cityKey] || allCities["twin-cities"];
-      const cityIsLive = !!targetCityData.live;
+      // falls back to the legacy root files. This assembly reads storage
+      // for all 43 markets, so it runs lazily: only the dashboard and the
+      // latest/history/summary APIs need it. Catalog and proxy endpoints
+      // skip it entirely.
+      let allCitiesCtx = null;
+      const loadAllCities = async () => {
+        if (!allCitiesCtx) {
+          const liveByCity = {};
+          await Promise.all(
+            CITY_PRESETS.map(async (cp) => {
+              const [latestRes, historyRes] = await Promise.all([
+                fetchMarketLatest(cp.id, env, ctx, fresh),
+                fetchMarketHistory(cp.id, env, ctx, fresh, 500),
+              ]);
+              let latest = latestRes.data;
+              let live = latestRes.live;
+              let history = historyRes.data;
+              if (!latest && cp.id === "twin-cities") {
+                const legacy = await fetchSnapshot("latest.json", DEFAULT_LATEST, ctx, fresh);
+                latest = legacy.data;
+                live = false;
+                if (!history) {
+                  const legacyHist = await fetchSnapshot("history.json", DEFAULT_HISTORY, ctx, fresh);
+                  history = legacyHist.data;
+                }
+              }
+              if (latest) liveByCity[cp.id] = { latest, history, live };
+            })
+          );
+          const allCities = getAllCitiesData(liveByCity);
+          const targetCityData = allCities[cityKey] || allCities["twin-cities"];
+          allCitiesCtx = { allCities, targetCityData, cityIsLive: !!targetCityData.live };
+        }
+        return allCitiesCtx;
+      };
 
       // Latest Snapshot API
       if (path === "/api/latest") {
+        const { targetCityData, cityIsLive } = await loadAllCities();
         return jsonResponse({ ...targetCityData.latest, stale: !cityIsLive, live: cityIsLive });
       }
       // History API: per-market full series (D1 first, then the frozen
-      // GitHub archive, then the bundle) assembled with the dashboard data.
+      // GitHub archive, then the bundle). The dashboard assembly caps
+      // embedded history at 500 rows, so fetch the full series here.
       if (path === "/api/history") {
-        return jsonResponse(targetCityData.history);
+        const { targetCityData } = await loadAllCities();
+        const full = await fetchMarketHistory(cityKey, env, ctx, false);
+        return jsonResponse(full.data || targetCityData.history);
       }
 
       // Summary Scorecard API
       if (path === "/api/summary") {
+        const { targetCityData, cityIsLive } = await loadAllCities();
         const snap = targetCityData.latest;
         return jsonResponse({
           market_id: cityKey,
@@ -1567,29 +1599,79 @@ export default {
         });
       }
 
-      // Live GTFS-RT Protobuf Proxy (allowlisted hosts only, with CORS)
+      // Live GTFS-RT Protobuf Proxy (allowlisted hosts only, with CORS).
+      // Custom ?url= values must be https on an allowlisted host. The
+      // canonical per-market default feeds may use http because the URL
+      // comes from this project's own config. Redirect hops get the same
+      // checks. API keys inject only for canonical default feeds.
       if (path === "/api/live/vp" || path === "/api/live/tu") {
         const isVP = path === "/api/live/vp";
         const feeds = CITY_FEED_URLS[cityKey] || CITY_FEED_URLS["twin-cities"];
         const defaultFeed = isVP ? feeds.vp : feeds.tu;
         const requested = url.searchParams.get("url");
-        const upstreamUrl = requested || defaultFeed;
+        const canonicalUrls = new Set(
+          Object.values(CITY_FEED_URLS).flatMap(({ vp, tu }) => {
+            const urls = [];
+            try { urls.push(new URL(vp).href); } catch { /* skip */ }
+            try { urls.push(new URL(tu).href); } catch { /* skip */ }
+            return urls;
+          })
+        );
+        // Redirect hops may land on a sibling subdomain of the same
+        // registrable domain (St. Louis: www -> gtfs.metrostlouis.org,
+        // Phoenix: app -> mna.mecatran.com). Custom initial URLs never
+        // get this allowance.
+        const registrableDomain = (host) =>
+          String(host || "").toLowerCase().split(".").slice(-2).join(".");
+        const allowedDomains = new Set(
+          Object.values(CITY_FEED_URLS).flatMap(({ vp, tu }) => {
+            const domains = [];
+            try { domains.push(registrableDomain(new URL(vp).hostname)); } catch { /* skip */ }
+            try { domains.push(registrableDomain(new URL(tu).hostname)); } catch { /* skip */ }
+            return domains;
+          })
+        );
+        const urlAllowed = (u, isRedirect = false) =>
+          canonicalUrls.has(u.href) ||
+          (u.protocol === "https:" && allowedProxyHost(u.hostname)) ||
+          (isRedirect && u.protocol === "https:" && allowedDomains.has(registrableDomain(u.hostname)));
+        let upstreamUrl = requested || defaultFeed;
         let parsed;
         try {
           parsed = new URL(upstreamUrl);
         } catch {
           return jsonResponse({ error: "Invalid url parameter" }, 400);
         }
-        if (parsed.protocol !== "https:") {
-          return jsonResponse({ error: "Only https feed URLs may be proxied" }, 400);
-        }
-        if (!allowedProxyHost(parsed.hostname)) {
+        if (!urlAllowed(parsed)) {
           return jsonResponse({ error: "Feed host is not allowlisted", host: parsed.hostname }, 400);
         }
+        const headers = { "User-Agent": "GhostBusTracker-Worker/0.1.0" };
+        if (!requested) {
+          const preset = getScanPreset(cityKey);
+          const apiKey = preset && preset.requiresKey ? env?.[preset.keyEnvVar] : null;
+          if (apiKey) {
+            if (preset.keyParam) {
+              const sep = parsed.search ? "&" : "?";
+              upstreamUrl = `${parsed.origin}${parsed.pathname}${parsed.search}${sep}${preset.keyParam}=${encodeURIComponent(apiKey)}`;
+            } else if (preset.keyHeader) {
+              headers[preset.keyHeader] = apiKey;
+            }
+          }
+        }
         try {
-          const upstream = await fetch(upstreamUrl, {
-            headers: { "User-Agent": "GhostBusTracker-Worker/0.1.0" },
-          });
+          let current = upstreamUrl;
+          let upstream;
+          for (let hop = 0; hop <= 3; hop++) {
+            upstream = await fetch(current, { headers, redirect: "manual" });
+            if (!(upstream.status >= 300 && upstream.status < 400)) break;
+            const loc = upstream.headers.get("location");
+            if (!loc || hop === 3) throw new Error(`Upstream returned ${upstream.status}`);
+            const next = new URL(loc, current);
+            if (!urlAllowed(next, true)) {
+              return jsonResponse({ error: "Feed redirect target is not allowlisted", host: next.hostname }, 400);
+            }
+            current = next.href;
+          }
           if (!upstream.ok) throw new Error(`Upstream returned ${upstream.status}`);
           const buf = await upstream.arrayBuffer();
           return new Response(buf, {
@@ -1715,6 +1797,7 @@ export default {
 
       // Web Dashboard (Root)
       if (path === "/" || path === "/index.html") {
+        const { allCities, cityIsLive } = await loadAllCities();
         const html = renderHtml(cityKey, allCities, cityIsLive);
         return new Response(html, {
           headers: {

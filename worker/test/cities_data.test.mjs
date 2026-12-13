@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CITY_PRESETS, CITY_FEED_URLS, getAllCitiesData, lookupCityKey } from "../src/cities_data.js";
+import { CITY_PRESETS, CITY_FEED_URLS, getAllCitiesData, lookupCityKey, normalizeCityKey } from "../src/cities_data.js";
 import { SCAN_PRESETS } from "../src/scan.js";
 
 test("every market resolves across presets, scan presets, and feed URLs", () => {
@@ -35,4 +35,43 @@ test("new markets get a synthesized entry with coverage details once live", () =
   assert.match(cities.austin.latest.coverage_details.jurisdiction, /Austin/);
   // Preset-derived coverage also shows on the pre-scan placeholder entry.
   assert.equal(cities.edmonton.latest.coverage_details.modes, "Bus & Light Rail");
+});
+
+test("phoenix feed URLs carry no embedded key and the scan preset requires one", () => {
+  assert.ok(!CITY_FEED_URLS.phoenix.vp.includes("apiKey="));
+  assert.ok(!CITY_FEED_URLS.phoenix.tu.includes("apiKey="));
+  const scan = SCAN_PRESETS.find((p) => p.id === "phoenix");
+  assert.equal(scan.requiresKey, true);
+  assert.equal(scan.keyEnvVar, "PHOENIX_API_KEY");
+  assert.equal(scan.keyParam, "apiKey");
+});
+
+test("city key lookup is strict while normalize falls back to twin-cities", () => {
+  assert.equal(lookupCityKey("atlantis"), null);
+  assert.equal(lookupCityKey("mpls"), "twin-cities");
+  assert.equal(lookupCityKey(null), "twin-cities");
+  assert.equal(normalizeCityKey("atlantis"), "twin-cities");
+  assert.equal(normalizeCityKey("New_York"), "nyc");
+  assert.equal(normalizeCityKey(""), "twin-cities");
+});
+
+test("live history overlay caps the embedded dashboard copy at 500 rows", () => {
+  const history = Array.from({ length: 600 }, (_, i) => ({ scan_time: `t${i}` }));
+  const cities = getAllCitiesData({
+    austin: { latest: {}, history, live: true },
+  });
+  assert.equal(cities.austin.history.length, 500);
+  assert.equal(cities.austin.history[499].scan_time, "t599");
+});
+
+test("bundled snapshots reconcile buckets to the scheduled total", () => {
+  const cities = getAllCitiesData({});
+  for (const id of ["sf", "chicago", "boston", "nyc"]) {
+    const snap = cities[id].latest;
+    const d = snap.delay_distribution || {};
+    const buckets =
+      (d.early || 0) + (d.on_time || 0) + (d.minor_delay || 0) +
+      (d.severe_delay || 0) + (d.ghost || 0) + (d.canceled || 0);
+    assert.equal(snap.total_scheduled_trips, buckets, id);
+  }
 });

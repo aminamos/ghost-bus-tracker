@@ -358,6 +358,7 @@ The project includes an edge-hosted interactive web dashboard inside `worker/`:
 
 ```bash
 cd worker
+npm install            # Install fflate + gtfs-realtime-bindings (required to bundle)
 npx wrangler dev       # Local preview
 npx wrangler deploy    # Deploy to Cloudflare Workers edge
 ```

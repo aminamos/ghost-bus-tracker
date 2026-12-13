@@ -10,6 +10,7 @@
  */
 
 import { unzipSync, strFromU8 } from "fflate";
+import { pyRound } from "./report.js";
 
 const CACHE_TTL_MS = 24 * 3600 * 1000;
 const MAX_STOP_TIMES_BYTES = 256 * 1024 * 1024; // hard guard; parsing itself is chunked
@@ -42,6 +43,8 @@ function hmsToSec(s) {
   if (parts.length !== 3) return null;
   const [h, m, sec] = parts.map(Number);
   if (![h, m, sec].every(Number.isFinite)) return null;
+  if (!Number.isInteger(h) || !Number.isInteger(m) || !Number.isInteger(sec)) return null;
+  if (h < 0 || m < 0 || m >= 60 || sec < 0 || sec >= 60) return null;
   return h * 3600 + m * 60 + sec;
 }
 
@@ -100,7 +103,9 @@ export function buildScheduleFromZip(zipBytes, wantedTripIds) {
       if (u > 0 && wantedTripIds.has(tripId.slice(u + 1))) tripId = tripId.slice(u + 1);
       else return;
     }
-    const dep = hmsToSec(cols[iDep] ?? cols[iArr]);
+    // Empty departure means arrival-only stop (common at termini); fall
+    // back to arrival_time. ?? misses this case because "" is not nullish.
+    const dep = hmsToSec(cols[iDep] || cols[iArr]);
     if (dep == null) return;
     let entry = trips.get(tripId);
     if (!entry) { entry = { bySeq: new Map(), byStop: new Map() }; trips.set(tripId, entry); }
@@ -155,9 +160,11 @@ export async function getStaticSchedule(env, marketId, staticUrl, wantedTripIds,
       if (obj) {
         const sched = deserializeSchedule(await obj.text());
         const age = Date.now() - Date.parse(sched.builtAt || 0);
-        // Reuse while fresh, or while it still covers most wanted trips.
+        // Reuse while fresh. A stale cache may serve one extra day while
+        // coverage stays high, but never past two days: timetable changes
+        // would silently corrupt derived delays after that point.
         const covered = [...wantedTripIds].filter((t) => sched.trips.has(t)).length;
-        if (age < CACHE_TTL_MS || covered >= wantedTripIds.size * 0.8) return sched;
+        if (age < CACHE_TTL_MS || (age < 2 * CACHE_TTL_MS && covered >= wantedTripIds.size * 0.8)) return sched;
       }
     } catch {
       // fall through to rebuild
@@ -195,12 +202,18 @@ function tzOffsetMs(tz, utcMs) {
 }
 
 // Epoch seconds of local midnight on a YYYYMMDD service date in tz.
+// The offset must hold at local midnight itself, not at UTC midnight:
+// on a DST transition day the two differ by an hour in zones ahead of
+// UTC. Two refinement passes converge on the local-midnight offset.
 export function serviceDayStartEpoch(tz, yyyymmdd) {
   const y = Number(yyyymmdd.slice(0, 4));
   const m = Number(yyyymmdd.slice(4, 6));
   const d = Number(yyyymmdd.slice(6, 8));
   const utcMidnight = Date.UTC(y, m - 1, d);
-  return Math.floor((utcMidnight - tzOffsetMs(tz, utcMidnight)) / 1000);
+  let epoch = utcMidnight - tzOffsetMs(tz, utcMidnight);
+  epoch = utcMidnight - tzOffsetMs(tz, epoch);
+  epoch = utcMidnight - tzOffsetMs(tz, epoch);
+  return Math.floor(epoch / 1000);
 }
 
 // YYYYMMDD of an epoch instant in tz (fallback service date).
@@ -241,7 +254,8 @@ export function applyDerivedDelays(trips, schedule, feedTimestamp) {
       delays.sort((a, b) => a - b);
       const mid = Math.floor(delays.length / 2);
       const median = delays.length % 2 ? delays[mid] : (delays[mid - 1] + delays[mid]) / 2;
-      trip.delay_seconds = Math.trunc(median);
+      // Round half to even like the feed delay path, not truncation.
+      trip.delay_seconds = pyRound(median, 0) + 0;
       trip.delay_derived = true;
     }
   }

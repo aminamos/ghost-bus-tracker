@@ -1176,8 +1176,8 @@ export const CITY_FEED_URLS = {
     tu: "https://data.texas.gov/download/rmk2-acnw/application%2Foctet-stream",
   },
   "phoenix": {
-    vp: "https://app.mecatran.com/utw/ws/gtfsfeed/vehicles/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
-    tu: "https://app.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro?apiKey=4f22263f69671d7f49726c3011333e527368211f",
+    vp: "https://app.mecatran.com/utw/ws/gtfsfeed/vehicles/valleymetro",
+    tu: "https://app.mecatran.com/utw/ws/gtfsfeed/realtime/valleymetro",
   },
   "pittsburgh": {
     vp: "https://truetime.portauthority.org/gtfsrt-bus/vehicles",
@@ -1492,7 +1492,9 @@ export function getAllCitiesData(liveByCity = {}) {
       entry.ingested = true;
     }
     if (live.history) {
-      entry.history = live.history;
+      // The dashboard embeds every market history in one HTML page, so
+      // cap the embedded copy. /api/history fetches the full series.
+      entry.history = live.history.slice(-500);
       entry.ingested = true;
     }
     entry.live = !!live.live;

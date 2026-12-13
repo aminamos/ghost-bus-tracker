@@ -10,7 +10,10 @@
 
 import { CITY_FEED_URLS } from "./cities_data.js";
 import { getStaticSchedule, applyDerivedDelays } from "./static_schedule.js";
+import { pyRound } from "./report.js";
 import gtfsBindings from "gtfs-realtime-bindings";
+
+export { pyRound };
 
 const FeedMessage = gtfsBindings.transit_realtime.FeedMessage;
 
@@ -41,7 +44,7 @@ export const SCAN_PRESETS = [
   { id: "atlanta", name: "MARTA", agency: "Metropolitan Atlanta Rapid Transit Authority", city: "Atlanta, GA", region: "Metro Atlanta (Fulton, DeKalb, Clayton Counties), Georgia", state: "Georgia", country: "USA", requiresKey: false, staticUrl: "https://www.itsmarta.com/google_transit_feed/google_transit.zip" },
   { id: "toronto", name: "TTC", agency: "Toronto Transit Commission", city: "Toronto, ON", region: "Greater Toronto Area, Ontario", state: "Ontario", country: "Canada", requiresKey: false },
   { id: "austin", name: "CapMetro", agency: "Capital Metropolitan Transportation Authority", city: "Austin, TX", region: "Austin–Round Rock Metropolitan Area, Texas", state: "Texas", country: "USA", requiresKey: false, staticUrl: "https://data.texas.gov/download/r4v4-vz24/application/zip" },
-  { id: "phoenix", name: "Valley Metro", agency: "Valley Metro", city: "Phoenix, AZ", region: "Phoenix–Mesa Metropolitan Area, Arizona", state: "Arizona", country: "USA", requiresKey: false },
+  { id: "phoenix", name: "Valley Metro", agency: "Valley Metro", city: "Phoenix, AZ", region: "Phoenix–Mesa Metropolitan Area, Arizona", state: "Arizona", country: "USA", requiresKey: true, keyEnvVar: "PHOENIX_API_KEY", keyParam: "apiKey" },
   { id: "pittsburgh", name: "PRT", agency: "Pittsburgh Regional Transit", city: "Pittsburgh, PA", region: "Pittsburgh Metropolitan Area, Pennsylvania", state: "Pennsylvania", country: "USA", requiresKey: false },
   { id: "edmonton", name: "ETS", agency: "Edmonton Transit Service", city: "Edmonton, AB", region: "Edmonton Metropolitan Region, Alberta", state: "Alberta", country: "Canada", requiresKey: false },
   { id: "halifax", name: "Halifax Transit", agency: "Halifax Transit", city: "Halifax, NS", region: "Halifax Regional Municipality, Nova Scotia", state: "Nova Scotia", country: "Canada", requiresKey: false, staticUrl: "http://gtfs.halifax.ca/static/google_transit.zip" },
@@ -80,16 +83,10 @@ export function getScanPreset(id) {
 // Numeric helpers matching Python semantics (statistics + round)
 // ---------------------------------------------------------------------------
 
-// Python round(): round-half-to-even on the binary value.
-export function pyRound(value, digits) {
-  const factor = 10 ** digits;
-  const n = value * factor;
-  const floor = Math.floor(n);
-  const diff = n - floor;
-  if (diff < 0.5) return floor / factor;
-  if (diff > 0.5) return (floor + 1) / factor;
-  return (floor % 2 === 0 ? floor : floor + 1) / factor;
-}
+// Python round(): half-to-even on the exact binary value. The single
+// implementation lives in report.js and is re-exported above. A naive
+// multiply-then-round copy here diverged from Python on values such as
+// 2.675 (2.68 here, 2.67 in Python).
 
 export function pyMean(values) {
   return values.reduce((a, b) => a + b, 0) / values.length;
@@ -141,6 +138,8 @@ const SCHEDULE_RELATIONSHIP = {
   3: "CANCELED",
   5: "REPLACEMENT",
   6: "DUPLICATED",
+  7: "DELETED",
+  8: "NEW",
 };
 
 export function parseVehiclePositions(rawBytes) {
@@ -168,8 +167,8 @@ export function parseVehiclePositions(rawBytes) {
       route_id: trip != null && trip.routeId ? trip.routeId : null,
       direction_id: trip != null && has(trip, "directionId") ? toNum(trip.directionId) : null,
       // Missing GPS is unknown (None), never (0.0, 0.0) off Ghana.
-      latitude: pos != null ? pos.latitude : null,
-      longitude: pos != null ? pos.longitude : null,
+      latitude: pos != null && has(pos, "latitude") ? pos.latitude : null,
+      longitude: pos != null && has(pos, "longitude") ? pos.longitude : null,
       bearing: pos != null && has(pos, "bearing") ? pos.bearing : null,
       speed: pos != null && has(pos, "speed") ? pos.speed : null,
       timestamp: has(v, "timestamp") ? toNum(v.timestamp) : null,
@@ -190,7 +189,7 @@ export function parseTripUpdates(rawBytes) {
     // pollute the trip namespace used by ghost correlation.
     if (desc == null || !desc.tripId) continue;
     const relInt = has(desc, "scheduleRelationship") ? desc.scheduleRelationship : 0;
-    const relName = SCHEDULE_RELATIONSHIP[relInt] || "SCHEDULED";
+    const relName = SCHEDULE_RELATIONSHIP[relInt] || "UNKNOWN";
     const vehicleId = tu.vehicle != null && tu.vehicle.id ? String(tu.vehicle.id) : null;
     const delays = [];
     const stopUpdates = tu.stopTimeUpdate || [];
@@ -218,7 +217,8 @@ export function parseTripUpdates(rawBytes) {
         }
       }
     }
-    const isCanceled = relName === "CANCELED";
+    // DELETED trips no longer run, so they share the canceled bucket.
+    const isCanceled = relName === "CANCELED" || relName === "DELETED";
     trips.push({
       trip_id: String(desc.tripId),
       route_id: desc.routeId ? String(desc.routeId) : "UNKNOWN",
@@ -362,7 +362,8 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
 
   const annotated = identifyGhostTrips(trips, vehicles);
   const totalScheduled = annotated.length;
-  const totalVehicles = vehicles.length;
+  // Fleet size counts unique buses, matching src/analyzer.py.
+  const totalVehicles = new Set(vehicles.map((v) => v.vehicle_id).filter((v) => v)).size;
   const ghostTrips = annotated.filter((t) => t.is_ghost);
   const totalGhosts = ghostTrips.length;
 
@@ -430,8 +431,9 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
     }
   }
 
-  const meanDelay = validDelays.length > 0 ? pyRound(pyMean(validDelays), 1) : 0.0;
-  const medianDelay = validDelays.length > 0 ? pyRound(pyMedian(validDelays), 1) : 0.0;
+  // No samples means unknown (null), so reports show N/A, not 0.0.
+  const meanDelay = validDelays.length > 0 ? pyRound(pyMean(validDelays), 1) : null;
+  const medianDelay = validDelays.length > 0 ? pyRound(pyMedian(validDelays), 1) : null;
 
   const totalDelayTracked = breakdown.early + breakdown.on_time + breakdown.minor_delay + breakdown.severe_delay;
   const overallOnTimePct = totalDelayTracked > 0 ? pyRound((breakdown.on_time / totalDelayTracked) * 100, 2) : 0.0;
@@ -441,8 +443,8 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
     const tot = stats.total_trips;
     const gRate = tot > 0 ? pyRound((stats.ghost_trips / tot) * 100, 2) : 0.0;
     const dList = stats.delays;
-    const avgD = dList.length > 0 ? pyRound(pyMean(dList), 1) : 0.0;
-    const maxD = dList.length > 0 ? Math.max(...dList) : 0;
+    const avgD = dList.length > 0 ? pyRound(pyMean(dList), 1) : null;
+    const maxD = dList.length > 0 ? Math.max(...dList) : null;
     const delayReported = stats.on_time_trips + stats.delayed_trips + stats.early_trips;
     const otRate = delayReported > 0 ? pyRound((stats.on_time_trips / delayReported) * 100, 2) : 0.0;
     routeMetrics.push({
@@ -466,7 +468,7 @@ export function analyzeReliability(vehicles, trips, labels, options = {}) {
     .sort((a, b) => (b.ghost_rate_pct - a.ghost_rate_pct) || (b.ghost_trips - a.ghost_trips))
     .slice(0, 10);
   const mostDelayed = routeMetrics
-    .filter((r) => r.avg_delay_sec > 0)
+    .filter((r) => r.avg_delay_sec != null)
     .sort((a, b) => b.avg_delay_sec - a.avg_delay_sec)
     .slice(0, 10);
 
@@ -589,13 +591,19 @@ export async function scanMarket(preset, env = {}) {
   }
 }
 
-// Scan every market (or a subset). Markets run concurrently; one market's
-// failure never blocks the others.
+// Scan every market (or a subset). Markets run in small batches so one
+// scheduled tick never holds 43 feeds and static schedules in memory at
+// once; one market's failure never blocks the others.
+const SCAN_CONCURRENCY = 8;
 export async function scanAllMarkets(env = {}, onlyIds = null) {
   const presets = onlyIds
     ? SCAN_PRESETS.filter((p) => onlyIds.includes(p.id))
     : SCAN_PRESETS;
-  const results = await Promise.all(presets.map((p) => scanMarket(p, env)));
+  const results = [];
+  for (let i = 0; i < presets.length; i += SCAN_CONCURRENCY) {
+    const batch = presets.slice(i, i + SCAN_CONCURRENCY);
+    results.push(...(await Promise.all(batch.map((p) => scanMarket(p, env)))));
+  }
   return results;
 }
 

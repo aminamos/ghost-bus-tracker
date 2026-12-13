@@ -7,6 +7,7 @@ import os
 import sys
 from pathlib import Path
 from typing import Optional
+from urllib.parse import quote
 
 from src import __version__, config
 from src.analyzer import ReliabilityAnalyzer
@@ -108,10 +109,11 @@ def run_scan(args: argparse.Namespace) -> int:
 
                 if api_key:
                     if preset.get("key_param"):
+                        encoded_key = quote(api_key, safe="")
                         sep = "&" if "?" in vp_src else "?"
-                        vp_src = f"{vp_src}{sep}{preset['key_param']}={api_key}"
+                        vp_src = f"{vp_src}{sep}{preset['key_param']}={encoded_key}"
                         sep = "&" if "?" in tu_src else "?"
-                        tu_src = f"{tu_src}{sep}{preset['key_param']}={api_key}"
+                        tu_src = f"{tu_src}{sep}{preset['key_param']}={encoded_key}"
                     elif preset.get("key_header"):
                         fetcher.session.headers.update({preset["key_header"]: api_key})
                 else:
@@ -165,7 +167,10 @@ def run_scan(args: argparse.Namespace) -> int:
             history = None
 
         if args.report or args.save:
-            if used_fallback:
+            if used_fallback and args.save:
+                # A save request also refreshes the committed dashboard, so
+                # fallback sample data must not overwrite it. A report-only
+                # request still renders, labeled as sample in the output.
                 logger.warning("Skipping report write: snapshot is sample fallback data")
             else:
                 saved_report = reporter.write_markdown_report(snapshot, history)
@@ -195,12 +200,18 @@ def run_report(args: argparse.Namespace) -> int:
     if not input_path.is_file():
         logger.warning(f"Snapshot not found at {input_path}. Running quick scan first...")
         scan_args = argparse.Namespace(
+            preset=None,
+            live=False,
             sample=False,
             mock=False,
+            api_key=None,
             vp_feed=None,
             tu_feed=None,
             agency=None,
-            save=True,
+            city=None,
+            transit_system=None,
+            region=None,
+            save=False,
             report=True,
             quiet=True,
             fallback_sample=True,
@@ -386,6 +397,7 @@ def build_parser() -> argparse.ArgumentParser:
     # scan-all subcommand
     all_p = subparsers.add_parser("scan-all", help="Scan all city presets, writing per-city snapshots")
     all_p.add_argument("--presets", type=str, help="Comma-separated preset ids (default: all)")
+    all_p.add_argument("--api-key", type=str, help="API key for feeds that require authentication (shared across keyed presets)")
     all_p.add_argument("--fallback-sample", dest="fallback_sample", action="store_true", help="Fallback to sample feed if network fails")
     all_p.add_argument("--no-fallback-sample", dest="fallback_sample", action="store_false", help="Disable fallback to sample feed")
     all_p.set_defaults(fallback_sample=False)

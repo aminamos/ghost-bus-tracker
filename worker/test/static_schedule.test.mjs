@@ -4,7 +4,9 @@ import { zipSync, strToU8 } from "fflate";
 import {
   buildScheduleFromZip,
   applyDerivedDelays,
+  getStaticSchedule,
   serviceDayStartEpoch,
+  serviceDateInTz,
 } from "../src/static_schedule.js";
 
 function makeZip() {
@@ -75,6 +77,32 @@ test("derived delay: median of RT time minus scheduled, service-date anchored", 
   assert.equal(trips[2].delay_seconds, 42);
 });
 
+test("empty departure_time falls back to arrival_time", () => {
+  const zip = zipSync({
+    "agency.txt": strToU8("agency_id,agency_name,agency_url,agency_timezone\nA,Test,http://x,America/New_York\n"),
+    "stop_times.txt": strToU8(
+      "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n" +
+      "T1,08:00:00,,S1,1\n",
+    ),
+  });
+  const { trips } = buildScheduleFromZip(zip, new Set(["T1"]));
+  assert.equal(trips.get("T1").bySeq.get(1), 28800);
+});
+
+test("service day start uses the offset at local midnight on DST days", () => {
+  // 2026-04-05 is the Sydney fall-back day: local midnight is still
+  // AEDT (UTC+11), so midnight is 2026-04-04T13:00Z, not 14:00Z.
+  assert.equal(
+    serviceDayStartEpoch("Australia/Sydney", "20260405"),
+    Date.UTC(2026, 3, 4, 13, 0, 0) / 1000,
+  );
+  // 2026-11-01 is the US fall-back day: local midnight is EDT (UTC-4).
+  assert.equal(
+    serviceDayStartEpoch("America/New_York", "20261101"),
+    Date.UTC(2026, 10, 1, 4, 0, 0) / 1000,
+  );
+});
+
 test("derived delay joins by stop_id when sequence misses, ignores absurd values", () => {
   const { tz, trips: sched } = buildScheduleFromZip(makeZip(), new Set(["T1"]));
   const epoch0 = serviceDayStartEpoch(tz, "20261022");
@@ -87,4 +115,61 @@ test("derived delay joins by stop_id when sequence misses, ignores absurd values
   }];
   applyDerivedDelays(trips, { tz, trips: sched }, null);
   assert.equal(trips[0].delay_seconds, 600);
+});
+
+test("serviceDateInTz resolves the local calendar date at day edges", () => {
+  assert.equal(serviceDateInTz("America/New_York", Date.UTC(2026, 9, 22, 4, 0, 0) / 1000), "20261022");
+  assert.equal(serviceDateInTz("America/New_York", Date.UTC(2026, 9, 22, 3, 0, 0) / 1000), "20261021");
+  assert.equal(serviceDateInTz("Australia/Sydney", Date.UTC(2026, 3, 4, 13, 0, 0) / 1000), "20260405");
+});
+
+test("derived delay falls back to the feed timestamp service date", () => {
+  const { tz, trips: sched } = buildScheduleFromZip(makeZip(), new Set(["T1"]));
+  const epoch0 = serviceDayStartEpoch(tz, "20261022");
+  const trips = [{
+    trip_id: "T1", start_date: null, delay_seconds: null,
+    rt_times: [{ seq: 1, stop_id: "S1", time: epoch0 + 28800 + 120 }],
+  }];
+  applyDerivedDelays(trips, { tz, trips: sched }, epoch0 + 28800);
+  assert.equal(trips[0].delay_seconds, 120);
+});
+
+test("getStaticSchedule serves a fresh cache without fetching", async () => {
+  const cached = JSON.stringify({
+    tz: "America/New_York",
+    built_at: new Date().toISOString(),
+    trips: { T1: [[[1, 28800]], [["S1", 28800]]] },
+  });
+  const env = {
+    SNAPSHOT_BUCKET: {
+      get: async () => ({ text: async () => cached }),
+      put: async () => {},
+    },
+  };
+  const fetchImpl = async () => { throw new Error("must not fetch"); };
+  const sched = await getStaticSchedule(env, "x", "https://example.test/gtfs.zip", new Set(["T1"]), fetchImpl);
+  assert.equal(sched.trips.get("T1").bySeq.get(1), 28800);
+});
+
+test("getStaticSchedule rebuilds a cache older than two days", async () => {
+  const stale = JSON.stringify({
+    tz: "America/New_York",
+    built_at: new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString(),
+    trips: { T1: [[[1, 28800]], [["S1", 28800]]] },
+  });
+  const puts = [];
+  const env = {
+    SNAPSHOT_BUCKET: {
+      get: async () => ({ text: async () => stale }),
+      put: async (key) => { puts.push(key); },
+    },
+  };
+  const zip = makeZip();
+  const fetchImpl = async () => ({
+    ok: true,
+    arrayBuffer: async () => zip.buffer.slice(zip.byteOffset, zip.byteOffset + zip.byteLength),
+  });
+  const sched = await getStaticSchedule(env, "x", "https://example.test/gtfs.zip", new Set(["T1"]), fetchImpl);
+  assert.equal(sched.trips.get("T1").bySeq.get(2), 29400);
+  assert.equal(puts.length, 1);
 });

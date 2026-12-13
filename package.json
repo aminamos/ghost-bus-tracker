@@ -8,6 +8,10 @@
     "dev": "wrangler dev",
     "dry-run": "wrangler deploy --dry-run"
   },
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "gtfs-realtime-bindings": "^2.2.0"
+  },
   "devDependencies": {
     "wrangler": "^4.135.0"
   },

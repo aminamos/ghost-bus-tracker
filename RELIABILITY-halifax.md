@@ -49,7 +49,7 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| *All active tracked routes currently operating within nominal bounds* | - | - | - | - |
+| *No routes reported delay data in current snapshot* | - | - | - | - |
 
 ---
 

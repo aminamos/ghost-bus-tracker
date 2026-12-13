@@ -53,7 +53,6 @@ export function pyJsonStringify(value, ensureAscii, key = null, depth = 0) {
   return "{\n" + items.join(",\n") + "\n" + pad + "}";
 }
 
-export const HISTORY_CAP = 500;
 export const DEFAULT_REPO = "aminamos/ghost-bus-tracker";
 export const DEFAULT_BRANCH = "main";
 
@@ -73,7 +72,8 @@ export function buildArchiveFiles(markets) {
   for (const { id, latest, history } of markets) {
     if (!latest) continue;
     const snapshot = stripDecorations(latest);
-    const capped = (history || []).slice(-HISTORY_CAP);
+    // Keep the full history, matching the Python default (unbounded).
+    const capped = history || [];
     const latestJson = pyJsonStringify(snapshot, false);
     const historyJson = pyJsonStringify(capped, true);
     const report = generateMarkdown(snapshot, capped);

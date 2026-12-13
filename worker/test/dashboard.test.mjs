@@ -102,3 +102,59 @@ test("switchCity activates the clicked market chip and retitles the page", () =>
   // switchCity throws on getElementById('footerAgencyLink').
   assert.match(el("footerText").innerHTML, /id="footerAgencyLink"/);
 });
+
+function fakeLatest(overrides = {}) {
+  return {
+    agency: "Test Transit", city: "Test City", transit_system: "Test System",
+    region: "Test Region", scan_time: "2026-01-01T00:00:00+00:00",
+    ghost_bus_rate_pct: 1.0, overall_on_time_pct: 50.0,
+    total_scheduled_trips: 10, total_tracked_vehicles: 5, total_ghost_trips: 1,
+    mean_delay_sec: -120.0, median_delay_sec: 0.0,
+    delay_distribution: { early: 1, on_time: 1, minor_delay: 0, severe_delay: 0, ghost: 1, canceled: 7 },
+    worst_routes_by_ghost: [{
+      route_id: "1", route_name: "Route 1", total_trips: 2, tracked_vehicles: 1,
+      ghost_trips: 1, ghost_rate_pct: 50.0, on_time_pct: 10.0, avg_delay_sec: -90.0,
+    }],
+    sample_ghost_trips: [], coverage_details: {},
+    ...overrides,
+  };
+}
+
+test("server render signs negative delays and shows the canceled segment", () => {
+  const html = renderHtml("twin-cities", {
+    "twin-cities": { latest: fakeLatest(), history: [], icon: "B", website: "https://x" },
+  }, true);
+  assert.ok(html.includes("-2.0m"), "negative mean delay keeps its minus sign");
+  assert.ok(!html.includes("+-2.0m"), "no doubled sign");
+  assert.ok(html.includes("-1.5m"), "negative route delay keeps its minus sign");
+  assert.ok(html.includes('id="segCanceled"'), "canceled segment rendered");
+  assert.ok(html.includes('id="legCanceled"'), "canceled legend rendered");
+});
+
+test("switchCity updates the canceled segment width and legend text", () => {
+  const script = extractScript(renderPage());
+  const citiesData = JSON.parse(
+    script.match(/const CITIES_DATA = (\{.*?\});\n/s)[1].replace(/\\u003c/g, "<"),
+  );
+  const { document, window, el } = makeDom(citiesData);
+  const ctx = vm.createContext({
+    document, window,
+    localStorage: { setItem() {}, getItem: () => null },
+    URL, console,
+  });
+  vm.runInContext(script, ctx);
+  ctx.switchCity("twin-cities");
+  const latest = citiesData["twin-cities"].latest;
+  const d = latest.delay_distribution || {};
+  const total = latest.total_scheduled_trips || 1;
+  const expectedWidth = `${(((d.canceled || 0) / total) * 100).toFixed(1)}%`;
+  assert.equal(el("segCanceled").style.width, expectedWidth);
+  assert.ok(el("legCanceled").textContent.startsWith(`${d.canceled || 0} (`));
+});
+
+test("server render shows N/A when no delay data exists", () => {
+  const html = renderHtml("twin-cities", {
+    "twin-cities": { latest: fakeLatest({ mean_delay_sec: null, median_delay_sec: null }), history: [], icon: "B", website: "https://x" },
+  }, true);
+  assert.ok(html.includes('id="kpiMeanDelay">N/A<'), "mean delay KPI shows N/A");
+});

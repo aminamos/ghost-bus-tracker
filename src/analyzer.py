@@ -213,7 +213,9 @@ class ReliabilityAnalyzer:
         annotated_trips = self.identify_ghost_trips(trips, vehicles)
 
         total_scheduled_trips = len(annotated_trips)
-        total_tracked_vehicles = len(vehicles)
+        # Fleet size counts unique buses. Duplicate position entities for
+        # one vehicle must not inflate the count.
+        total_tracked_vehicles = len({v.vehicle_id for v in vehicles if v.vehicle_id})
         ghost_trips = [t for t in annotated_trips if t.is_ghost]
         total_ghosts = len(ghost_trips)
 
@@ -304,13 +306,14 @@ class ReliabilityAnalyzer:
                         breakdown.severe_delay += 1
                         rm["delayed_trips"] += 1
 
-        # Mean and median delays
+        # Mean and median delays. No samples means unknown (None), so
+        # reports can show N/A instead of a perfect-looking 0.0.
         if valid_delays:
             mean_delay = round(statistics.mean(valid_delays), 1)
             median_delay = round(statistics.median(valid_delays), 1)
         else:
-            mean_delay = 0.0
-            median_delay = 0.0
+            mean_delay = None
+            median_delay = None
 
         # Overall on-time % of tracked vehicles with delay info
         total_delay_tracked = breakdown.early + breakdown.on_time + breakdown.minor_delay + breakdown.severe_delay
@@ -328,8 +331,8 @@ class ReliabilityAnalyzer:
             g_rate = round((ghosts / tot) * 100, 2) if tot > 0 else 0.0
             
             d_list = stats["delays"]
-            avg_d = round(statistics.mean(d_list), 1) if d_list else 0.0
-            max_d = max(d_list) if d_list else 0
+            avg_d = round(statistics.mean(d_list), 1) if d_list else None
+            max_d = max(d_list) if d_list else None
             
             # Same denominator as the global rate: early departures are not
             # on time, so they count against the route like everywhere else.
@@ -364,9 +367,10 @@ class ReliabilityAnalyzer:
             reverse=True,
         )[:10]
 
-        # Most delayed routes
+        # Most delayed routes: every route with delay data qualifies, so an
+        # all-early fleet still produces a table instead of an empty one.
         most_delayed = sorted(
-            [r for r in route_metrics if r.avg_delay_sec > 0],
+            [r for r in route_metrics if r.avg_delay_sec is not None],
             key=lambda x: x.avg_delay_sec,
             reverse=True,
         )[:10]

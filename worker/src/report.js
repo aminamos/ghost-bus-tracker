@@ -44,16 +44,19 @@ export function pyFloatStr(value) {
 }
 
 function fmtDelayFloat(sec) {
+  if (sec == null) return "N/A";
   const sign = sec >= 0 ? "+" : "-";
   return `${sign}${pyFloatStr(Math.abs(sec))}s`;
 }
 
 function fmtDelayInt(sec) {
+  if (sec == null) return "N/A";
   const sign = sec >= 0 ? "+" : "-";
   return `${sign}${Math.abs(sec)}s`;
 }
 
 function fmtDelayMin(sec) {
+  if (sec == null) return "N/A";
   const sign = sec >= 0 ? "+" : "-";
   return `${sign}${pyFloatStr(pyRound(Math.abs(sec) / 60.0, 1))} min`;
 }
@@ -157,7 +160,7 @@ export function generateMarkdown(snapshot, history = null) {
       );
     }
   } else {
-    md.push("| *All active tracked routes currently operating within nominal bounds* | - | - | - | - |");
+    md.push("| *No routes reported delay data in current snapshot* | - | - | - | - |");
   }
 
   md.push(
@@ -216,9 +219,9 @@ export function generateMarkdown(snapshot, history = null) {
       "| :--- | :---: | :---: | :---: | :---: | :---: |",
     );
     for (const h of [...history.slice(-8)].reverse()) {
-      const tStr = String(h.scan_time).slice(0, 19).replace("T", " ");
+      const tStr = String(h.scan_time ?? "").slice(0, 19).replace("T", " ");
       md.push(
-        `| \`${tStr}\` | \`${pyFloatStr(h.ghost_bus_rate_pct)}%\` | \`${pyFloatStr(h.overall_on_time_pct)}%\` | ${h.total_scheduled_trips} | ${h.total_tracked_vehicles} | \`${fmtDelayFloat(h.mean_delay_sec)}\` |`,
+        `| \`${tStr}\` | \`${pyFloatStr(h.ghost_bus_rate_pct ?? 0)}%\` | \`${pyFloatStr(h.overall_on_time_pct ?? 0)}%\` | ${h.total_scheduled_trips ?? 0} | ${h.total_tracked_vehicles ?? 0} | \`${fmtDelayFloat(h.mean_delay_sec)}\` |`,
       );
     }
   }

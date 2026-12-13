@@ -12,6 +12,8 @@ class ScheduleRelationship(str, Enum):
     CANCELED = "CANCELED"
     REPLACEMENT = "REPLACEMENT"
     DUPLICATED = "DUPLICATED"
+    DELETED = "DELETED"
+    NEW = "NEW"
 
 
 class VehicleSnapshot(BaseModel):
@@ -61,8 +63,8 @@ class RouteReliability(BaseModel):
     delayed_trips: int = 0
     ghost_rate_pct: float = 0.0
     on_time_pct: float = 0.0
-    avg_delay_sec: float = 0.0
-    max_delay_sec: int = 0
+    avg_delay_sec: Optional[float] = None
+    max_delay_sec: Optional[int] = None
 
 
 class HeadwayMetric(BaseModel):
@@ -93,8 +95,8 @@ class ReliabilitySnapshot(BaseModel):
     vehicle_tracking_rate_pct: float = 0.0
     overall_on_time_pct: float = 0.0
     delay_distribution: DelayCategoryBreakdown = Field(default_factory=DelayCategoryBreakdown)
-    mean_delay_sec: float = 0.0
-    median_delay_sec: float = 0.0
+    mean_delay_sec: Optional[float] = None
+    median_delay_sec: Optional[float] = None
     worst_routes_by_ghost: List[RouteReliability] = Field(default_factory=list)
     most_delayed_routes: List[RouteReliability] = Field(default_factory=list)
     route_metrics: List[RouteReliability] = Field(default_factory=list)

@@ -106,11 +106,15 @@ class ReportGenerator:
         system_val = getattr(snapshot, "transit_system", None) or agency_val
         region_val = getattr(snapshot, "region", None) or "Twin Cities Metropolitan Area, Minnesota"
 
-        def fmt_delay(sec: float) -> str:
+        def fmt_delay(sec) -> str:
+            if sec is None:
+                return "N/A"
             sign = "+" if sec >= 0 else "-"
             return f"{sign}{abs(sec)}s"
 
-        def fmt_delay_min(sec: float) -> str:
+        def fmt_delay_min(sec) -> str:
+            if sec is None:
+                return "N/A"
             sign = "+" if sec >= 0 else "-"
             return f"{sign}{round(abs(sec) / 60.0, 1)} min"
 
@@ -165,7 +169,7 @@ class ReportGenerator:
 
         if snapshot.worst_routes_by_ghost:
             for r in snapshot.worst_routes_by_ghost:
-                avg_m = fmt_delay_min(r.avg_delay_sec) if r.avg_delay_sec > 0 else fmt_delay(r.avg_delay_sec)
+                avg_m = fmt_delay_min(r.avg_delay_sec) if (r.avg_delay_sec or 0) > 0 else fmt_delay(r.avg_delay_sec)
                 md.append(
                     f"| **{r.route_name or r.route_id}** | {r.total_trips} | {r.tracked_vehicles} | {r.ghost_trips} | **`{r.ghost_rate_pct}%`** | `{r.on_time_pct}%` | `{avg_m}` |"
                 )
@@ -190,7 +194,7 @@ class ReportGenerator:
                     f"| **{r.route_name or r.route_id}** | `{avg_m}` | `{max_m}` | {r.tracked_vehicles} | `{r.on_time_pct}%` |"
                 )
         else:
-            md.append("| *All active tracked routes currently operating within nominal bounds* | - | - | - | - |")
+            md.append("| *No routes reported delay data in current snapshot* | - | - | - | - |")
 
         md.extend([
             "",
@@ -242,11 +246,13 @@ class ReportGenerator:
                 "| Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |",
                 "| :--- | :---: | :---: | :---: | :---: | :---: |",
             ])
-            # Display last 8 records in reverse chronological order
+            # Display last 8 records in reverse chronological order.
+            # Legacy rows may lack newer keys or hold nulls; render those
+            # cells as 0/N/A instead of crashing the whole report.
             for h in reversed(history[-8:]):
-                t_str = h["scan_time"][:19].replace("T", " ")
+                t_str = str(h.get("scan_time", ""))[:19].replace("T", " ")
                 md.append(
-                    f"| `{t_str}` | `{h['ghost_bus_rate_pct']}%` | `{h['overall_on_time_pct']}%` | {h['total_scheduled_trips']} | {h['total_tracked_vehicles']} | `{fmt_delay(h['mean_delay_sec'])}` |"
+                    f"| `{t_str}` | `{h.get('ghost_bus_rate_pct', 0)}%` | `{h.get('overall_on_time_pct', 0)}%` | {h.get('total_scheduled_trips', 0)} | {h.get('total_tracked_vehicles', 0)} | `{fmt_delay(h.get('mean_delay_sec'))}` |"
                 )
 
         md.extend([
@@ -286,8 +292,11 @@ class ReportGenerator:
         city_val = getattr(snapshot, "city", None) or "Minneapolis–Saint Paul, MN"
         system_val = getattr(snapshot, "transit_system", None) or "Metro Transit"
         mean_sec = snapshot.mean_delay_sec
-        mean_sign = "+" if mean_sec >= 0 else "-"
-        mean_str = f"{mean_sign}{abs(mean_sec)}s ({mean_sign}{round(abs(mean_sec) / 60.0, 1)}m)"
+        if mean_sec is None:
+            mean_str = "N/A"
+        else:
+            mean_sign = "+" if mean_sec >= 0 else "-"
+            mean_str = f"{mean_sign}{abs(mean_sec)}s ({mean_sign}{round(abs(mean_sec) / 60.0, 1)}m)"
         source_str = "SAMPLE (offline bundle)" if snapshot.source == "sample" else "LIVE GTFS-RT feed"
         lines = [
             "=" * 60,
@@ -315,9 +324,13 @@ class ReportGenerator:
         if snapshot.worst_routes_by_ghost:
             lines.append(" Top Worst Routes by Ghost Rate:")
             for r in snapshot.worst_routes_by_ghost[:5]:
-                r_sign = "+" if r.avg_delay_sec >= 0 else "-"
+                if r.avg_delay_sec is None:
+                    avg_str = "N/A"
+                else:
+                    r_sign = "+" if r.avg_delay_sec >= 0 else "-"
+                    avg_str = f"{r_sign}{abs(r.avg_delay_sec)}s"
                 lines.append(
-                    f"   Route {r.route_id:5s} | Ghost Rate: {r.ghost_rate_pct:5.1f}% ({r.ghost_trips}/{r.total_trips} trips) | Avg Delay: {r_sign}{abs(r.avg_delay_sec)}s"
+                    f"   Route {r.route_id:5s} | Ghost Rate: {r.ghost_rate_pct:5.1f}% ({r.ghost_trips}/{r.total_trips} trips) | Avg Delay: {avg_str}"
                 )
             lines.append("=" * 60)
         return "\n".join(lines)
