@@ -1505,7 +1505,7 @@ export default {
       // D1 history, written by the scheduled scan), falling back to the
       // frozen GitHub archive, then the bundle. Twin Cities additionally
       // falls back to the legacy root files. This assembly reads storage
-      // for all 79 markets, so it runs lazily: only the dashboard and the
+      // for all 108 markets, so it runs lazily: only the dashboard and the
       // latest/history/summary APIs need it. Catalog and proxy endpoints
       // skip it entirely.
       let allCitiesCtx = null;
