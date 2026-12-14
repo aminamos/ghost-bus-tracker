@@ -1,0 +1,62 @@
+{
+  "scan_time": "2026-12-14T07:01:36.784000+00:00",
+  "feed_timestamp": 1797231696,
+  "agency": "Greater Portland Metro Bus",
+  "city": "Portland, ME",
+  "transit_system": "Greater Portland Metro",
+  "region": "Greater Portland Metropolitan Area, Maine",
+  "state": "Maine",
+  "country": "USA",
+  "source": "live",
+  "total_scheduled_trips": 2,
+  "total_tracked_vehicles": 2,
+  "total_ghost_trips": 0,
+  "ghost_bus_rate_pct": null,
+  "vehicle_tracking_rate_pct": null,
+  "overall_on_time_pct": null,
+  "delay_distribution": {
+    "early": 0,
+    "on_time": 0,
+    "minor_delay": 0,
+    "severe_delay": 0,
+    "ghost": 0,
+    "canceled": 0
+  },
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
+  "worst_routes_by_ghost": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
+  "most_delayed_routes": [],
+  "route_metrics": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
+  "sample_ghost_trips": [],
+  "headway_metrics": []
+}

@@ -1,0 +1,151 @@
+{
+  "scan_time": "2026-12-14T07:01:35.685000+00:00",
+  "feed_timestamp": 1797231648,
+  "agency": "Community Transit",
+  "city": "Snohomish County, WA",
+  "transit_system": "Community Transit",
+  "region": "Snohomish County, Washington",
+  "state": "Washington",
+  "country": "USA",
+  "source": "live",
+  "total_scheduled_trips": 9,
+  "total_tracked_vehicles": 5,
+  "total_ghost_trips": 4,
+  "ghost_bus_rate_pct": 44.44,
+  "vehicle_tracking_rate_pct": 55.56,
+  "overall_on_time_pct": null,
+  "delay_distribution": {
+    "early": 0,
+    "on_time": 0,
+    "minor_delay": 0,
+    "severe_delay": 0,
+    "ghost": 4,
+    "canceled": 0
+  },
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
+  "worst_routes_by_ghost": [
+    {
+      "route_id": "512",
+      "route_name": "Route 512",
+      "total_trips": 4,
+      "tracked_vehicles": 0,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "103",
+      "route_name": "Route 103",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "701",
+      "route_name": "Route 701",
+      "total_trips": 3,
+      "tracked_vehicles": 3,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
+  "most_delayed_routes": [],
+  "route_metrics": [
+    {
+      "route_id": "103",
+      "route_name": "Route 103",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "512",
+      "route_name": "Route 512",
+      "total_trips": 4,
+      "tracked_vehicles": 0,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "701",
+      "route_name": "Route 701",
+      "total_trips": 3,
+      "tracked_vehicles": 3,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
+  "sample_ghost_trips": [
+    {
+      "trip_id": "17083887__H:113:6:Sunday:1:26SEP:51020:1234567",
+      "route_id": "512",
+      "start_time": "N/A",
+      "start_date": "20261213",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "17083888__H:113:6:Sunday:1:26SEP:51018:1234567",
+      "route_id": "512",
+      "start_time": "N/A",
+      "start_date": "20261213",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "17083947__H:113:6:Sunday:1:26SEP:51020:1234567",
+      "route_id": "512",
+      "start_time": "N/A",
+      "start_date": "20261213",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "17083948__H:113:6:Sunday:1:26SEP:51017:1234567",
+      "route_id": "512",
+      "start_time": "N/A",
+      "start_date": "20261213",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    }
+  ],
+  "headway_metrics": []
+}

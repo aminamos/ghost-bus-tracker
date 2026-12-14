@@ -1,0 +1,47 @@
+{
+  "scan_time": "2026-12-14T07:01:05.106000+00:00",
+  "feed_timestamp": 1797231654,
+  "agency": "Sacramento Regional Transit",
+  "city": "Sacramento, CA",
+  "transit_system": "SacRT",
+  "region": "Sacramento Metropolitan Area, California",
+  "state": "California",
+  "country": "USA",
+  "source": "live",
+  "total_scheduled_trips": 1,
+  "total_tracked_vehicles": 30,
+  "total_ghost_trips": 0,
+  "ghost_bus_rate_pct": 0.0,
+  "vehicle_tracking_rate_pct": 100.0,
+  "overall_on_time_pct": null,
+  "delay_distribution": {
+    "early": 0,
+    "on_time": 0,
+    "minor_delay": 0,
+    "severe_delay": 0,
+    "ghost": 0,
+    "canceled": 0
+  },
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
+  "worst_routes_by_ghost": [],
+  "most_delayed_routes": [],
+  "route_metrics": [
+    {
+      "route_id": "142",
+      "route_name": "Route 142",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
+  "sample_ghost_trips": [],
+  "headway_metrics": []
+}

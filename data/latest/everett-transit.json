@@ -1,0 +1,77 @@
+{
+  "scan_time": "2026-12-14T07:01:35.309000+00:00",
+  "feed_timestamp": 1797228093,
+  "agency": "Everett Transit",
+  "city": "Everett, WA",
+  "transit_system": "Everett Transit",
+  "region": "Everett Metropolitan Area, Washington",
+  "state": "Washington",
+  "country": "USA",
+  "source": "live",
+  "total_scheduled_trips": 2,
+  "total_tracked_vehicles": 2,
+  "total_ghost_trips": 0,
+  "ghost_bus_rate_pct": 0.0,
+  "vehicle_tracking_rate_pct": 100.0,
+  "overall_on_time_pct": 100.0,
+  "delay_distribution": {
+    "early": 0,
+    "on_time": 2,
+    "minor_delay": 0,
+    "severe_delay": 0,
+    "ghost": 0,
+    "canceled": 0
+  },
+  "mean_delay_sec": -22.0,
+  "median_delay_sec": -22.0,
+  "worst_routes_by_ghost": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": -22.0,
+      "max_delay_sec": -11
+    }
+  ],
+  "most_delayed_routes": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": -22.0,
+      "max_delay_sec": -11
+    }
+  ],
+  "route_metrics": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 2,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": -22.0,
+      "max_delay_sec": -11
+    }
+  ],
+  "sample_ghost_trips": [],
+  "headway_metrics": []
+}
