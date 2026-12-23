@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Milwaukee County Transit System** in **Milwaukee, WI** (Milwaukee Metropolitan Area, Wisconsin).
-> **Transit System:** MCTS | **Location:** Milwaukee, WI | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-14T05:30:39.443000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** MCTS | **Location:** Milwaukee, WI | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-23T07:00:36.365000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`8.33%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`13.51%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `77` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `73` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `6` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `37` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `41` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `5` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
 | **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
 
@@ -27,8 +27,8 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 6 | 7.8% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 5 | 6.5% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 5 | 13.5% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
 
@@ -36,16 +36,14 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 12** | 3 | 2 | 1 | **`50.0%`** | `0.0%` | `N/A` |
-| **Route 22** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `N/A` |
-| **Route 30** | 4 | 4 | 1 | **`25.0%`** | `0.0%` | `N/A` |
-| **Route 80** | 5 | 4 | 1 | **`20.0%`** | `0.0%` | `N/A` |
-| **Route 63** | 3 | 1 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route CN1** | 5 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 21** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 73** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 35** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 19** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route RED** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `N/A` |
+| **Route 15** | 2 | 2 | 1 | **`50.0%`** | `0.0%` | `N/A` |
+| **Route 66** | 3 | 3 | 1 | **`33.33%`** | `0.0%` | `N/A` |
+| **Route CN1** | 4 | 3 | 1 | **`25.0%`** | `0.0%` | `N/A` |
+| **Route 30** | 6 | 5 | 1 | **`16.67%`** | `0.0%` | `N/A` |
+| **Route BLU** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 19** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route GRE** | 6 | 5 | 0 | **`0.0%`** | `0.0%` | `N/A` |
 
 ---
 
@@ -71,12 +69,11 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `37919174` | Route 60 | `N/A` | `SCHEDULED` | Assigned vehicle 6406 is broadcasting off-schedule with no vehicle covering 37919174 |
-| `37917014` | Route 12 | `N/A` | `SCHEDULED` | Assigned vehicle 5803 is broadcasting off-schedule with no vehicle covering 37917014 |
-| `37917486` | Route 30 | `N/A` | `SCHEDULED` | Assigned vehicle 5910 is broadcasting off-schedule with no vehicle covering 37917486 |
-| `37928858` | Route 11 | `N/A` | `SCHEDULED` | Assigned vehicle 5906 is broadcasting off-schedule with no vehicle covering 37928858 |
-| `37935267` | Route 80 | `N/A` | `SCHEDULED` | Assigned vehicle 5610 is broadcasting off-schedule with no vehicle covering 37935267 |
-| `37917326` | Route 22 | `N/A` | `SCHEDULED` | Assigned vehicle 5522 is broadcasting off-schedule with no vehicle covering 37917326 |
+| `37929495` | Route 30 | `N/A` | `SCHEDULED` | Assigned vehicle 6108 is broadcasting off-schedule with no vehicle covering 37929495 |
+| `37920089` | Route CN1 | `N/A` | `SCHEDULED` | Assigned vehicle 1003 is broadcasting off-schedule with no vehicle covering 37920089 |
+| `37923279` | Route RED | `N/A` | `SCHEDULED` | Assigned vehicle 5923 is broadcasting off-schedule with no vehicle covering 37923279 |
+| `37920821` | Route 15 | `N/A` | `SCHEDULED` | Assigned vehicle 6521 is broadcasting off-schedule with no vehicle covering 37920821 |
+| `37932407` | Route 66 | `N/A` | `SCHEDULED` | Assigned vehicle 6207 is broadcasting off-schedule with no vehicle covering 37932407 |
 
 ---
 
@@ -84,14 +81,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-14 05:30:39` | `8.33%` | `N/A` | 77 | 73 | `N/A` |
-| `2026-12-14 04:00:34` | `12.12%` | `N/A` | 103 | 84 | `N/A` |
-| `2026-12-14 03:00:40` | `16.04%` | `N/A` | 112 | 93 | `N/A` |
-| `2026-12-14 02:30:40` | `10.38%` | `N/A` | 113 | 96 | `N/A` |
-| `2026-12-14 01:30:36` | `13.51%` | `N/A` | 112 | 103 | `N/A` |
-| `2026-12-14 00:00:38` | `16.67%` | `N/A` | 129 | 123 | `N/A` |
-| `2026-12-13 23:30:36` | `11.72%` | `N/A` | 148 | 128 | `N/A` |
-| `2026-12-13 22:00:37` | `9.49%` | `N/A` | 163 | 134 | `N/A` |
+| `2026-12-23 07:00:36` | `13.51%` | `N/A` | 37 | 41 | `N/A` |
+| `2026-12-23 06:00:36` | `7.37%` | `N/A` | 95 | 86 | `N/A` |
+| `2026-12-23 05:30:34` | `11.01%` | `N/A` | 109 | 96 | `N/A` |
+| `2026-12-23 04:30:35` | `10.0%` | `N/A` | 122 | 107 | `N/A` |
+| `2026-12-23 03:30:36` | `8.76%` | `N/A` | 139 | 117 | `N/A` |
+| `2026-12-23 03:00:38` | `10.14%` | `N/A` | 152 | 127 | `N/A` |
+| `2026-12-23 02:30:39` | `11.32%` | `N/A` | 163 | 137 | `N/A` |
+| `2026-12-23 01:00:37` | `10.93%` | `N/A` | 183 | 157 | `N/A` |
 
 ---
 
@@ -103,4 +100,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-14T05:30:39.443000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:36.365000+00:00`.*

@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:20.040000+00:00",
-  "feed_timestamp": 1797231650,
+  "scan_time": "2026-12-23T07:00:47.911000+00:00",
+  "feed_timestamp": 1798009218,
   "agency": "Fairfax Connector",
   "city": "Fairfax, VA",
   "transit_system": "Fairfax Connector",
@@ -8,18 +8,18 @@
   "state": "Virginia",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 1,
-  "total_tracked_vehicles": 0,
-  "total_ghost_trips": 1,
-  "ghost_bus_rate_pct": 100.0,
-  "vehicle_tracking_rate_pct": 0.0,
+  "total_scheduled_trips": 2,
+  "total_tracked_vehicles": 2,
+  "total_ghost_trips": 0,
+  "ghost_bus_rate_pct": 0.0,
+  "vehicle_tracking_rate_pct": 100.0,
   "overall_on_time_pct": null,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 1,
+    "ghost": 0,
     "canceled": 0
   },
   "mean_delay_sec": null,
@@ -31,26 +31,31 @@
       "route_id": "402",
       "route_name": "Route 402",
       "total_trips": 1,
-      "tracked_vehicles": 0,
-      "ghost_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 100.0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "171",
+      "route_name": "Route 171",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
     }
   ],
-  "sample_ghost_trips": [
-    {
-      "trip_id": "8894010",
-      "route_id": "402",
-      "start_time": "N/A",
-      "start_date": "N/A",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    }
-  ],
+  "sample_ghost_trips": [],
   "headway_metrics": []
 }

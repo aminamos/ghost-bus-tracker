@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Massachusetts Bay Transportation Authority** in **Boston, MA** (Greater Boston, Massachusetts).
-> **Transit System:** MBTA | **Location:** Boston, MA | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-14T07:00:17.605000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** MBTA | **Location:** Boston, MA | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-23T07:00:17.709000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`4.0%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`9.09%`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `98` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `44` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `1` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `105` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `20` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `2` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
 | **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
 
@@ -27,8 +27,8 @@
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
 | 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 1 | 1.0% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 26 | 26.5% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 2 | 1.9% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
 
@@ -36,16 +36,14 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 28** | 5 | 3 | 1 | **`20.0%`** | `0.0%` | `N/A` |
+| **Route 28** | 3 | 3 | 1 | **`33.33%`** | `0.0%` | `N/A` |
+| **Route 116** | 3 | 2 | 1 | **`33.33%`** | `0.0%` | `N/A` |
 | **Route 112** | 37 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 742** | 18 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 57** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 134** | 36 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 23** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route Green-E** | 6 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
 | **Route 121** | 10 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 116** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 746** | 2 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route Green-E** | 7 | 4 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 9** | 6 | 0 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 23** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 111** | 3 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
 
 ---
 
@@ -72,6 +70,7 @@
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
 | `80383984` | Route 28 | `03:00:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `80745577` | Route 116 | `25:28:00` | `SCHEDULED` | Assigned vehicle y3127 is missing from active GPS transponder fleet |
 
 ---
 
@@ -79,14 +78,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-14 07:00:17` | `4.0%` | `N/A` | 98 | 44 | `N/A` |
-| `2026-12-14 06:30:19` | `37.59%` | `N/A` | 155 | 97 | `N/A` |
-| `2026-12-14 06:00:17` | `18.12%` | `N/A` | 279 | 193 | `N/A` |
-| `2026-12-14 05:30:17` | `9.9%` | `N/A` | 512 | 268 | `N/A` |
-| `2026-12-14 05:00:18` | `7.37%` | `N/A` | 671 | 294 | `N/A` |
-| `2026-12-14 04:30:17` | `7.14%` | `N/A` | 723 | 306 | `N/A` |
-| `2026-12-14 04:00:17` | `8.37%` | `N/A` | 724 | 308 | `N/A` |
-| `2026-12-14 03:30:17` | `11.66%` | `N/A` | 762 | 321 | `N/A` |
+| `2026-12-23 07:00:17` | `9.09%` | `N/A` | 105 | 20 | `N/A` |
+| `2026-12-23 06:30:18` | `46.24%` | `N/A` | 187 | 91 | `N/A` |
+| `2026-12-23 06:00:17` | `25.66%` | `N/A` | 344 | 191 | `N/A` |
+| `2026-12-23 05:30:17` | `14.16%` | `N/A` | 586 | 282 | `N/A` |
+| `2026-12-23 05:00:19` | `11.95%` | `N/A` | 728 | 300 | `N/A` |
+| `2026-12-23 04:30:17` | `11.82%` | `N/A` | 795 | 322 | `N/A` |
+| `2026-12-23 04:00:18` | `12.35%` | `N/A` | 828 | 337 | `N/A` |
+| `2026-12-23 03:30:17` | `16.24%` | `N/A` | 870 | 362 | `N/A` |
 
 ---
 
@@ -98,4 +97,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-14T07:00:17.605000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:17.709000+00:00`.*

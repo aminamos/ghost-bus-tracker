@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:36.864000+00:00",
-  "feed_timestamp": 1797231690,
+  "scan_time": "2026-12-23T07:00:53.216000+00:00",
+  "feed_timestamp": 1798009243,
   "agency": "BC Transit (Kamloops Transit System)",
   "city": "Kamloops, BC",
   "transit_system": "BC Transit",
@@ -8,55 +8,126 @@
   "state": "British Columbia",
   "country": "Canada",
   "source": "live",
-  "total_scheduled_trips": 3,
-  "total_tracked_vehicles": 3,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
-  "overall_on_time_pct": 100.0,
+  "total_scheduled_trips": 20,
+  "total_tracked_vehicles": 9,
+  "total_ghost_trips": 12,
+  "ghost_bus_rate_pct": 60.0,
+  "vehicle_tracking_rate_pct": 40.0,
+  "overall_on_time_pct": 75.0,
   "delay_distribution": {
-    "early": 0,
-    "on_time": 3,
-    "minor_delay": 0,
+    "early": 1,
+    "on_time": 6,
+    "minor_delay": 1,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 12,
     "canceled": 0
   },
-  "mean_delay_sec": 56.7,
-  "median_delay_sec": 49.0,
-  "worst_routes_by_ghost": [],
-  "most_delayed_routes": [
+  "mean_delay_sec": 78.0,
+  "median_delay_sec": 54.0,
+  "worst_routes_by_ghost": [
     {
-      "route_id": "1-KAM",
-      "route_name": "Route 1-KAM",
-      "total_trips": 1,
+      "route_id": "7-KAM",
+      "route_name": "Route 7-KAM",
+      "total_trips": 6,
       "tracked_vehicles": 1,
-      "ghost_trips": 0,
+      "ghost_trips": 5,
       "canceled_trips": 0,
       "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 83.33,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 86.0,
-      "max_delay_sec": 86
+      "avg_delay_sec": 29.0,
+      "max_delay_sec": 29
     },
     {
       "route_id": "9-KAM",
       "route_name": "Route 9-KAM",
+      "total_trips": 6,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 66.67,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 50.5,
+      "max_delay_sec": 80
+    },
+    {
+      "route_id": "1-KAM",
+      "route_name": "Route 1-KAM",
+      "total_trips": 5,
+      "tracked_vehicles": 2,
+      "ghost_trips": 3,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 60.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 116.5,
+      "max_delay_sec": 154
+    }
+  ],
+  "most_delayed_routes": [
+    {
+      "route_id": "17-KAM",
+      "route_name": "Route 17-KAM",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
-      "on_time_trips": 1,
-      "delayed_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 1,
       "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 392.0,
+      "max_delay_sec": 392
+    },
+    {
+      "route_id": "1-KAM",
+      "route_name": "Route 1-KAM",
+      "total_trips": 5,
+      "tracked_vehicles": 2,
+      "ghost_trips": 3,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 60.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 49.0,
-      "max_delay_sec": 49
+      "avg_delay_sec": 116.5,
+      "max_delay_sec": 154
+    },
+    {
+      "route_id": "9-KAM",
+      "route_name": "Route 9-KAM",
+      "total_trips": 6,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 66.67,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 50.5,
+      "max_delay_sec": 80
     },
     {
       "route_id": "7-KAM",
       "route_name": "Route 7-KAM",
+      "total_trips": 6,
+      "tracked_vehicles": 1,
+      "ghost_trips": 5,
+      "canceled_trips": 0,
+      "on_time_trips": 1,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 83.33,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 29.0,
+      "max_delay_sec": 29
+    },
+    {
+      "route_id": "3-KAM",
+      "route_name": "Route 3-KAM",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -65,42 +136,98 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 35.0,
-      "max_delay_sec": 35
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
+    },
+    {
+      "route_id": "4-KAM",
+      "route_name": "Route 4-KAM",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": -131.0,
+      "max_delay_sec": -131
     }
   ],
   "route_metrics": [
     {
-      "route_id": "9-KAM",
-      "route_name": "Route 9-KAM",
+      "route_id": "7-KAM",
+      "route_name": "Route 7-KAM",
+      "total_trips": 6,
+      "tracked_vehicles": 1,
+      "ghost_trips": 5,
+      "canceled_trips": 0,
+      "on_time_trips": 1,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 83.33,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 29.0,
+      "max_delay_sec": 29
+    },
+    {
+      "route_id": "17-KAM",
+      "route_name": "Route 17-KAM",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
       "canceled_trips": 0,
-      "on_time_trips": 1,
+      "on_time_trips": 0,
+      "delayed_trips": 1,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": 392.0,
+      "max_delay_sec": 392
+    },
+    {
+      "route_id": "4-KAM",
+      "route_name": "Route 4-KAM",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": 49.0,
-      "max_delay_sec": 49
+      "on_time_pct": 0.0,
+      "avg_delay_sec": -131.0,
+      "max_delay_sec": -131
     },
     {
       "route_id": "1-KAM",
       "route_name": "Route 1-KAM",
-      "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
+      "total_trips": 5,
+      "tracked_vehicles": 2,
+      "ghost_trips": 3,
       "canceled_trips": 0,
-      "on_time_trips": 1,
+      "on_time_trips": 2,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 60.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 86.0,
-      "max_delay_sec": 86
+      "avg_delay_sec": 116.5,
+      "max_delay_sec": 154
     },
     {
-      "route_id": "7-KAM",
-      "route_name": "Route 7-KAM",
+      "route_id": "9-KAM",
+      "route_name": "Route 9-KAM",
+      "total_trips": 6,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 66.67,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 50.5,
+      "max_delay_sec": 80
+    },
+    {
+      "route_id": "3-KAM",
+      "route_name": "Route 3-KAM",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -109,10 +236,116 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 35.0,
-      "max_delay_sec": 35
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
     }
   ],
-  "sample_ghost_trips": [],
-  "headway_metrics": []
+  "sample_ghost_trips": [
+    {
+      "trip_id": "2336491:14749463:14759161",
+      "route_id": "7-KAM",
+      "start_time": "24:34:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336466:14750865:14759161",
+      "route_id": "7-KAM",
+      "start_time": "24:11:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336482:14747594:14758902",
+      "route_id": "7-KAM",
+      "start_time": "25:04:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336481:14751759:14758902",
+      "route_id": "7-KAM",
+      "start_time": "24:03:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336467:14752813:14758902",
+      "route_id": "7-KAM",
+      "start_time": "24:41:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336034:14751446:14758336",
+      "route_id": "1-KAM",
+      "start_time": "24:23:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336166:14752922:14758728",
+      "route_id": "9-KAM",
+      "start_time": "25:00:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336036:14755499:14758276",
+      "route_id": "1-KAM",
+      "start_time": "24:53:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336035:14752023:14758276",
+      "route_id": "1-KAM",
+      "start_time": "24:35:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336233:14751885:14758994",
+      "route_id": "9-KAM",
+      "start_time": "24:30:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336165:14747782:14758728",
+      "route_id": "9-KAM",
+      "start_time": "24:42:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2336232:14750710:14758728",
+      "route_id": "9-KAM",
+      "start_time": "24:04:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    }
+  ],
+  "headway_metrics": [
+    {
+      "route_id": "9-KAM",
+      "direction_id": 1,
+      "scheduled_headway_min": 29.0,
+      "observed_headway_min": 29.0,
+      "excess_wait_time_min": 0.0,
+      "headway_regularity_score": 98.3
+    }
+  ]
 }

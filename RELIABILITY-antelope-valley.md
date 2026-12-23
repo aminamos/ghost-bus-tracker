@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Antelope Valley Transit Authority** in **Lancaster, CA** (Antelope Valley, California).
-> **Transit System:** AVTA | **Location:** Lancaster, CA | **Status:** ⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)** | **Last Scan:** `2026-12-14T07:01:20.300000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** AVTA | **Location:** Lancaster, CA | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-23T07:00:47.914000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`N/A`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `0` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `0` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
-| **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
+| **Ghost Bus Rate** | **`54.55%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`100.0%`** | Departures within standard window (-1m to +5m) |
+| **Scheduled Active Trips** | `11` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `5` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `6` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+1.4s` (`+0.0 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
 ---
 
@@ -23,12 +23,12 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 0 | 0% |
-| ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0% |
-| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0% |
-| 🔴 **Severe Delay** | Over 15m late | 0 | 0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0% |
+| 🟢 **On-Time** | Within -60s to +300s | 5 | 45.5% |
+| ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
+| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
+| 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 6 | 54.5% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
 
@@ -36,7 +36,8 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *No multi-trip routes recorded in current window* | - | - | - | - | - | - |
+| **Route 1** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+0.1 min` |
+| **Route 11** | 3 | 2 | 1 | **`33.33%`** | `100.0%` | `+0.0 min` |
 
 ---
 
@@ -44,7 +45,9 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| *No routes reported delay data in current snapshot* | - | - | - | - |
+| **Route 1** | `+0.1 min (+3.0s)` | `+0.1 min (+6s)` | 2 | `100.0%` |
+| **Route 11** | `+0.0 min (+0.5s)` | `+0.0 min (+1s)` | 2 | `100.0%` |
+| **Route 12** | `+0.0 min (+0.0s)` | `+0.0 min (+0s)` | 1 | `100.0%` |
 
 ---
 
@@ -62,7 +65,12 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| *Zero ghost trips detected! All scheduled runs have verified GPS transponders.* | - | - | - | - |
+| `t86B-b138A-sl1D` | Route 50 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `t898-b2BD-sl1D` | Route 7 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `t898-b44F-sl1D` | Route 11 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `t898-b6A-sl1D` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `t8A2-b13ED-sl1D` | Route 51 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `t91A-b6A-sl1D` | Route 1 | `N/A` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -70,14 +78,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-14 07:01:20` | `N/A` | `N/A` | 0 | 0 | `N/A` |
-| `2026-12-14 06:31:36` | `100.0%` | `N/A` | 1 | 0 | `N/A` |
-| `2026-12-14 06:01:20` | `50.0%` | `100.0%` | 2 | 1 | `+49.0s` |
-| `2026-12-14 05:30:41` | `33.33%` | `100.0%` | 3 | 2 | `+24.0s` |
-| `2026-12-14 05:01:34` | `0.0%` | `100.0%` | 6 | 6 | `+86.3s` |
-| `2026-12-14 04:31:34` | `0.0%` | `88.89%` | 9 | 6 | `+174.8s` |
-| `2026-12-14 04:00:36` | `16.67%` | `80.0%` | 12 | 7 | `+176.2s` |
-| `2026-12-14 03:31:22` | `9.52%` | `84.21%` | 21 | 11 | `+156.2s` |
+| `2026-12-23 07:00:47` | `54.55%` | `100.0%` | 11 | 5 | `+1.4s` |
+| `2026-12-23 06:31:50` | `28.57%` | `93.33%` | 21 | 11 | `+23.3s` |
+| `2026-12-23 06:00:38` | `0.0%` | `96.43%` | 28 | 17 | `+60.4s` |
+| `2026-12-23 05:30:36` | `10.0%` | `91.67%` | 40 | 17 | `+54.2s` |
+| `2026-12-23 05:01:36` | `10.42%` | `95.24%` | 48 | 18 | `+56.0s` |
+| `2026-12-23 04:30:40` | `12.28%` | `88.89%` | 61 | 20 | `+95.5s` |
+| `2026-12-23 04:01:26` | `8.82%` | `91.04%` | 73 | 23 | `+73.4s` |
+| `2026-12-23 03:30:37` | `23.61%` | `92.65%` | 85 | 22 | `+53.1s` |
 
 ---
 
@@ -89,4 +97,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-14T07:01:20.300000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:47.914000+00:00`.*

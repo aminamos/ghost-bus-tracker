@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:35.309000+00:00",
-  "feed_timestamp": 1797228093,
+  "scan_time": "2026-12-23T07:00:52.318000+00:00",
+  "feed_timestamp": 1798005636,
   "agency": "Everett Transit",
   "city": "Everett, WA",
   "transit_system": "Everett Transit",
@@ -8,70 +8,111 @@
   "state": "Washington",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 2,
-  "total_tracked_vehicles": 2,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
-  "overall_on_time_pct": 100.0,
+  "total_scheduled_trips": 7,
+  "total_tracked_vehicles": 5,
+  "total_ghost_trips": 5,
+  "ghost_bus_rate_pct": 71.43,
+  "vehicle_tracking_rate_pct": 28.57,
+  "overall_on_time_pct": 50.0,
   "delay_distribution": {
-    "early": 0,
-    "on_time": 2,
+    "early": 1,
+    "on_time": 1,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 5,
     "canceled": 0
   },
-  "mean_delay_sec": -22.0,
-  "median_delay_sec": -22.0,
+  "mean_delay_sec": -117.5,
+  "median_delay_sec": -117.5,
   "worst_routes_by_ghost": [
     {
       "route_id": "UNKNOWN",
       "route_name": "Route UNKNOWN",
-      "total_trips": 2,
+      "total_trips": 7,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 5,
       "canceled_trips": 0,
-      "on_time_trips": 2,
+      "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": -22.0,
-      "max_delay_sec": -11
+      "ghost_rate_pct": 71.43,
+      "on_time_pct": 50.0,
+      "avg_delay_sec": -117.5,
+      "max_delay_sec": 38
     }
   ],
   "most_delayed_routes": [
     {
       "route_id": "UNKNOWN",
       "route_name": "Route UNKNOWN",
-      "total_trips": 2,
+      "total_trips": 7,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 5,
       "canceled_trips": 0,
-      "on_time_trips": 2,
+      "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": -22.0,
-      "max_delay_sec": -11
+      "ghost_rate_pct": 71.43,
+      "on_time_pct": 50.0,
+      "avg_delay_sec": -117.5,
+      "max_delay_sec": 38
     }
   ],
   "route_metrics": [
     {
       "route_id": "UNKNOWN",
       "route_name": "Route UNKNOWN",
-      "total_trips": 2,
+      "total_trips": 7,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 5,
       "canceled_trips": 0,
-      "on_time_trips": 2,
+      "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 100.0,
-      "avg_delay_sec": -22.0,
-      "max_delay_sec": -11
+      "ghost_rate_pct": 71.43,
+      "on_time_pct": 50.0,
+      "avg_delay_sec": -117.5,
+      "max_delay_sec": 38
     }
   ],
-  "sample_ghost_trips": [],
+  "sample_ghost_trips": [
+    {
+      "trip_id": "112400",
+      "route_id": "UNKNOWN",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "112458",
+      "route_id": "UNKNOWN",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "112688",
+      "route_id": "UNKNOWN",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "112721",
+      "route_id": "UNKNOWN",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "112985",
+      "route_id": "UNKNOWN",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    }
+  ],
   "headway_metrics": []
 }

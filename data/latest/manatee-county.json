@@ -1,0 +1,32 @@
+{
+  "scan_time": "2026-12-23T07:00:55.777000+00:00",
+  "feed_timestamp": 1798009242,
+  "agency": "Manatee County Area Transit",
+  "city": "Bradenton, FL",
+  "transit_system": "MCAT",
+  "region": "Bradenton Metropolitan Area, Florida",
+  "state": "Florida",
+  "country": "USA",
+  "source": "live",
+  "total_scheduled_trips": 0,
+  "total_tracked_vehicles": 0,
+  "total_ghost_trips": 0,
+  "ghost_bus_rate_pct": null,
+  "vehicle_tracking_rate_pct": null,
+  "overall_on_time_pct": null,
+  "delay_distribution": {
+    "early": 0,
+    "on_time": 0,
+    "minor_delay": 0,
+    "severe_delay": 0,
+    "ghost": 0,
+    "canceled": 0
+  },
+  "mean_delay_sec": null,
+  "median_delay_sec": null,
+  "worst_routes_by_ghost": [],
+  "most_delayed_routes": [],
+  "route_metrics": [],
+  "sample_ghost_trips": [],
+  "headway_metrics": []
+}

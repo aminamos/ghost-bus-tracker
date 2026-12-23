@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Champaign-Urbana Mass Transit District** in **Champaign–Urbana, IL** (Champaign County, Illinois).
-> **Transit System:** MTD | **Location:** Champaign–Urbana, IL | **Status:** 🟡 **ELEVATED GHOSTS** | **Last Scan:** `2026-12-14T07:00:33.736000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** MTD | **Location:** Champaign–Urbana, IL | **Status:** ⚪ **NO DATA (NO SCHEDULED TRIPS IN FEED)** | **Last Scan:** `2026-12-23T07:00:20.575000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,11 +9,11 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`12.2%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **Ghost Bus Rate** | **`N/A`** | Scheduled runs with missing transponders or unannounced cuts |
 | **On-Time Adherence** | **`N/A`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `41` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `14` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `5` | Disappeared or unassigned scheduled runs |
+| **Scheduled Active Trips** | `0` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `0` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
 | **Mean Delay** | `N/A` (`N/A`) | Average delay across all active tracked runs |
 | **Median Delay** | `N/A` (`N/A`) | Median schedule deviation |
 
@@ -23,12 +23,12 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 0 | 0.0% |
-| ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
-| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
-| 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 5 | 12.2% |
-| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
+| 🟢 **On-Time** | Within -60s to +300s | 0 | 0% |
+| ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0% |
+| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0% |
+| 🔴 **Severe Delay** | Over 15m late | 0 | 0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0% |
+| ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0% |
 
 ---
 
@@ -36,11 +36,7 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route SILVER EVENING SUNDAY** | 7 | 2 | 3 | **`42.86%`** | `0.0%` | `N/A` |
-| **Route ILLINI EVENING SUNDAY** | 18 | 7 | 2 | **`11.11%`** | `0.0%` | `N/A` |
-| **Route TEAL LATE NIGHT SUNDAY** | 8 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route YELLOW LATE NIGHT SUNDAY** | 4 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route GREEN LATE NIGHT SUNDAY** | 4 | 1 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| *No multi-trip routes recorded in current window* | - | - | - | - | - | - |
 
 ---
 
@@ -66,11 +62,7 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
-| `4012__SV2_UISU_LATE` | Route SILVER EVENING SUNDAY | `01:26:00` | `SCHEDULED` | Assigned vehicle 1606 is broadcasting off-schedule with no vehicle covering 4012__SV2_UISU_LATE |
-| `3649__I7_UISU` | Route ILLINI EVENING SUNDAY | `01:35:00` | `SCHEDULED` | Assigned vehicle 2263 is broadcasting off-schedule with no vehicle covering 3649__I7_UISU |
-| `3690__I7_UISU` | Route ILLINI EVENING SUNDAY | `01:00:00` | `SCHEDULED` | Assigned vehicle 2263 is broadcasting off-schedule with no vehicle covering 3690__I7_UISU |
-| `4027__SV2_UISU_LATE` | Route SILVER EVENING SUNDAY | `01:05:00` | `SCHEDULED` | Assigned vehicle 1606 is broadcasting off-schedule with no vehicle covering 4027__SV2_UISU_LATE |
-| `4024__SV2_UISU_LATE` | Route SILVER EVENING SUNDAY | `01:45:00` | `SCHEDULED` | Assigned vehicle 1606 is broadcasting off-schedule with no vehicle covering 4024__SV2_UISU_LATE |
+| *Zero ghost trips detected! All scheduled runs have verified GPS transponders.* | - | - | - | - |
 
 ---
 
@@ -78,14 +70,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-14 07:00:33` | `12.2%` | `N/A` | 41 | 14 | `N/A` |
-| `2026-12-14 06:30:48` | `0.0%` | `N/A` | 44 | 14 | `N/A` |
-| `2026-12-14 06:00:33` | `7.14%` | `N/A` | 42 | 14 | `N/A` |
-| `2026-12-14 05:30:23` | `13.64%` | `N/A` | 44 | 13 | `N/A` |
-| `2026-12-14 05:00:47` | `0.0%` | `N/A` | 43 | 14 | `N/A` |
-| `2026-12-14 04:30:47` | `4.65%` | `N/A` | 43 | 14 | `N/A` |
-| `2026-12-14 04:00:19` | `35.0%` | `N/A` | 40 | 14 | `N/A` |
-| `2026-12-14 03:30:34` | `16.67%` | `N/A` | 42 | 14 | `N/A` |
+| `2026-12-23 07:00:20` | `N/A` | `N/A` | 0 | 0 | `N/A` |
+| `2026-12-23 06:30:48` | `N/A` | `N/A` | 0 | 0 | `N/A` |
+| `2026-12-23 06:00:20` | `0.0%` | `N/A` | 4 | 5 | `N/A` |
+| `2026-12-23 05:30:19` | `3.7%` | `N/A` | 27 | 18 | `N/A` |
+| `2026-12-23 05:00:48` | `13.33%` | `N/A` | 45 | 21 | `N/A` |
+| `2026-12-23 04:30:19` | `7.27%` | `N/A` | 55 | 23 | `N/A` |
+| `2026-12-23 04:00:34` | `3.28%` | `N/A` | 61 | 24 | `N/A` |
+| `2026-12-23 03:30:20` | `5.17%` | `N/A` | 58 | 24 | `N/A` |
 
 ---
 
@@ -97,4 +89,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-14T07:00:33.736000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:20.575000+00:00`.*

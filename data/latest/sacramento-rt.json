@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:05.106000+00:00",
-  "feed_timestamp": 1797231654,
+  "scan_time": "2026-12-23T07:00:46.830000+00:00",
+  "feed_timestamp": 1798009225,
   "agency": "Sacramento Regional Transit",
   "city": "Sacramento, CA",
   "transit_system": "SacRT",
@@ -8,18 +8,18 @@
   "state": "California",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 1,
-  "total_tracked_vehicles": 30,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
+  "total_scheduled_trips": 5,
+  "total_tracked_vehicles": 53,
+  "total_ghost_trips": 1,
+  "ghost_bus_rate_pct": 20.0,
+  "vehicle_tracking_rate_pct": 80.0,
   "overall_on_time_pct": null,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 1,
     "canceled": 0
   },
   "mean_delay_sec": null,
@@ -28,8 +28,8 @@
   "most_delayed_routes": [],
   "route_metrics": [
     {
-      "route_id": "142",
-      "route_name": "Route 142",
+      "route_id": "026",
+      "route_name": "Route 026",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -40,8 +40,73 @@
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
+    },
+    {
+      "route_id": "068",
+      "route_name": "Route 068",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "082",
+      "route_name": "Route 082",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "023",
+      "route_name": "Route 023",
+      "total_trips": 1,
+      "tracked_vehicles": 2,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "142",
+      "route_name": "Route 142",
+      "total_trips": 1,
+      "tracked_vehicles": 0,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     }
   ],
-  "sample_ghost_trips": [],
+  "sample_ghost_trips": [
+    {
+      "trip_id": "1288282",
+      "route_id": "142",
+      "start_time": "N/A",
+      "start_date": "N/A",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    }
+  ],
   "headway_metrics": []
 }

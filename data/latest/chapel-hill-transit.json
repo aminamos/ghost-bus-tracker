@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:37.405000+00:00",
-  "feed_timestamp": 1797231697,
+  "scan_time": "2026-12-23T07:00:53.526000+00:00",
+  "feed_timestamp": 1798009253,
   "agency": "Chapel Hill Transit",
   "city": "Chapel Hill, NC",
   "transit_system": "Chapel Hill Transit",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 2,
+  "total_tracked_vehicles": 0,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

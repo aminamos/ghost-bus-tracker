@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:20.153000+00:00",
-  "feed_timestamp": 1797231680,
+  "scan_time": "2026-12-23T07:00:47.914000+00:00",
+  "feed_timestamp": 1798009248,
   "agency": "Mountain Line Transit",
   "city": "Flagstaff, AZ",
   "transit_system": "Mountain Line",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 0,
+  "total_tracked_vehicles": 1,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

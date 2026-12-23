@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-14T07:01:35.410000+00:00",
-  "feed_timestamp": 1797231691,
+  "scan_time": "2026-12-23T07:00:52.634000+00:00",
+  "feed_timestamp": 1798009240,
   "agency": "BC Transit (Kelowna Regional Transit System)",
   "city": "Kelowna, BC",
   "transit_system": "BC Transit",
@@ -8,70 +8,168 @@
   "state": "British Columbia",
   "country": "Canada",
   "source": "live",
-  "total_scheduled_trips": 5,
-  "total_tracked_vehicles": 7,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
-  "overall_on_time_pct": 80.0,
+  "total_scheduled_trips": 27,
+  "total_tracked_vehicles": 13,
+  "total_ghost_trips": 15,
+  "ghost_bus_rate_pct": 55.56,
+  "vehicle_tracking_rate_pct": 44.44,
+  "overall_on_time_pct": 91.67,
   "delay_distribution": {
-    "early": 1,
-    "on_time": 4,
-    "minor_delay": 0,
+    "early": 0,
+    "on_time": 11,
+    "minor_delay": 1,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 15,
     "canceled": 0
   },
-  "mean_delay_sec": 9.4,
-  "median_delay_sec": 28.0,
+  "mean_delay_sec": 53.7,
+  "median_delay_sec": 22.5,
   "worst_routes_by_ghost": [
     {
       "route_id": "10-KEL",
       "route_name": "Route 10-KEL",
-      "total_trips": 2,
+      "total_trips": 6,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 4,
       "canceled_trips": 0,
       "on_time_trips": 2,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 66.67,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 55.0,
-      "max_delay_sec": 56
+      "avg_delay_sec": 12.5,
+      "max_delay_sec": 25
+    },
+    {
+      "route_id": "97-KEL",
+      "route_name": "Route 97-KEL",
+      "total_trips": 10,
+      "tracked_vehicles": 4,
+      "ghost_trips": 6,
+      "canceled_trips": 0,
+      "on_time_trips": 3,
+      "delayed_trips": 1,
+      "ghost_rate_pct": 60.0,
+      "on_time_pct": 75.0,
+      "avg_delay_sec": 100.5,
+      "max_delay_sec": 368
     },
     {
       "route_id": "8-KEL",
       "route_name": "Route 8-KEL",
-      "total_trips": 2,
+      "total_trips": 4,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 2,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 16.0,
+      "max_delay_sec": 20
+    },
+    {
+      "route_id": "11-KEL",
+      "route_name": "Route 11-KEL",
+      "total_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 2,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 26.5,
+      "max_delay_sec": 33
+    },
+    {
+      "route_id": "23-KEL",
+      "route_name": "Route 23-KEL",
+      "total_trips": 2,
+      "tracked_vehicles": 1,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 50.0,
-      "avg_delay_sec": -37.0,
-      "max_delay_sec": 28
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 132.0,
+      "max_delay_sec": 132
     }
   ],
   "most_delayed_routes": [
     {
-      "route_id": "10-KEL",
-      "route_name": "Route 10-KEL",
+      "route_id": "23-KEL",
+      "route_name": "Route 23-KEL",
       "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "tracked_vehicles": 1,
+      "ghost_trips": 1,
       "canceled_trips": 0,
-      "on_time_trips": 2,
+      "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 50.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 55.0,
-      "max_delay_sec": 56
+      "avg_delay_sec": 132.0,
+      "max_delay_sec": 132
+    },
+    {
+      "route_id": "97-KEL",
+      "route_name": "Route 97-KEL",
+      "total_trips": 10,
+      "tracked_vehicles": 4,
+      "ghost_trips": 6,
+      "canceled_trips": 0,
+      "on_time_trips": 3,
+      "delayed_trips": 1,
+      "ghost_rate_pct": 60.0,
+      "on_time_pct": 75.0,
+      "avg_delay_sec": 100.5,
+      "max_delay_sec": 368
     },
     {
       "route_id": "11-KEL",
       "route_name": "Route 11-KEL",
+      "total_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 2,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 26.5,
+      "max_delay_sec": 33
+    },
+    {
+      "route_id": "8-KEL",
+      "route_name": "Route 8-KEL",
+      "total_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 2,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 16.0,
+      "max_delay_sec": 20
+    },
+    {
+      "route_id": "10-KEL",
+      "route_name": "Route 10-KEL",
+      "total_trips": 6,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 66.67,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 12.5,
+      "max_delay_sec": 25
+    },
+    {
+      "route_id": "1-KEL",
+      "route_name": "Route 1-KEL",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -80,56 +178,84 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 11.0,
-      "max_delay_sec": 11
-    },
-    {
-      "route_id": "8-KEL",
-      "route_name": "Route 8-KEL",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 1,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 50.0,
-      "avg_delay_sec": -37.0,
-      "max_delay_sec": 28
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
     }
   ],
   "route_metrics": [
     {
-      "route_id": "10-KEL",
-      "route_name": "Route 10-KEL",
-      "total_trips": 2,
+      "route_id": "8-KEL",
+      "route_name": "Route 8-KEL",
+      "total_trips": 4,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 2,
       "canceled_trips": 0,
       "on_time_trips": 2,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 50.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 55.0,
-      "max_delay_sec": 56
+      "avg_delay_sec": 16.0,
+      "max_delay_sec": 20
     },
     {
-      "route_id": "8-KEL",
-      "route_name": "Route 8-KEL",
+      "route_id": "23-KEL",
+      "route_name": "Route 23-KEL",
       "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "tracked_vehicles": 1,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 1,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 50.0,
-      "avg_delay_sec": -37.0,
-      "max_delay_sec": 28
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 132.0,
+      "max_delay_sec": 132
+    },
+    {
+      "route_id": "10-KEL",
+      "route_name": "Route 10-KEL",
+      "total_trips": 6,
+      "tracked_vehicles": 2,
+      "ghost_trips": 4,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 66.67,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 12.5,
+      "max_delay_sec": 25
     },
     {
       "route_id": "11-KEL",
       "route_name": "Route 11-KEL",
+      "total_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 2,
+      "canceled_trips": 0,
+      "on_time_trips": 2,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 50.0,
+      "on_time_pct": 100.0,
+      "avg_delay_sec": 26.5,
+      "max_delay_sec": 33
+    },
+    {
+      "route_id": "97-KEL",
+      "route_name": "Route 97-KEL",
+      "total_trips": 10,
+      "tracked_vehicles": 4,
+      "ghost_trips": 6,
+      "canceled_trips": 0,
+      "on_time_trips": 3,
+      "delayed_trips": 1,
+      "ghost_rate_pct": 60.0,
+      "on_time_pct": 75.0,
+      "avg_delay_sec": 100.5,
+      "max_delay_sec": 368
+    },
+    {
+      "route_id": "1-KEL",
+      "route_name": "Route 1-KEL",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -138,10 +264,148 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 100.0,
-      "avg_delay_sec": 11.0,
-      "max_delay_sec": 11
+      "avg_delay_sec": 0.0,
+      "max_delay_sec": 0
     }
   ],
-  "sample_ghost_trips": [],
-  "headway_metrics": []
+  "sample_ghost_trips": [
+    {
+      "trip_id": "2904594:16742266:16746727",
+      "route_id": "23-KEL",
+      "start_time": "24:24:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905659:16742871:16746877",
+      "route_id": "10-KEL",
+      "start_time": "25:15:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905756:16742475:16746598#131329326",
+      "route_id": "11-KEL",
+      "start_time": "24:00:00",
+      "start_date": "20261222",
+      "status": "NEW",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905756:16742475:16746598#131329326",
+      "route_id": "11-KEL",
+      "start_time": "24:00:00",
+      "start_date": "20261222",
+      "status": "ADDED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905587:16742219:16746707",
+      "route_id": "8-KEL",
+      "start_time": "24:45:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905716:16745280:16746877",
+      "route_id": "10-KEL",
+      "start_time": "24:40:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905446:16744618:16746778",
+      "route_id": "97-KEL",
+      "start_time": "24:43:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905433:16744056:16746791",
+      "route_id": "97-KEL",
+      "start_time": "25:08:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905445:16746124:16746791",
+      "route_id": "97-KEL",
+      "start_time": "24:18:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905447:16744591:16746765",
+      "route_id": "97-KEL",
+      "start_time": "25:08:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905660:16743832:16746651",
+      "route_id": "10-KEL",
+      "start_time": "25:15:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905658:16744058:16746651",
+      "route_id": "10-KEL",
+      "start_time": "24:42:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905431:16746502:16746765",
+      "route_id": "97-KEL",
+      "start_time": "24:18:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905432:16743071:16746588",
+      "route_id": "97-KEL",
+      "start_time": "24:43:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "2905586:16744119:16746627",
+      "route_id": "8-KEL",
+      "start_time": "24:47:00",
+      "start_date": "20261222",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    }
+  ],
+  "headway_metrics": [
+    {
+      "route_id": "97-KEL",
+      "direction_id": 0,
+      "scheduled_headway_min": 25.0,
+      "observed_headway_min": 25.0,
+      "excess_wait_time_min": 0.25,
+      "headway_regularity_score": 85.8
+    },
+    {
+      "route_id": "97-KEL",
+      "direction_id": 1,
+      "scheduled_headway_min": 25.0,
+      "observed_headway_min": 25.0,
+      "excess_wait_time_min": 0.0,
+      "headway_regularity_score": 99.1
+    }
+  ]
 }
