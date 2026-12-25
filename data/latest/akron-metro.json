@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:47.139000+00:00",
-  "feed_timestamp": 1798009237,
+  "scan_time": "2026-12-25T07:00:41.661000+00:00",
+  "feed_timestamp": 1798182035,
   "agency": "Akron Metro Regional Transit Authority",
   "city": "Akron, OH",
   "transit_system": "Metro RTA",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 0,
+  "total_tracked_vehicles": 1,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **Spokane Transit Authority** in **Spokane, WA** (Spokane Metropolitan Area, Washington).
-> **Transit System:** STA | **Location:** Spokane, WA | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-23T07:00:47.160000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** STA | **Location:** Spokane, WA | **Status:** 🟢 **HEALTHY** | **Last Scan:** `2026-12-25T07:00:41.686000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -10,12 +10,12 @@
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
 | **Ghost Bus Rate** | **`0.0%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`100.0%`** | Departures within standard window (-1m to +5m) |
+| **On-Time Adherence** | **`66.67%`** | Departures within standard window (-1m to +5m) |
 | **Scheduled Active Trips** | `68` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `45` | GPS transponders broadcasting valid coordinates |
+| **Tracked Fleet Vehicles** | `44` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `0` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `-18.0s` (`-0.3 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `-16.0s` (`-0.3 min`) | Median schedule deviation |
+| **Mean Delay** | `+102.3s` (`+1.7 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+10.0s` (`+0.2 min`) | Median schedule deviation |
 
 ---
 
@@ -23,9 +23,9 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 3 | 4.4% |
+| 🟢 **On-Time** | Within -60s to +300s | 2 | 2.9% |
 | ⏩ **Early Departure** | More than 1 min ahead of schedule | 0 | 0.0% |
-| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
+| 🟡 **Minor Delay** | +5m to +15m late | 1 | 1.5% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
 | 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 0 | 0.0% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 3 | 4.4% |
@@ -36,16 +36,16 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 23** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 94** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 9** | 3 | 3 | 0 | **`0.0%`** | `100.0%` | `-46.0s` |
-| **Route 98** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 6** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 21** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
 | **Route 7** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 4** | 4 | 4 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 68** | 2 | 1 | 0 | **`0.0%`** | `0.0%` | `N/A` |
-| **Route 61** | 4 | 4 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 28** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 23** | 2 | 2 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 34** | 2 | 1 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 61** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 33** | 4 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 9** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `+5.0 min` |
+| **Route 98** | 3 | 3 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 32** | 4 | 4 | 0 | **`0.0%`** | `0.0%` | `N/A` |
+| **Route 97** | 3 | 3 | 0 | **`0.0%`** | `100.0%` | `+0.2 min` |
 
 ---
 
@@ -53,9 +53,9 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 97** | `+0.1 min (+8.0s)` | `+0.1 min (+8s)` | 3 | `100.0%` |
-| **Route 95** | `-0.3 min (-16.0s)` | `-0.3 min (-16s)` | 1 | `100.0%` |
-| **Route 9** | `-0.8 min (-46.0s)` | `-0.8 min (-46s)` | 3 | `100.0%` |
+| **Route 9** | `+5.0 min (+301.0s)` | `+5.0 min (+301s)` | 3 | `0.0%` |
+| **Route 97** | `+0.2 min (+10.0s)` | `+0.2 min (+10s)` | 3 | `100.0%` |
+| **Route 95** | `-0.1 min (-4.0s)` | `-0.1 min (-4s)` | 1 | `100.0%` |
 
 ---
 
@@ -81,14 +81,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-23 07:00:47` | `0.0%` | `100.0%` | 68 | 45 | `-18.0s` |
-| `2026-12-23 06:31:36` | `0.0%` | `100.0%` | 91 | 53 | `-5.2s` |
-| `2026-12-23 06:00:37` | `1.87%` | `77.78%` | 113 | 58 | `+4709.9s` |
-| `2026-12-23 05:30:35` | `4.27%` | `66.67%` | 122 | 60 | `+4231.1s` |
-| `2026-12-23 05:01:21` | `5.17%` | `72.73%` | 125 | 60 | `+3242.7s` |
-| `2026-12-23 04:30:37` | `6.61%` | `83.33%` | 131 | 60 | `+2645.7s` |
-| `2026-12-23 04:01:06` | `6.67%` | `80.0%` | 134 | 60 | `+1899.7s` |
-| `2026-12-23 03:30:36` | `8.13%` | `83.33%` | 136 | 62 | `+1408.0s` |
+| `2026-12-25 07:00:41` | `0.0%` | `66.67%` | 68 | 44 | `+102.3s` |
+| `2026-12-25 06:00:35` | `1.96%` | `100.0%` | 107 | 55 | `+23.5s` |
+| `2026-12-25 05:30:38` | `5.13%` | `87.5%` | 123 | 61 | `+5.5s` |
+| `2026-12-25 05:01:06` | `6.09%` | `100.0%` | 124 | 59 | `+57.8s` |
+| `2026-12-25 04:30:35` | `9.84%` | `90.91%` | 131 | 59 | `+84.9s` |
+| `2026-12-25 04:00:35` | `7.56%` | `93.33%` | 134 | 59 | `+61.5s` |
+| `2026-12-25 03:30:36` | `8.13%` | `86.96%` | 139 | 62 | `+62.2s` |
+| `2026-12-25 03:00:36` | `7.46%` | `86.0%` | 155 | 71 | `+163.9s` |
 
 ---
 
@@ -100,4 +100,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:47.160000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-25T07:00:41.686000+00:00`.*

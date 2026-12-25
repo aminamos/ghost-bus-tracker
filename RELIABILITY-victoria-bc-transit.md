@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **BC Transit (Victoria Regional Transit System)** in **Victoria, BC** (Capital Regional District, British Columbia).
-> **Transit System:** BC Transit | **Location:** Victoria, BC | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-23T07:00:51.864000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** BC Transit | **Location:** Victoria, BC | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-25T07:00:44.291000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -9,13 +9,13 @@
 
 | Metric | Value | Status / Description |
 | :--- | :--- | :--- |
-| **Ghost Bus Rate** | **`42.03%`** | Scheduled runs with missing transponders or unannounced cuts |
-| **On-Time Adherence** | **`90.0%`** | Departures within standard window (-1m to +5m) |
-| **Scheduled Active Trips** | `69` | Total runs operating in current transit schedule window |
-| **Tracked Fleet Vehicles** | `42` | GPS transponders broadcasting valid coordinates |
-| **Confirmed Ghost Trips** | `29` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+43.5s` (`+0.7 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+27.0s` (`+0.5 min`) | Median schedule deviation |
+| **Ghost Bus Rate** | **`36.76%`** | Scheduled runs with missing transponders or unannounced cuts |
+| **On-Time Adherence** | **`90.7%`** | Departures within standard window (-1m to +5m) |
+| **Scheduled Active Trips** | `68` | Total runs operating in current transit schedule window |
+| **Tracked Fleet Vehicles** | `44` | GPS transponders broadcasting valid coordinates |
+| **Confirmed Ghost Trips** | `25` | Disappeared or unassigned scheduled runs |
+| **Mean Delay** | `+40.5s` (`+0.7 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+15.0s` (`+0.2 min`) | Median schedule deviation |
 
 ---
 
@@ -23,11 +23,11 @@
 
 | Category | Threshold / Definition | Trip Count | Percentage |
 | :--- | :--- | :--- | :--- |
-| 🟢 **On-Time** | Within -60s to +300s | 36 | 52.2% |
-| ⏩ **Early Departure** | More than 1 min ahead of schedule | 4 | 5.8% |
-| 🟡 **Minor Delay** | +5m to +15m late | 0 | 0.0% |
+| 🟢 **On-Time** | Within -60s to +300s | 39 | 57.4% |
+| ⏩ **Early Departure** | More than 1 min ahead of schedule | 3 | 4.4% |
+| 🟡 **Minor Delay** | +5m to +15m late | 1 | 1.5% |
 | 🔴 **Severe Delay** | Over 15m late | 0 | 0.0% |
-| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 29 | 42.0% |
+| 👻 **Ghost / Missing** | Scheduled but no GPS or vehicle transponder | 25 | 36.8% |
 | ❌ **Agency Canceled** | Explicitly reported CANCELED | 0 | 0.0% |
 
 ---
@@ -36,16 +36,16 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 24-VIC** | 2 | 0 | 2 | **`100.0%`** | `0.0%` | `N/A` |
-| **Route 30-VIC** | 2 | 0 | 2 | **`100.0%`** | `0.0%` | `N/A` |
-| **Route 61-VIC** | 4 | 1 | 3 | **`75.0%`** | `100.0%` | `+1.5 min` |
+| **Route 31-VIC** | 3 | 1 | 2 | **`66.67%`** | `100.0%` | `+0.1 min` |
 | **Route 6-VIC** | 3 | 1 | 2 | **`66.67%`** | `100.0%` | `+0.0s` |
-| **Route 7N-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+2.5 min` |
-| **Route 31-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+1.4 min` |
-| **Route 4-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+2.0 min` |
-| **Route 15-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+1.5 min` |
-| **Route 28-VIC** | 4 | 2 | 2 | **`50.0%`** | `50.0%` | `-48.0s` |
-| **Route 26-VIC** | 5 | 3 | 2 | **`40.0%`** | `100.0%` | `+2.0 min` |
+| **Route 4-VIC** | 4 | 2 | 2 | **`50.0%`** | `50.0%` | `+0.7 min` |
+| **Route 7N-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+1.9 min` |
+| **Route 28-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `-16.5s` |
+| **Route 15-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+0.6 min` |
+| **Route 61-VIC** | 4 | 2 | 2 | **`50.0%`** | `100.0%` | `+0.5 min` |
+| **Route 30-VIC** | 2 | 1 | 1 | **`50.0%`** | `100.0%` | `+1.8 min` |
+| **Route 24-VIC** | 2 | 1 | 1 | **`50.0%`** | `100.0%` | `+1.1 min` |
+| **Route 26-VIC** | 5 | 3 | 2 | **`40.0%`** | `100.0%` | `+0.9 min` |
 
 ---
 
@@ -53,16 +53,16 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 7N-VIC** | `+2.5 min (+149.0s)` | `+3.3 min (+199s)` | 2 | `100.0%` |
-| **Route 6A-VIC** | `+2.4 min (+146.0s)` | `+2.4 min (+146s)` | 1 | `100.0%` |
-| **Route 26-VIC** | `+2.0 min (+119.3s)` | `+4.0 min (+240s)` | 3 | `100.0%` |
-| **Route 4-VIC** | `+2.0 min (+118.0s)` | `+2.4 min (+142s)` | 2 | `100.0%` |
-| **Route 61-VIC** | `+1.5 min (+90.0s)` | `+1.5 min (+90s)` | 1 | `100.0%` |
-| **Route 15-VIC** | `+1.5 min (+88.5s)` | `+2.8 min (+167s)` | 2 | `100.0%` |
-| **Route 31-VIC** | `+1.4 min (+83.5s)` | `+2.1 min (+125s)` | 2 | `100.0%` |
-| **Route 25-VIC** | `+1.2 min (+72.0s)` | `+1.9 min (+117s)` | 2 | `100.0%` |
-| **Route 95-VIC** | `+0.9 min (+55.0s)` | `+1.6 min (+94s)` | 3 | `100.0%` |
-| **Route 14-VIC** | `+0.9 min (+51.3s)` | `+2.1 min (+127s)` | 3 | `100.0%` |
+| **Route 6A-VIC** | `+3.4 min (+201.0s)` | `+3.4 min (+201s)` | 1 | `100.0%` |
+| **Route 75-VIC** | `+2.4 min (+146.5s)` | `+7.0 min (+417s)` | 2 | `0.0%` |
+| **Route 7N-VIC** | `+1.9 min (+112.5s)` | `+2.0 min (+118s)` | 2 | `100.0%` |
+| **Route 30-VIC** | `+1.8 min (+105.0s)` | `+1.8 min (+105s)` | 1 | `100.0%` |
+| **Route 25-VIC** | `+1.4 min (+83.0s)` | `+2.5 min (+147s)` | 2 | `100.0%` |
+| **Route 95-VIC** | `+1.3 min (+78.7s)` | `+2.2 min (+134s)` | 3 | `100.0%` |
+| **Route 24-VIC** | `+1.1 min (+69.0s)` | `+1.1 min (+69s)` | 1 | `100.0%` |
+| **Route 72A-VIC** | `+1.0 min (+58.5s)` | `+1.6 min (+96s)` | 2 | `100.0%` |
+| **Route 26-VIC** | `+0.9 min (+51.3s)` | `+1.7 min (+104s)` | 3 | `100.0%` |
+| **Route 4-VIC** | `+0.7 min (+43.0s)` | `+3.5 min (+209s)` | 2 | `50.0%` |
 
 ---
 
@@ -72,13 +72,15 @@
 
 | Route | Nominal Headway | Observed Headway | Excess Wait Time (EWT) | Regularity Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 26-VIC** | ~31.0m | ~31.0m | **`+0.0 min`** | `94.9 / 100` |
-| **Route 11-VIC** | ~45.0m | ~45.0m | **`+0.0 min`** | `97.3 / 100` |
-| **Route 14-VIC** | ~30.0m | ~30.0m | **`+0.0 min`** | `97.2 / 100` |
-| **Route 28-VIC** | ~40.0m | ~40.0m | **`+0.0 min`** | `98.0 / 100` |
-| **Route 72A-VIC** | ~60.0m | ~60.0m | **`+0.0 min`** | `98.5 / 100` |
-| **Route 11-VIC** | ~44.0m | ~44.0m | **`+0.0 min`** | `99.1 / 100` |
-| **Route 95-VIC** | ~30.0m | ~30.0m | **`+0.0 min`** | `98.4 / 100` |
+| **Route 26-VIC** | ~31.0m | ~31.0m | **`+0.0 min`** | `97.2 / 100` |
+| **Route 11-VIC** | ~45.0m | ~45.0m | **`+0.0 min`** | `98.4 / 100` |
+| **Route 11-VIC** | ~44.0m | ~44.0m | **`+0.0 min`** | `98.3 / 100` |
+| **Route 95-VIC** | ~30.0m | ~30.0m | **`+0.0 min`** | `97.4 / 100` |
+| **Route 28-VIC** | ~40.0m | ~40.0m | **`+0.0 min`** | `99.3 / 100` |
+| **Route 72A-VIC** | ~60.0m | ~60.0m | **`+0.0 min`** | `99.0 / 100` |
+| **Route 61-VIC** | ~46.0m | ~46.0m | **`+0.0 min`** | `99.0 / 100` |
+| **Route 14-VIC** | ~30.0m | ~30.0m | **`+0.0 min`** | `99.6 / 100` |
+| **Route 14-VIC** | ~32.0m | ~32.0m | **`+0.0 min`** | `99.3 / 100` |
 
 ---
 
@@ -86,20 +88,20 @@
 
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
+| `11908247:14556285:16930010` | Route 7N-VIC | `24:15:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11909144:14550529:14592131` | Route 28-VIC | `24:43:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11910080:14559419:16932242` | Route 31-VIC | `24:48:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11908253:14555650:16930675` | Route 21N-VIC | `24:05:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11910696:14580084:14594510` | Route 4-VIC | `24:21:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11911069:14562338:14591903` | Route 15-VIC | `24:29:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11909677:14567616:16930249` | Route 6-VIC | `24:29:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `11910755:14573087:14591092` | Route 4-VIC | `24:13:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910256:14587051:14595166` | Route 61-VIC | `24:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11909825:14583623:14828230` | Route 24-VIC | `24:09:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910912:14547134:14591797` | Route 15-VIC | `24:28:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11908283:14568832:14595255` | Route 7N-VIC | `24:10:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11908253:14555650:14829296` | Route 21N-VIC | `24:05:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910253:14530888:14595166` | Route 61-VIC | `24:16:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910079:14580889:14827503` | Route 30-VIC | `24:16:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11909827:14561230:14829137` | Route 24-VIC | `24:31:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11909679:14533053:16931315` | Route 6-VIC | `24:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11910912:14547134:16930120` | Route 15-VIC | `24:28:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11911259:14556995:14827543` | Route 95-VIC | `24:32:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11910256:14587051:16932378` | Route 61-VIC | `24:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `11909143:14542318:14591288` | Route 28-VIC | `24:03:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11911070:14587043:14828426` | Route 26-VIC | `24:39:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11909679:14533053:14591492` | Route 6-VIC | `24:20:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910481:14588759:14827446` | Route 70X-VIC | `24:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `11910080:14559419:14827503` | Route 31-VIC | `24:48:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `11909827:14561230:16932119` | Route 24-VIC | `24:31:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 | `11910911:14588345:14592832` | Route 26-VIC | `24:26:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
@@ -108,14 +110,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-23 07:00:51` | `42.03%` | `90.0%` | 69 | 42 | `+43.5s` |
-| `2026-12-23 06:31:53` | `54.17%` | `97.73%` | 96 | 46 | `+45.7s` |
-| `2026-12-23 06:00:43` | `64.12%` | `93.62%` | 131 | 50 | `+65.6s` |
-| `2026-12-23 05:30:37` | `66.67%` | `88.89%` | 162 | 58 | `+80.0s` |
-| `2026-12-23 05:01:38` | `64.8%` | `90.48%` | 179 | 71 | `+76.2s` |
-| `2026-12-23 04:30:41` | `64.42%` | `91.89%` | 208 | 81 | `+45.1s` |
-| `2026-12-23 04:01:27` | `65.38%` | `92.59%` | 234 | 86 | `+32.8s` |
-| `2026-12-23 03:30:38` | `65.68%` | `90.32%` | 271 | 100 | `+57.0s` |
+| `2026-12-25 07:00:44` | `36.76%` | `90.7%` | 68 | 44 | `+40.5s` |
+| `2026-12-25 06:30:50` | `54.17%` | `95.45%` | 96 | 47 | `+52.5s` |
+| `2026-12-25 06:00:41` | `63.64%` | `91.67%` | 132 | 50 | `+53.8s` |
+| `2026-12-25 05:30:42` | `66.25%` | `92.59%` | 160 | 59 | `+46.6s` |
+| `2026-12-25 05:01:25` | `63.24%` | `83.82%` | 185 | 75 | `+80.8s` |
+| `2026-12-25 04:30:36` | `65.24%` | `86.3%` | 210 | 85 | `+76.9s` |
+| `2026-12-25 04:00:36` | `64.73%` | `94.12%` | 241 | 89 | `+30.7s` |
+| `2026-12-25 03:30:43` | `65.19%` | `89.36%` | 270 | 100 | `+54.9s` |
 
 ---
 
@@ -127,4 +129,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:51.864000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-25T07:00:44.291000+00:00`.*

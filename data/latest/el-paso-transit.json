@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:56.052000+00:00",
-  "feed_timestamp": 1798009248,
+  "scan_time": "2026-12-25T07:00:48.136000+00:00",
+  "feed_timestamp": 1798182033,
   "agency": "El Paso Transportation Authority",
   "city": "El Paso, TX",
   "transit_system": "Sun Metro",
@@ -8,7 +8,7 @@
   "state": "Texas",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 0,
+  "total_scheduled_trips": 115,
   "total_tracked_vehicles": 0,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
@@ -20,13 +20,43 @@
     "minor_delay": 0,
     "severe_delay": 0,
     "ghost": 0,
-    "canceled": 0
+    "canceled": 115
   },
   "mean_delay_sec": null,
   "median_delay_sec": null,
-  "worst_routes_by_ghost": [],
+  "worst_routes_by_ghost": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 115,
+      "tracked_vehicles": 0,
+      "ghost_trips": 0,
+      "canceled_trips": 115,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
   "most_delayed_routes": [],
-  "route_metrics": [],
+  "route_metrics": [
+    {
+      "route_id": "UNKNOWN",
+      "route_name": "Route UNKNOWN",
+      "total_trips": 115,
+      "tracked_vehicles": 0,
+      "ghost_trips": 0,
+      "canceled_trips": 115,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    }
+  ],
   "sample_ghost_trips": [],
   "headway_metrics": []
 }

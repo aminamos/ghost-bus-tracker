@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:54.084000+00:00",
-  "feed_timestamp": 1798009228,
+  "scan_time": "2026-12-25T07:00:46.137000+00:00",
+  "feed_timestamp": 1798182028,
   "agency": "Kitsap Transit",
   "city": "Bremerton, WA",
   "transit_system": "Kitsap Transit",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 36,
+  "total_tracked_vehicles": 26,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

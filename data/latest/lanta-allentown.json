@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:47.924000+00:00",
-  "feed_timestamp": 1798009244,
+  "scan_time": "2026-12-25T07:00:42.500000+00:00",
+  "feed_timestamp": 1798182015,
   "agency": "Lehigh and Northampton Transportation Authority",
   "city": "Allentown, PA",
   "transit_system": "LANTA",
@@ -22,8 +22,8 @@
     "ghost": 0,
     "canceled": 0
   },
-  "mean_delay_sec": -46.0,
-  "median_delay_sec": -46.0,
+  "mean_delay_sec": -146.5,
+  "median_delay_sec": -146.5,
   "worst_routes_by_ghost": [
     {
       "route_id": "2",
@@ -36,7 +36,7 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 50.0,
-      "avg_delay_sec": -46.0,
+      "avg_delay_sec": -146.5,
       "max_delay_sec": 0
     }
   ],
@@ -52,7 +52,7 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 50.0,
-      "avg_delay_sec": -46.0,
+      "avg_delay_sec": -146.5,
       "max_delay_sec": 0
     }
   ],
@@ -68,7 +68,7 @@
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
       "on_time_pct": 50.0,
-      "avg_delay_sec": -46.0,
+      "avg_delay_sec": -146.5,
       "max_delay_sec": 0
     }
   ],

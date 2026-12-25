@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:54.431000+00:00",
-  "feed_timestamp": 1798009250,
+  "scan_time": "2026-12-25T07:00:46.419000+00:00",
+  "feed_timestamp": 1798182041,
   "agency": "Charlotte Area Transit System",
   "city": "Charlotte, NC",
   "transit_system": "CATS",
@@ -8,18 +8,18 @@
   "state": "North Carolina",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 5,
-  "total_tracked_vehicles": 13,
-  "total_ghost_trips": 0,
-  "ghost_bus_rate_pct": 0.0,
-  "vehicle_tracking_rate_pct": 100.0,
+  "total_scheduled_trips": 8,
+  "total_tracked_vehicles": 14,
+  "total_ghost_trips": 1,
+  "ghost_bus_rate_pct": 12.5,
+  "vehicle_tracking_rate_pct": 87.5,
   "overall_on_time_pct": null,
   "delay_distribution": {
     "early": 0,
     "on_time": 0,
     "minor_delay": 0,
     "severe_delay": 0,
-    "ghost": 0,
+    "ghost": 1,
     "canceled": 0
   },
   "mean_delay_sec": null,
@@ -27,6 +27,20 @@
   "worst_routes_by_ghost": [],
   "most_delayed_routes": [],
   "route_metrics": [
+    {
+      "route_id": "1",
+      "route_name": "Route 1",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
     {
       "route_id": "16",
       "route_name": "Route 16",
@@ -42,8 +56,8 @@
       "max_delay_sec": null
     },
     {
-      "route_id": "1",
-      "route_name": "Route 1",
+      "route_id": "7",
+      "route_name": "Route 7",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -70,8 +84,8 @@
       "max_delay_sec": null
     },
     {
-      "route_id": "8",
-      "route_name": "Route 8",
+      "route_id": "23",
+      "route_name": "Route 23",
       "total_trips": 1,
       "tracked_vehicles": 1,
       "ghost_trips": 0,
@@ -79,6 +93,20 @@
       "on_time_trips": 0,
       "delayed_trips": 0,
       "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
+      "route_id": "8",
+      "route_name": "Route 8",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -96,8 +124,31 @@
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
+    },
+    {
+      "route_id": "22",
+      "route_name": "Route 22",
+      "total_trips": 1,
+      "tracked_vehicles": 1,
+      "ghost_trips": 0,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 0.0,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
     }
   ],
-  "sample_ghost_trips": [],
+  "sample_ghost_trips": [
+    {
+      "trip_id": "5820199",
+      "route_id": "8",
+      "start_time": "25:52:00",
+      "start_date": "20261224",
+      "status": "SCHEDULED",
+      "reason": "Assigned vehicle 4405 is broadcasting off-schedule with no vehicle covering 5820199"
+    }
+  ],
   "headway_metrics": []
 }

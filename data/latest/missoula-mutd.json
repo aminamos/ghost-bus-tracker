@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:55.723000+00:00",
-  "feed_timestamp": 1798009252,
+  "scan_time": "2026-12-25T07:00:47.711000+00:00",
+  "feed_timestamp": 1798182034,
   "agency": "Missoula Urban Transportation District",
   "city": "Missoula, MT",
   "transit_system": "MUTD",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 12,
+  "total_tracked_vehicles": 13,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

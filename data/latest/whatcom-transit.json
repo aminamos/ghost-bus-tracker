@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:54.764000+00:00",
-  "feed_timestamp": 1798009229,
+  "scan_time": "2026-12-25T07:00:46.974000+00:00",
+  "feed_timestamp": 1798182038,
   "agency": "Whatcom Transportation Authority",
   "city": "Bellingham, WA",
   "transit_system": "WTA",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 24,
+  "total_tracked_vehicles": 26,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,

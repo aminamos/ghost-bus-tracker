@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:52.864000+00:00",
-  "feed_timestamp": 1798009237,
+  "scan_time": "2026-12-25T07:00:44.986000+00:00",
+  "feed_timestamp": 1798182028,
   "agency": "Community Transit",
   "city": "Snohomish County, WA",
   "transit_system": "Community Transit",
@@ -8,11 +8,11 @@
   "state": "Washington",
   "country": "USA",
   "source": "live",
-  "total_scheduled_trips": 46,
-  "total_tracked_vehicles": 30,
+  "total_scheduled_trips": 47,
+  "total_tracked_vehicles": 31,
   "total_ghost_trips": 16,
-  "ghost_bus_rate_pct": 34.78,
-  "vehicle_tracking_rate_pct": 65.22,
+  "ghost_bus_rate_pct": 34.04,
+  "vehicle_tracking_rate_pct": 65.96,
   "overall_on_time_pct": null,
   "delay_distribution": {
     "early": 0,
@@ -29,12 +29,12 @@
       "route_id": "512",
       "route_name": "Route 512",
       "total_trips": 5,
-      "tracked_vehicles": 1,
-      "ghost_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 3,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 80.0,
+      "ghost_rate_pct": 60.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -49,20 +49,6 @@
       "on_time_trips": 0,
       "delayed_trips": 0,
       "ghost_rate_pct": 50.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": null,
-      "max_delay_sec": null
-    },
-    {
-      "route_id": "702",
-      "route_name": "Route 702",
-      "total_trips": 5,
-      "tracked_vehicles": 3,
-      "ghost_trips": 2,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 40.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -96,6 +82,20 @@
       "max_delay_sec": null
     },
     {
+      "route_id": "101",
+      "route_name": "Route 101",
+      "total_trips": 3,
+      "tracked_vehicles": 2,
+      "ghost_trips": 1,
+      "canceled_trips": 0,
+      "on_time_trips": 0,
+      "delayed_trips": 0,
+      "ghost_rate_pct": 33.33,
+      "on_time_pct": 0.0,
+      "avg_delay_sec": null,
+      "max_delay_sec": null
+    },
+    {
       "route_id": "103",
       "route_name": "Route 103",
       "total_trips": 3,
@@ -110,15 +110,15 @@
       "max_delay_sec": null
     },
     {
-      "route_id": "101",
-      "route_name": "Route 101",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "route_id": "702",
+      "route_name": "Route 702",
+      "total_trips": 5,
+      "tracked_vehicles": 4,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 20.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -126,8 +126,8 @@
     {
       "route_id": "166",
       "route_name": "Route 166",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "total_trips": 3,
+      "tracked_vehicles": 3,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -143,27 +143,13 @@
     {
       "route_id": "101",
       "route_name": "Route 101",
-      "total_trips": 2,
+      "total_trips": 3,
       "tracked_vehicles": 2,
-      "ghost_trips": 0,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
-      "on_time_pct": 0.0,
-      "avg_delay_sec": null,
-      "max_delay_sec": null
-    },
-    {
-      "route_id": "102",
-      "route_name": "Route 102",
-      "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
-      "canceled_trips": 0,
-      "on_time_trips": 0,
-      "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 33.33,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -199,8 +185,8 @@
     {
       "route_id": "166",
       "route_name": "Route 166",
-      "total_trips": 2,
-      "tracked_vehicles": 2,
+      "total_trips": 3,
+      "tracked_vehicles": 3,
       "ghost_trips": 0,
       "canceled_trips": 0,
       "on_time_trips": 0,
@@ -242,12 +228,12 @@
       "route_id": "512",
       "route_name": "Route 512",
       "total_trips": 5,
-      "tracked_vehicles": 1,
-      "ghost_trips": 4,
+      "tracked_vehicles": 2,
+      "ghost_trips": 3,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 80.0,
+      "ghost_rate_pct": 60.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -256,12 +242,12 @@
       "route_id": "535",
       "route_name": "Route 535",
       "total_trips": 1,
-      "tracked_vehicles": 1,
-      "ghost_trips": 0,
+      "tracked_vehicles": 0,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 0.0,
+      "ghost_rate_pct": 100.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -284,12 +270,12 @@
       "route_id": "702",
       "route_name": "Route 702",
       "total_trips": 5,
-      "tracked_vehicles": 3,
-      "ghost_trips": 2,
+      "tracked_vehicles": 4,
+      "ghost_trips": 1,
       "canceled_trips": 0,
       "on_time_trips": 0,
       "delayed_trips": 0,
-      "ghost_rate_pct": 40.0,
+      "ghost_rate_pct": 20.0,
       "on_time_pct": 0.0,
       "avg_delay_sec": null,
       "max_delay_sec": null
@@ -311,10 +297,18 @@
   ],
   "sample_ghost_trips": [
     {
+      "trip_id": "17090547__H:123:0:Weekday:1:26SEP:42073:12345",
+      "route_id": "101",
+      "start_time": "N/A",
+      "start_date": "20261224",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
       "trip_id": "17090458__H:123:0:Weekday:1:26SEP:62029:12345",
       "route_id": "103",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -322,15 +316,7 @@
       "trip_id": "17090518__H:123:0:Weekday:1:26SEP:42032:12345",
       "route_id": "117",
       "start_time": "N/A",
-      "start_date": "20261222",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "17091216__H:123:0:Weekday:1:26SEP:52059:12345",
-      "route_id": "512",
-      "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -338,7 +324,7 @@
       "trip_id": "17091217__H:123:0:Weekday:1:26SEP:52060:12345",
       "route_id": "512",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -346,7 +332,7 @@
       "trip_id": "17091286__H:123:0:Weekday:1:26SEP:52055:12345",
       "route_id": "512",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -354,7 +340,15 @@
       "trip_id": "17091287__H:123:0:Weekday:1:26SEP:52059:12345",
       "route_id": "512",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
+      "status": "SCHEDULED",
+      "reason": "No vehicle assigned and no active GPS broadcast"
+    },
+    {
+      "trip_id": "17091528__H:123:0:Weekday:1:26SEP:52053:12345",
+      "route_id": "535",
+      "start_time": "N/A",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -362,7 +356,7 @@
       "trip_id": "17090289__H:123:0:Weekday:1:26SEP:72051:12345",
       "route_id": "701",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -370,7 +364,7 @@
       "trip_id": "17090486__H:123:0:Weekday:1:26SEP:72043:12345",
       "route_id": "701",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -378,7 +372,7 @@
       "trip_id": "17090487__H:123:0:Weekday:1:26SEP:72006:12345",
       "route_id": "701",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -386,7 +380,7 @@
       "trip_id": "17090488__H:123:0:Weekday:1:26SEP:72032:12345",
       "route_id": "701",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -394,15 +388,7 @@
       "trip_id": "17091066__H:123:0:Weekday:1:26SEP:72038:12345",
       "route_id": "701",
       "start_time": "N/A",
-      "start_date": "20261222",
-      "status": "SCHEDULED",
-      "reason": "No vehicle assigned and no active GPS broadcast"
-    },
-    {
-      "trip_id": "17091056__H:123:0:Weekday:1:26SEP:72050:12345",
-      "route_id": "702",
-      "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -410,7 +396,7 @@
       "trip_id": "17091058__H:123:0:Weekday:1:26SEP:72047:12345",
       "route_id": "702",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -418,7 +404,7 @@
       "trip_id": "17090648__H:123:0:Weekday:1:26SEP:72045:12345",
       "route_id": "703",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     },
@@ -426,7 +412,7 @@
       "trip_id": "17090774__H:123:0:Weekday:1:26SEP:72039:12345",
       "route_id": "703",
       "start_time": "N/A",
-      "start_date": "20261222",
+      "start_date": "20261224",
       "status": "SCHEDULED",
       "reason": "No vehicle assigned and no active GPS broadcast"
     }

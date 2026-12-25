@@ -1,7 +1,7 @@
 # 🚌 Automated Public Transit Reliability & Ghost Bus Tracker
 
 > Real-time monitoring and git-scraping reliability index for **BC Transit (Nanaimo)** in **Nanaimo, BC** (Nanaimo Metropolitan Area, British Columbia).
-> **Transit System:** BC Transit | **Location:** Nanaimo, BC | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-23T07:00:55.431000+00:00` | **Source:** live GTFS-RT feed
+> **Transit System:** BC Transit | **Location:** Nanaimo, BC | **Status:** 🔴 **CRITICAL GHOSTING** | **Last Scan:** `2026-12-25T07:00:47.607000+00:00` | **Source:** live GTFS-RT feed
 
 ---
 
@@ -14,8 +14,8 @@
 | **Scheduled Active Trips** | `9` | Total runs operating in current transit schedule window |
 | **Tracked Fleet Vehicles** | `8` | GPS transponders broadcasting valid coordinates |
 | **Confirmed Ghost Trips** | `2` | Disappeared or unassigned scheduled runs |
-| **Mean Delay** | `+13.4s` (`+0.2 min`) | Average delay across all active tracked runs |
-| **Median Delay** | `+10.0s` (`+0.2 min`) | Median schedule deviation |
+| **Mean Delay** | `-14.3s` (`-0.2 min`) | Average delay across all active tracked runs |
+| **Median Delay** | `+0.0s` (`+0.0 min`) | Median schedule deviation |
 
 ---
 
@@ -36,8 +36,8 @@
 
 | Route | Total Scheduled | Tracked | Ghost Trips | Ghost Rate (%) | On-Time (%) | Avg Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Route 1-NAN** | 3 | 1 | 2 | **`66.67%`** | `100.0%` | `+0.3 min` |
-| **Route 40-NAN** | 2 | 2 | 0 | **`0.0%`** | `100.0%` | `-6.0s` |
+| **Route 40-NAN** | 2 | 1 | 1 | **`50.0%`** | `0.0%` | `-141.0s` |
+| **Route 1-NAN** | 3 | 2 | 1 | **`33.33%`** | `100.0%` | `+0.5 min` |
 
 ---
 
@@ -45,12 +45,12 @@
 
 | Route | Avg Delay | Max Delay | Tracked Runs | On-Time Adherence |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 20-NAN** | `+2.2 min (+133.0s)` | `+2.2 min (+133s)` | 1 | `100.0%` |
-| **Route 9-NAN** | `+1.6 min (+94.0s)` | `+1.6 min (+94s)` | 1 | `100.0%` |
-| **Route 1-NAN** | `+0.3 min (+20.0s)` | `+0.3 min (+20s)` | 1 | `100.0%` |
+| **Route 1-NAN** | `+0.5 min (+32.5s)` | `+1.1 min (+65s)` | 2 | `100.0%` |
+| **Route 20-NAN** | `+0.3 min (+17.0s)` | `+0.3 min (+17s)` | 1 | `100.0%` |
+| **Route 9-NAN** | `+0.0 min (+1.0s)` | `+0.0 min (+1s)` | 1 | `100.0%` |
 | **Route 30-NAN** | `+0.0 min (+0.0s)` | `+0.0 min (+0s)` | 1 | `100.0%` |
-| **Route 40-NAN** | `-0.1 min (-6.0s)` | `+0.2 min (+10s)` | 2 | `100.0%` |
-| **Route 5-NAN** | `-2.4 min (-141.0s)` | `-2.4 min (-141s)` | 1 | `0.0%` |
+| **Route 5-NAN** | `-0.7 min (-42.0s)` | `-0.7 min (-42s)` | 1 | `100.0%` |
+| **Route 40-NAN** | `-2.4 min (-141.0s)` | `-2.4 min (-141s)` | 1 | `0.0%` |
 
 ---
 
@@ -60,7 +60,7 @@
 
 | Route | Nominal Headway | Observed Headway | Excess Wait Time (EWT) | Regularity Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Route 40-NAN** | ~30.0m | ~30.0m | **`+0.0 min`** | `99.1 / 100` |
+| *Insufficient route frequency data in current snapshot* | - | - | - | - |
 
 ---
 
@@ -69,7 +69,7 @@
 | Trip ID | Route | Scheduled Departure | Status | Diagnosis / Reason |
 | :--- | :---: | :---: | :--- | :--- |
 | `4039810:16709663:16709982` | Route 1-NAN | `24:27:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
-| `4039812:16705826:16709800` | Route 1-NAN | `23:57:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
+| `4039448:16708354:16710040` | Route 40-NAN | `23:55:00` | `SCHEDULED` | No vehicle assigned and no active GPS broadcast |
 
 ---
 
@@ -77,14 +77,14 @@
 
 | Timestamp | Ghost Rate (%) | On-Time (%) | Scheduled Runs | Tracked Fleet | Mean Delay |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `2026-12-23 07:00:55` | `22.22%` | `85.71%` | 9 | 8 | `+13.4s` |
-| `2026-12-23 06:32:53` | `43.75%` | `88.89%` | 16 | 9 | `+12.0s` |
-| `2026-12-23 06:00:47` | `46.15%` | `100.0%` | 26 | 14 | `+25.6s` |
-| `2026-12-23 05:30:39` | `63.16%` | `92.86%` | 38 | 16 | `+25.0s` |
-| `2026-12-23 05:02:27` | `65.22%` | `100.0%` | 47 | 16 | `+37.6s` |
-| `2026-12-23 04:30:46` | `71.43%` | `100.0%` | 51 | 15 | `+46.6s` |
-| `2026-12-23 04:02:17` | `69.09%` | `100.0%` | 57 | 17 | `+19.6s` |
-| `2026-12-23 03:30:42` | `65.45%` | `100.0%` | 57 | 23 | `+50.0s` |
+| `2026-12-25 07:00:47` | `22.22%` | `85.71%` | 9 | 8 | `-14.3s` |
+| `2026-12-25 06:30:52` | `41.18%` | `100.0%` | 18 | 10 | `+47.0s` |
+| `2026-12-25 06:00:44` | `48.0%` | `92.31%` | 27 | 14 | `+43.3s` |
+| `2026-12-25 05:30:49` | `58.82%` | `100.0%` | 37 | 15 | `+28.4s` |
+| `2026-12-25 05:02:34` | `68.29%` | `92.31%` | 46 | 15 | `+18.6s` |
+| `2026-12-25 04:30:51` | `71.43%` | `100.0%` | 49 | 15 | `+32.4s` |
+| `2026-12-25 04:00:38` | `68.42%` | `94.44%` | 57 | 18 | `+59.3s` |
+| `2026-12-25 03:30:47` | `64.91%` | `85.0%` | 57 | 20 | `+45.1s` |
 
 ---
 
@@ -96,4 +96,4 @@
 - **Excess Wait Time (EWT)**: Transit standard metric measuring variance in vehicle headway caused by vehicle bunching.
 - **Git-Scraping**: Every run fetches upstream GTFS-RT binary protobuf feeds, computes reliability metrics, commits versioned JSON snapshots, and renders this dashboard automatically.
 
-*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-23T07:00:55.431000+00:00`.*
+*Generated by Ghost Bus Tracker v0.1.0 at `2026-12-25T07:00:47.607000+00:00`.*

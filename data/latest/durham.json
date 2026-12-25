@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:35.625000+00:00",
-  "feed_timestamp": 1798009231,
+  "scan_time": "2026-12-25T07:00:40.349000+00:00",
+  "feed_timestamp": 1798182029,
   "agency": "Durham Region Transit",
   "city": "Durham, ON",
   "transit_system": "DRT",
@@ -90,25 +90,25 @@
       "trip_id": "390__491001_Timetable_-_2026-12_HOLIDAY_WEEK",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261223",
+      "start_date": "20261225",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8586 is broadcasting off-schedule with no vehicle covering 390__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
+      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 390__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
     },
     {
       "trip_id": "2768__491001_Timetable_-_2026-12_HOLIDAY_WEEK",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261223",
+      "start_date": "20261225",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8586 is broadcasting off-schedule with no vehicle covering 2768__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
+      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 2768__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
     },
     {
       "trip_id": "386__491001_Timetable_-_2026-12_HOLIDAY_WEEK",
       "route_id": "N2",
       "start_time": "N/A",
-      "start_date": "20261223",
+      "start_date": "20261225",
       "status": "SCHEDULED",
-      "reason": "Assigned vehicle 8586 is broadcasting off-schedule with no vehicle covering 386__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
+      "reason": "Assigned vehicle 8570 is broadcasting off-schedule with no vehicle covering 386__491001_Timetable_-_2026-12_HOLIDAY_WEEK"
     }
   ],
   "headway_metrics": []

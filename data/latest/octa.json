@@ -1,6 +1,6 @@
 {
-  "scan_time": "2026-12-23T07:00:53.556000+00:00",
-  "feed_timestamp": 1798009253,
+  "scan_time": "2026-12-25T07:00:45.547000+00:00",
+  "feed_timestamp": 1798182045,
   "agency": "Orange County Transportation Authority",
   "city": "Anaheim, CA",
   "transit_system": "OCTA",
@@ -9,7 +9,7 @@
   "country": "USA",
   "source": "live",
   "total_scheduled_trips": 0,
-  "total_tracked_vehicles": 74,
+  "total_tracked_vehicles": 70,
   "total_ghost_trips": 0,
   "ghost_bus_rate_pct": null,
   "vehicle_tracking_rate_pct": null,
